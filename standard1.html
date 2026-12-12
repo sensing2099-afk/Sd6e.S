@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ប្រព័ន្ធកិច្ចការស្តង់ដារទី១</title>
+<meta name="claude:search" content="A Khmer-language web app for primary-school quality assurance Standard 1 (student learning outcomes). Staff enter class lists, end-of-year test scores, reading-fluency results, dropout, failing, scholarship and conduct-score data, and the app calculates grades A–F and every percentage, then prints official-style reports. It works like a set of linked Excel report templates in one offline page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#101a16);--card:light-dark(#fff,#18251f);--ink:light-dark(#1b2420,#e9efe9);--mute:light-dark(#5d6a63,#9fb0a6);--line:light-dark(#d9d3c4,#2d3d35);--pine:#1f4d3a;--pine2:light-dark(#1f4d3a,#5fa883);--gold:#c9a227;--clay:light-dark(#b5543c,#e08a70);--soft:light-dark(#eef4ef,#1d2d25);--kh:'Khmer OS Battambang','Battambang',sans-serif;--muol:'Khmer OS Muol Light','Moul',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--kh);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.dataset.std='1';try{var t=localStorage.getItem('ux-theme');if(t)d.dataset.theme=t}catch(e){}
+var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}if(emb&&/[?&]hub=1/.test(location.search))d.classList.add('embed');
+function ping(){try{if(emb)parent.postMessage({ux:'route',std:1,view:location.hash.slice(1)||'home'},'*')}catch(e){}}
+addEventListener('hashchange',ping);addEventListener('load',ping);
+addEventListener('message',function(e){if(e.data&&e.data.ux==='theme')d.dataset.theme=e.data.theme})})();</script>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;padding:14px clamp(14px,3vw,32px) 0}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seal{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font:20px var(--muol);flex:none;box-shadow:0 0 0 3px #ffffff33}
+.top h1{font:clamp(18px,2.6vw,26px)/1.3 var(--muol);margin:0;font-weight:400}
+.top p{margin:0;opacity:.8;font-size:14px}
+.top .sch{margin-inline-start:auto;text-align:end;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;color:#ffffffcc;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;font-size:14px;white-space:nowrap}
+nav a b{color:var(--gold);font-weight:700;margin-inline-end:6px}
+nav a.on{background:var(--bg);color:var(--ink)}nav a.on b{color:var(--clay)}
+nav a:focus-visible{outline:2px solid var(--gold)}
+</style>
+<header>
+  <div class="top">
+    <a class="ux-home" href="index.html" title="ទំព័រដើម ប្រព័ន្ធកិច្ចការស្តង់ដារ"><b>‹</b><span>ទំព័រដើម</span></a>
+    <div class="seal">១</div>
+    <div><h1>ប្រព័ន្ធកិច្ចការស្តង់ដារទី១</h1><p>លទ្ធផលសិក្សារបស់សិស្ស · គណនារបាយការណ៍ដោយស្វ័យប្រវត្តិ</p></div>
+    <div class="sch" id="hdrSchool"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 60px}
+h2{font:22px/1.4 var(--muol);font-weight:400;margin:4px 0 4px;color:var(--pine2)}
+h3{font-size:17px;margin:18px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+label.f input,label.f select,label.f textarea{font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+textarea{width:100%;min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;background:var(--pine);color:#fff;cursor:pointer;font-weight:700}
+.btn.g{background:var(--gold);color:#1b2420}.btn.c{background:var(--clay)}.btn.o{background:transparent;color:var(--pine2);border:1.5px solid var(--pine2)}
+.btn.s{padding:4px 10px;min-height:34px;font-weight:400}
+.btn:hover{filter:brightness(1.08)}
+.x{border:0;background:none;color:var(--clay);cursor:pointer;font-size:18px;min-width:34px;min-height:34px;border-radius:8px}
+.x:hover{background:var(--soft)}
+.note{background:var(--soft);border-inline-start:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.warn{border-inline-start-color:var(--clay)}
+table.ed{border-collapse:collapse;width:100%;font-size:14px}
+table.ed th,table.ed td{border:1px solid var(--line);padding:3px 4px;text-align:center;vertical-align:middle}
+table.ed th{background:var(--soft);font-weight:700;font-size:13px;line-height:1.35}
+table.ed input,table.ed select{min-height:34px;padding:3px 5px;width:100%;border-radius:6px;text-align:center;font-size:15px}
+table.ed input.nm{text-align:start;min-width:150px}
+table.ed input.n{width:62px;-moz-appearance:textfield}
+table.ed input::-webkit-outer-spin-button,table.ed input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+table.ed select{min-width:76px}
+table.ed td.c{font-weight:700;color:var(--pine2);white-space:nowrap}
+table.ed input.bad{border-color:var(--clay);background:light-dark(#fbe7e1,#3b201a)}
+.gA,.gB,.gC{color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.gA{background:#1f7a4f}.gB{background:#3d8c6a}.gC{background:#8a9a3c}
+.gD,.gE{background:#e5b94b;color:#1b2420;border-radius:6px;padding:1px 8px;display:inline-block}
+.gF{background:var(--clay);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs2 button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;cursor:pointer;min-height:38px}
+.tabs2 button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pv-wrap{background:light-dark(#e9e4d8,#0b120f);border-radius:14px;padding:14px;overflow-x:auto}
+.pv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pv-bar span{color:var(--mute);font-size:13px;margin-inline-end:auto}
+</style>
+<main id="app"></main>
+
+<style>
+/* ---------- official report (preview + print) ---------- */
+.paper{background:#fff;color:#000;margin:0 auto;box-shadow:0 2px 14px #0003;padding:14mm 12mm;font:12.5px/1.65 var(--kh);width:210mm}
+.paper.land{width:297mm}
+.rp-k{text-align:center;font:15px/1.6 var(--muol)}
+.rp-k2{text-align:center;font:13px/1.6 var(--muol)}
+.orn{text-align:center;color:#000;letter-spacing:2px;font-size:12px;margin:-2px 0 4px}
+.rp-left{font:12.5px/1.7 var(--muol);margin-top:-6px}
+.rp-left div{font-family:var(--muol)}
+.rp-code{font-weight:700;margin:2px 0}
+.rp-t{text-align:center;font:14px/1.75 var(--muol)}
+.rp-t2{text-align:center;font-weight:700;font-size:13.5px}
+table.rt{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+table.rt th,table.rt td{border:1px solid #000;padding:2px 4px;text-align:center;vertical-align:middle;line-height:1.45}
+table.rt th{font-weight:700;background:#f1f1f1}
+table.rt td.l{text-align:start}
+table.rt tr.tot td{font-weight:700;background:#f7f7f7}
+.sig{display:flex;justify-content:space-between;margin-top:10px;page-break-inside:avoid;gap:20px}
+.sig .b{text-align:center;min-width:240px}
+.sig .b .r{font-family:var(--muol);font-size:12.5px}
+.sig .b .nm{font-family:var(--muol);margin-top:52px;font-size:12.5px}
+.sig .sp{flex:1}
+.lt p{text-indent:1.2cm;margin:6px 0;text-align:justify}
+.lt ol{list-style:none;padding:0;margin:6px 0 6px 1.2cm}
+.lt li{display:grid;grid-template-columns:2.4em 5em 9em 1fr 6.5em;gap:4px}
+.cnt{margin:4px 0}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;inset:0 auto auto 0}
+  header,main{display:none}
+  .paper{box-shadow:none;margin:0;page-break-after:always;width:auto}
+  .paper:last-child{page-break-after:auto}
+  table.rt th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="printArea"></div>
+
+<style>
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px}
+.ind:hover{border-color:var(--pine2)}
+.ind .cd{font-weight:700;color:var(--clay)}
+.ind .v{font:34px/1.1 var(--kh);font-weight:700;color:var(--pine2)}
+.ind .v small{font-size:15px;color:var(--mute);font-weight:400}
+.ind .t{font-size:14px}
+.ind .bar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:4px}
+.ind .bar i{display:block;height:100%;background:var(--gold)}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--pine);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero h2{color:var(--gold);font-size:24px}
+.hero p{margin:4px 0;opacity:.9}
+.dist{display:grid;gap:6px}
+.dist .r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.dist .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#ffffff22}
+.dist .st i{display:block;height:100%}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 4px 16px #0004;z-index:9;font-size:14px;max-width:92vw}
+@media(max-width:600px){.top .sch{margin:0;text-align:start}.paper{transform-origin:top left}}
+</style>
+
+<script>
+{
+/* ================= core ================= */
+const KEY='std1-qa-v1';
+const KD='០១២៣៤៥៦៧៨៩';
+const MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const RN=['១-ការស្គាល់តួអក្សរ','២-ការញែកសូរ','៣-ការចេះវាក្យសព្ទ','៤-ការចេះអានស្ទាត់','៥-ការអានដើម្បីយល់ន័យ'];
+const WN=['១-សរសេរតាមអានចម្លង','២-ការជ្រើសរើសពាក្យ','៣-ការបំពេញពាក្យតាមរូបភាព','៤-សំណេរតាមអានរៀបចំ'];
+const GRADES=['A','B','C','D','E','F'];
+const GCOL={A:'#1f7a4f',B:'#4f9a72',C:'#9fb04a',D:'#e5b94b',E:'#e08a4b',F:'#b5543c'};
+const PREF=['លោក','លោកស្រី','កញ្ញា','កុមារា','កុមារី'];
+const inFrame=(()=>{if(/[?&]hub=1/.test(location.search))return false;try{return window.self!==window.top}catch(e){return true}})();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/[០-៩]/g,d=>KD.indexOf(d)).replace(',','.'));return isFinite(n)?n:0};
+const blank=v=>v===''||v==null;
+const kdAlways=v=>String(v).replace(/\d/g,d=>KD[d]);
+const kd=v=>S.settings.kdigits?kdAlways(v):String(v);
+const pct=(a,b)=>b?a*100/b:0;
+const fp=v=>kd((Math.round(v*100)/100).toFixed(2));
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const sexF=v=>/^(ស|ស្រី|f|female|srey)$/i.test(String(v||'').trim());
+
+const DEFMAX={1:{r:[100,20,30,30,30],w:[25,20,20,35],m:50},2:{r:[100,20,45,45,60],w:[30,20,20,30],m:50},3:{r:[100,20,60,60,60],w:[30,20,15,35],m:50},4:{r:[100,20,75,75,60],w:[30,15,15,40],m:50},5:{r:[100,20,90,90,60],w:[35,15,18,32],m:50},6:{r:[100,20,100,100,60],w:[40,20,20,20],m:50}};
+const DEFBENCH={1:{min:'',max:''},2:{min:'',max:''},3:{min:45,max:60},4:{min:'',max:''},5:{min:'',max:''},6:{min:100,max:120}};
+const EWS_INTRO='ដើម្បីទប់ស្កាត់សិស្សបោះបង់ការសិក្សាក្នុងឆ្នាំសិក្សា{year} {school} បានបង្កើតគណៈកម្មការប្រព័ន្ធរំលឹកជាមុន ដែលមានរាយនាមខាងក្រោម ៖';
+const EWS_CLOSE='លោក លោកស្រី និងក្រុមប្រឹក្សាកុមារដែលមានរាយនាមក្នុងលិខិតបង្គាប់ការខាងលើនេះ ត្រូវអនុវត្តតួនាទីភារកិច្ច ត្រង់ឧបសម្ព័ន្ធ៣.១ ស្តីពីប្រព័ន្ធរម្លឹកជាមុនឲ្យមានប្រសិទ្ធភាព ចាប់ពីថ្ងៃចុះហត្ថលេខានេះតទៅ។\nពេលវេលានៃការប្រជុំរបស់គណៈកម្មការរៀងរាល់បីខែម្តង (សាមញ្ញ)។\nក្នុងករណីចាំបាច់ គណៈកម្មការប្រជុំជាបន្ទាន់ (វិសាមញ្ញ)។';
+const CNS_INTRO='យោង ៖ តម្រូវការចាំបាច់របស់អង្គភាព មន្រ្តីអប់រំ និងក្រុមប្រឹក្សាកុមារ បានបង្កើតគណៈកម្មការសម្រាប់ប្រឹក្សាយោបល់ជូនកុមារដែលរងអំពើហិង្សា ឬវិបត្តិផ្លូវចិត្តនានា ដែលកើតមានឡើងជាយថាហេតុ ដូចមានរាយនាមខាងក្រោម ៖';
+const CNS_CLOSE='លោក លោកស្រី កុមារា កុមារី ដូចមានរាយនាមខាងលើនេះ ត្រូវអនុវត្តតួនាទីភារកិច្ច ក្នុងការគ្រប់គ្រង និងប្រឹក្សាយោបល់ជូនសិស្សានុសិស្ស ដែលរងអំពើហិង្សា ឬវិបត្តិផ្លូវចិត្តនានា ដែលកើតមានឡើងជាយថាហេតុ ឲ្យបានល្អប្រសើរ។';
+
+function today(){const d=new Date();return {d:d.getDate(),m:d.getMonth(),y:d.getFullYear()}}
+function solarLine(place){const t=today();return `${place||'.......'} ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`}
+
+function fresh(){
+  const t=today(),y0=t.m>=10?t.y:t.y-1;
+  return {
+    settings:{school:'សាលាបឋមសិក្សាព្រៃអារ',place:'ព្រៃអារ',cluster:'',office:'',code:'',year:kdAlways(y0)+'-'+kdAlways(y0+1),
+      lunar:'ថ្ងៃ.............. ខែ............ ឆ្នាំ.............. ព.ស ២៥៧០',solar:'',director:'',deputy:'',reporter:'',reporterRole:'អ្នកធ្វើរបាយការណ៍',
+      kdigits:true,approve:false,cut:[90,80,70,60,50]},
+    classes:[],max:JSON.parse(JSON.stringify(DEFMAX)),scores:{},
+    reading:{bench:JSON.parse(JSON.stringify(DEFBENCH)),data:{},manual:{}},
+    manual131:{kh:{},ma:{}},
+    pass:{},failList:[],dropout:{},
+    sch:{cardT:'',cardF:'',recT:'',recF:'',amount:20000,via:'ភ្នាក់ងារ វីង (Wing)',extra:''},
+    conduct:{},
+    ews:{code:'១.២.១',no:'លេខ..........',intro:EWS_INTRO,close:EWS_CLOSE,members:[]},
+    cns:{code:'១.៥.១',no:'លេខ..........',intro:CNS_INTRO,close:CNS_CLOSE,members:[]},
+    ui:{cls:'',cls2:'',subj:'kh',rgrade:3,ltype:'ews',ftype:'repeat'}
+  };
+}
+let S;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){const f=fresh();S=deepMerge(f,j);return}}catch(e){}S=fresh()}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks.at(-1)]=v}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+
+/* ================= class helpers ================= */
+const sortedClasses=()=>[...S.classes].sort((a,b)=>a.grade-b.grade||String(a.sec).localeCompare(String(b.sec),'km'));
+const clsName=c=>c?kd(c.grade)+' '+(c.sec||''):'';
+const gradesPresent=()=>[...new Set(sortedClasses().map(c=>+c.grade))];
+const byId=id=>S.classes.find(c=>c.id===id);
+function clsOptions(sel){return sortedClasses().map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>ថ្នាក់ទី${esc(clsName(c))}${c.teacher?' — '+esc(c.teacher):''}</option>`).join('')}
+
+/* ================= grading (verified against the sample workbook) ================= */
+function letter(p){const c=S.settings.cut;for(let i=0;i<5;i++)if(p>=num(c[i])-1e-9)return GRADES[i];return 'F'}
+function evalStu(s,g){
+  const M=S.max[g]||DEFMAX[g]||DEFMAX[1];
+  const all=[...s.r,...s.w,s.m];
+  if(s.abs||all.every(blank))return {abs:true};
+  const R=s.r.reduce((a,v)=>a+num(v),0),W=s.w.reduce((a,v)=>a+num(v),0);
+  const mxR=M.r.reduce((a,v)=>a+num(v),0),mxW=M.w.reduce((a,v)=>a+num(v),0);
+  const kp=pct(R+W,mxR+mxW),mp=pct(num(s.m),num(M.m));
+  return {R,W,kt:R+W,kp,kg:letter(kp),m:num(s.m),mp,mg:letter(mp)};
+}
+function classStats(id){
+  const c=byId(id),list=S.scores[id]||[],o={t:list.length,f:0,abs:0,absF:0,kh:{},ma:{}};
+  GRADES.forEach(g=>{o.kh[g]=[0,0];o.ma[g]=[0,0]});
+  list.forEach(s=>{const F=sexF(s.sex);if(F)o.f++;const e=evalStu(s,c.grade);if(e.abs){o.abs++;if(F)o.absF++;return}
+    o.kh[e.kg][0]++;if(F)o.kh[e.kg][1]++;o.ma[e.mg][0]++;if(F)o.ma[e.mg][1]++});
+  return o;
+}
+function gradeSummary(subj){
+  return gradesPresent().map(g=>{
+    const cls=sortedClasses().filter(c=>+c.grade===g),has=cls.some(c=>(S.scores[c.id]||[]).length);
+    const r={g,auto:has,t:0,f:0,A:0,AF:0,B:0,BF:0,C:0,CF:0};
+    if(has){cls.forEach(c=>{const st=classStats(c.id);r.t+=st.t;r.f+=st.f;['A','B','C'].forEach(L=>{r[L]+=st[subj][L][0];r[L+'F']+=st[subj][L][1]})})}
+    else{const m=S.manual131[subj][g]||{};['t','f','A','AF','B','BF','C','CF'].forEach(k=>r[k]=num(m[k]))}
+    r.ABC=r.A+r.B+r.C;r.ABCF=r.AF+r.BF+r.CF;return r;
+  });
+}
+function sumRows(rows,keys){const t={};keys.forEach(k=>t[k]=rows.reduce((a,r)=>a+num(r[k]),0));return t}
+
+/* reading */
+function readEval(s,g){const b=S.reading.bench[g]||{};if(s.abs||blank(s.words))return {abs:true,ok:false};
+  const c=Math.max(0,num(s.words)-num(s.wrong)-num(s.skip));return {c,ok:!blank(b.min)&&c>=num(b.min)}}
+function readClass(id){const c=byId(id),L=S.reading.data[id]||[];
+  if(!L.length){const m=S.reading.manual[id]||{};return {auto:false,t:num(m.t),f:num(m.f),ok:num(m.ok),okF:num(m.okF)}}
+  const o={auto:true,t:L.length,f:0,ok:0,okF:0};L.forEach(s=>{const F=sexF(s.sex);if(F)o.f++;const e=readEval(s,c.grade);if(e.ok){o.ok++;if(F)o.okF++}});return o}
+
+/* enrolment by grade (from class list) */
+function gradeEnrol(){return gradesPresent().map(g=>{const cls=S.classes.filter(c=>+c.grade===g);return {g,t:cls.reduce((a,c)=>a+num(c.total),0),f:cls.reduce((a,c)=>a+num(c.female),0)}})}
+function failRows(){return sortedClasses().map(c=>{const p=S.pass[c.id]||{};const t=num(c.total),f=num(c.female),pt=num(p.t),pf=num(p.f);
+  return {c,t,f,pt,pf,pp:pct(pt,t),ft:t-pt,ff:f-pf,fp:pct(t-pt,t)}})}
+
+/* ================= report pieces ================= */
+function rHead(code,titles,land){
+  const st=S.settings;
+  return `<div class="paper${land?' land':''}"><div class="rp-k">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="rp-k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="orn">✤✤✤</div>
+  <div class="rp-left">${st.office?`<div>${esc(st.office)}</div>`:''}${st.cluster?`<div>${esc(st.cluster)}</div>`:''}<div>${esc(st.school)}</div>${st.code?`<div style="font-family:var(--kh);font-size:12px">លេខកូដសាលា ${esc(kd(st.code))}</div>`:''}</div>
+  ${code?`<div class="rp-code">${esc(kdAlways(code))}</div>`:''}${titles.map((t,i)=>`<div class="${i?'rp-t2':'rp-t'}">${esc(t)}</div>`).join('')}`;
+}
+function rFoot(role,name,noApprove){
+  const st=S.settings;
+  const left=st.approve&&!noApprove?`<div class="b"><div>បានឃើញ និងឯកភាព</div><div class="r">នាយកសាលា</div><div class="nm">${esc(st.director)}</div></div>`:'<div class="sp"></div>';
+  return `<div class="sig">${left}<div class="b"><div>${esc(st.lunar)}</div><div>${esc(st.solar||solarLine(st.place))}</div><div class="r">${esc(role)}</div><div class="nm">${esc(name)}</div></div></div></div>`;
+}
+const repFoot=()=>rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter);
+const dirFoot=()=>rFoot('នាយកសាលា',S.settings.director,true);
+const yr=()=>S.settings.year;
+
+/* ---- 1.3.2 per-class score list ---- */
+function rep132(id){
+  const c=byId(id);if(!c)return '';const M=S.max[c.grade],list=S.scores[id]||[],st=classStats(id);
+  let h=rHead('១.៣.២',[`លទ្ធផលតេស្តស្តង់ដាចុងឆ្នាំសិក្សា ${yr()}`,`ថ្នាក់ទី${clsName(c)}  មុខវិជ្ជា ភាសាខ្មែរ និងគណិតវិទ្យា${c.teacher?'  គ្រូបន្ទុកថ្នាក់ ៖ '+c.teacher:''}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="3">ល.រ</th><th rowspan="3">គោត្តនាម និងនាម</th><th rowspan="3">ភេទ</th><th colspan="5">ផ្នែកអំណាន</th><th colspan="4">ផ្នែកសំណេរ</th><th rowspan="2">គណិត<br>វិទ្យា</th><th colspan="2">ភាសាខ្មែរ</th><th colspan="2">គណិតវិទ្យា</th></tr>
+  <tr>${RN.map(n=>`<th>${n}</th>`).join('')}${WN.map(n=>`<th>${n}</th>`).join('')}<th>ភាគរយ</th><th>និទ្ទេស</th><th>ភាគរយ</th><th>និទ្ទេស</th></tr>
+  <tr>${[...M.r,...M.w,M.m].map(v=>`<th>${kd(v)}</th>`).join('')}<th>%</th><th></th><th>%</th><th></th></tr></thead><tbody>`;
+  list.forEach((s,i)=>{const e=evalStu(s,c.grade);
+    h+=`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sexF(s.sex)?'ស្រី':'ប្រុស'}</td>${[...s.r,...s.w,s.m].map(v=>`<td>${blank(v)?'':kd(v)}</td>`).join('')}
+    ${e.abs?'<td colspan="4">អវត្តមាន</td>':`<td>${fp(e.kp)}</td><td><b>${e.kg}</b></td><td>${fp(e.mp)}</td><td><b>${e.mg}</b></td>`}</tr>`});
+  h+=`</tbody></table>`;
+  h+=`<table class="rt" style="width:auto;margin-inline-start:auto"><tr><th rowspan="2">និទ្ទេស</th><th colspan="2">ភាសាខ្មែរ</th><th colspan="2">គណិតវិទ្យា</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th></tr>
+  ${GRADES.map(g=>`<tr><td>${g}</td><td>${kd(st.kh[g][0])}</td><td>${kd(st.kh[g][1])}</td><td>${kd(st.ma[g][0])}</td><td>${kd(st.ma[g][1])}</td></tr>`).join('')}
+  <tr><td>អវត្តមាន</td><td>${kd(st.abs)}</td><td>${kd(st.absF)}</td><td>${kd(st.abs)}</td><td>${kd(st.absF)}</td></tr></table>`;
+  if(list.length){const last=list.at(-1);h+=`<div class="cnt">បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី ${kd(list.length)} ឈ្មោះ ${esc(last.name)} ភេទ ${sexF(last.sex)?'ស្រី':'ប្រុស'} ។ សិស្សសរុប ${kd(st.t)} នាក់ ស្រី ${kd(st.f)} នាក់។</div>`}
+  return h+repFoot();
+}
+/* ---- 1.3.1 summary ---- */
+function rep131(subj){
+  const rows=gradeSummary(subj),T=sumRows(rows,['t','f','A','AF','B','BF','C','CF','ABC','ABCF']);
+  const nm=subj==='kh'?'ភាសាខ្មែរ':'គណិតវិទ្យា';
+  let h=rHead('១.៣.១',[`របាយការណ៍សរុបស្តីពីការអនុវត្តតេស្តស្តង់ដាចុងឆ្នាំសិក្សា ${yr()}`,`មុខវិជ្ជា ${nm} តាមភាគរយនិទ្ទេស A B និង C`],true);
+  const grp=L=>`<th>និទ្ទេស ${L} សរុប</th><th>ភាគរយសរុប</th><th>ចំនួនសិស្សស្រី</th><th>ភាគរយសិស្សស្រី</th>`;
+  const cells=(r,L)=>`<td>${kd(r[L])}</td><td>${fp(pct(r[L],r.t))}</td><td>${kd(r[L+'F'])}</td><td>${fp(pct(r[L+'F'],r.f))}</td>`;
+  h+=`<table class="rt"><thead><tr><th>កម្រិតថ្នាក់</th><th>ចំនួនសិស្សសរុប</th><th>ចំនួនសិស្សស្រី</th>${grp('A')}${grp('B')}${grp('C')}${grp('ABC')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>ទី${kd(r.g)}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td>${['A','B','C','ABC'].map(L=>cells(r,L)).join('')}</tr>`).join('')}
+  <tr class="tot"><td>សរុបរួម</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td>${['A','B','C','ABC'].map(L=>cells(T,L)).join('')}</tr></tbody></table>`;
+  return h+repFoot();
+}
+/* ---- 1.3.3 / 1.3.4 reading ---- */
+function repRead(g){
+  const b=S.reading.bench[g]||{},cls=sortedClasses().filter(c=>+c.grade===g);
+  const code=g==3?'១.៣.៣':g==6?'១.៣.៤':'';
+  const rng=blank(b.max)?`${kdAlways(b.min||'...')} ពាក្យឡើងទៅ`:`${kdAlways(b.min)} ទៅ ${kdAlways(b.max)} ពាក្យ`;
+  let h=rHead(code,[`ភាគរយសិស្សថ្នាក់ទី${kdAlways(g)} មានសមត្ថភាពអានតាមស្តង់ដា (${rng} ក្នុង១នាទី)`,`ឆ្នាំសិក្សា ${yr()}`]);
+  const rows=cls.map(c=>({c,...readClass(c.id)})),T=sumRows(rows,['t','f','ok','okF']);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">សិស្សសរុប</th><th rowspan="2">ស្រី</th><th colspan="4">មានសមត្ថភាពអានពី ${kdAlways(b.min||'...')}ពាក្យ ឡើងទៅ ក្នុង១នាទី</th></tr><tr><th>សរុប</th><th>ភាគរយ</th><th>ស្រី</th><th>ភាគរយ</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.ok)}</td><td>${fp(pct(r.ok,r.t))}</td><td>${kd(r.okF)}</td><td>${fp(pct(r.okF,r.f))}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុប</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td><td>${kd(T.ok)}</td><td>${fp(pct(T.ok,T.t))}</td><td>${kd(T.okF)}</td><td>${fp(pct(T.okF,T.f))}</td></tr></tbody></table>`;
+  return h+repFoot();
+}
+function repReadList(id){
+  const c=byId(id);if(!c)return '';const L=S.reading.data[id]||[],b=S.reading.bench[c.grade]||{};
+  let h=rHead('',[`បញ្ជីប្រឡងតេស្តអំណានស្តង់ដា ឆ្នាំសិក្សា ${yr()}`,`ថ្នាក់ទី${clsName(c)} (ស្តង់ដា ${kdAlways(b.min||'...')} ពាក្យ/នាទី)`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម និងនាម</th><th>ភេទ</th><th>ចំនួនពាក្យបានអាន</th><th>ខុសពាក្យ</th><th>រំលងពាក្យ</th><th>ពាក្យត្រូវ/នាទី</th><th>លទ្ធផល</th></tr></thead><tbody>
+  ${L.map((s,i)=>{const e=readEval(s,c.grade);return `<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sexF(s.sex)?'ស្រី':'ប្រុស'}</td>${e.abs?'<td colspan="4">អវត្តមាន</td>':`<td>${kd(s.words)}</td><td>${kd(num(s.wrong))}</td><td>${kd(num(s.skip))}</td><td>${kd(e.c)}</td><td>${e.ok?'ដល់ស្តង់ដា':'មិនទាន់ដល់'}</td>`}</tr>`}).join('')}</tbody></table>`;
+  const r=readClass(id);h+=`<div class="cnt">សិស្សសរុប ${kd(r.t)} នាក់ ស្រី ${kd(r.f)} នាក់ · ដល់ស្តង់ដា ${kd(r.ok)} នាក់ (${fp(pct(r.ok,r.t))}%) ស្រី ${kd(r.okF)} នាក់ (${fp(pct(r.okF,r.f))}%)</div>`;
+  return h+repFoot();
+}
+/* ---- 1.2.1 dropout ---- */
+function dropRows(){return gradeEnrol().map(e=>{const d=S.dropout[e.g]||{};return {...e,dt:num(d.dt),df:num(d.df),it:num(d.it),iF:num(d.iF),why:d.why||''}})}
+function rep121(){
+  const rows=dropRows(),T=sumRows(rows,['t','f','dt','df','it','iF']);
+  let h=rHead('១.២.១',['របាយការណ៍ចុងឆ្នាំសិក្សាស្តីពីស្ថិតិសិស្សបោះបង់ការសិក្សា',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">កម្រិតថ្នាក់</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="4">ចំនួនសិស្សបោះបង់</th><th colspan="2">ចំនួនសិស្សកើន</th><th rowspan="2">មូលហេតុ</th></tr>
+  <tr><th>សរុប</th><th>ភាគរយ</th><th>ស្រី</th><th>ភាគរយ</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>ថ្នាក់ទី${kd(r.g)}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.dt)}</td><td>${fp(pct(r.dt,r.t))}</td><td>${kd(r.df)}</td><td>${fp(pct(r.df,r.f))}</td><td>${kd(r.it)}</td><td>${kd(r.iF)}</td><td class="l">${esc(r.why)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុប</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td><td>${kd(T.dt)}</td><td>${fp(pct(T.dt,T.t))}</td><td>${kd(T.df)}</td><td>${fp(pct(T.df,T.f))}</td><td>${kd(T.it)}</td><td>${kd(T.iF)}</td><td></td></tr></tbody></table>`;
+  return h+repFoot();
+}
+/* ---- 1.2.2 failing ---- */
+function rep122(){
+  const rows=failRows(),T=sumRows(rows,['t','f','pt','pf','ft','ff']);
+  let h=rHead('១.២.២',['របាយការណ៍ស្តីពី ៖ សិស្សធ្លាក់មធ្យមភាគ',`ប្រចាំឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="3">ជាប់មធ្យមភាគ</th><th colspan="3">ធ្លាក់មធ្យមភាគតាមថ្នាក់</th><th colspan="3">ធ្លាក់មធ្យមភាគតាមកម្រិតថ្នាក់</th></tr>
+  <tr>${'<th>សរុប</th><th>ស្រី</th><th>គិតជាភាគរយ</th>'.repeat(3)}</tr></thead><tbody>`;
+  let i=0;gradesPresent().forEach(g=>{const rs=rows.filter(r=>+r.c.grade===g),gt=sumRows(rs,['t','ft','ff']);
+    rs.forEach((r,k)=>{i++;h+=`<tr><td>${kd(i)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.pt)}</td><td>${kd(r.pf)}</td><td>${fp(r.pp)}</td><td>${kd(r.ft)}</td><td>${kd(r.ff)}</td><td>${fp(r.fp)}</td>${k?'':`<td rowspan="${rs.length}">${kd(gt.ft)}</td><td rowspan="${rs.length}">${kd(gt.ff)}</td><td rowspan="${rs.length}">${fp(pct(gt.ft,gt.t))}</td>`}</tr>`})});
+  h+=`<tr class="tot"><td>សរុបរួម</td><td>${kd(rows.length)} ថ្នាក់</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td><td>${kd(T.pt)}</td><td>${kd(T.pf)}</td><td>${fp(pct(T.pt,T.t))}</td><td>${kd(T.ft)}</td><td>${kd(T.ff)}</td><td>${fp(pct(T.ft,T.t))}</td><td>${kd(T.ft)}</td><td>${kd(T.ff)}</td><td>${fp(pct(T.ft,T.t))}</td></tr></tbody></table>`;
+  return h+repFoot();
+}
+const FTYPES={repeat:'បញ្ជីរាយនាមសិស្សធ្លាក់មធ្យមភាគ ដែលត្រូវដាក់ឲ្យរៀនត្រួតថ្នាក់',remedial:'បញ្ជីរាយនាមសិស្សធ្លាក់មធ្យមភាគ ដែលត្រូវរៀនបំប៉នក្នុងមហាវិស្សមកាល'};
+function repFailList(type){
+  const L=S.failList.filter(s=>s.type===type);
+  let h=rHead('១.២.២',[FTYPES[type],`ប្រចាំឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្នាក់ទី</th><th>ថ្ងៃ-ខែ-ឆ្នាំកំណើត</th><th>ឈ្មោះឪពុក/ម្តាយ</th><th>ភូមិ</th><th>ស្ថានភាពគ្រួសារ</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sexF(s.sex)?'ស្រី':'ប្រុស'}</td><td>${esc(clsName(byId(s.cls)))}</td><td>${esc(kd(s.dob||''))}</td><td class="l">${esc(s.parent)}</td><td>${esc(s.village)}</td><td>${esc(s.family)}</td><td>${esc(s.note)}</td></tr>`).join('')||'<tr><td colspan="9">មិនមាន</td></tr>'}</tbody></table>`;
+  if(L.length){const l=L.at(-1);h+=`<div class="cnt">បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី ${kd(L.length)} ឈ្មោះ ${esc(l.name)} ភេទ ${sexF(l.sex)?'ស្រី':'ប្រុស'} (សរុប ${kd(L.length)} នាក់ ស្រី ${kd(L.filter(s=>sexF(s.sex)).length)} នាក់)។</div>`}
+  return h+repFoot();
+}
+/* ---- 1.4.3 scholarship ---- */
+function schCalc(){const s=S.sch,ct=num(s.cardT),rt=num(s.recT);return {ct,cf:num(s.cardF),rt,rf:num(s.recF),p:pct(rt,ct),pf:pct(num(s.recF),num(s.cardF)),amt:num(s.amount)}}
+const riel=n=>kd(Math.round(n).toLocaleString('en-US'));
+function rep143(){
+  const s=S.sch,c=schCalc(),st=S.settings;
+  let h=rHead('១.៤.៣',['របាយការណ៍ស្តីពី',`សិស្សក្រីក្រទទួលបានអាហារូបករណ៍ ក្នុងឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<div class="lt"><p>${esc(st.school)} ក្នុងឆ្នាំសិក្សា ${esc(yr())} នេះ សិស្សដែលមានបណ្ណមូលនិធិសមធម៌ចំនួន ${kd(c.ct)}នាក់ ស្រី${kd(c.cf)}នាក់ ក្នុងនោះសិស្សបានទទួលថវិកាឧបត្ថម្ភពីរាជរដ្ឋាភិបាលចំនួន ${kd(c.rt)}នាក់ ស្រី${kd(c.rf)}នាក់ ក្នុងម្នាក់ៗចំនួន ${riel(c.amt)} រៀល ក្នុង១ខែ។ ថវិកាទាំងនោះត្រូវបញ្ចូលទៅក្នុងកញ្ចប់ថវិកាគ្រួសារ បើកតាមរយៈ${esc(s.via)} វេរលុយ។</p>
+  <table class="rt" style="width:80%;margin-inline:auto"><thead><tr><th rowspan="2">បរិយាយ</th><th colspan="2">ចំនួនសិស្ស</th><th colspan="2">ភាគរយ</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  <tr><td class="l">សិស្សមានបណ្ណមូលនិធិសមធម៌</td><td>${kd(c.ct)}</td><td>${kd(c.cf)}</td><td>${fp(100)}</td><td>${fp(100)}</td></tr>
+  <tr><td class="l">សិស្សបានទទួលអាហារូបករណ៍</td><td>${kd(c.rt)}</td><td>${kd(c.rf)}</td><td>${fp(c.p)}</td><td>${fp(c.pf)}</td></tr>
+  <tr><td class="l">ថវិកាសរុបក្នុង១ខែ (រៀល)</td><td colspan="4">${riel(c.rt*c.amt)} រៀល</td></tr></tbody></table>
+  ${s.extra?`<p>${esc(s.extra)}</p>`:''}
+  <p>សរុបសេចក្តីមក សិស្សក្រីក្រមានបណ្ណមូលនិធិសមធម៌ ${kd(c.ct)}នាក់ ត្រូវបានទទួលថវិកាឧបត្ថម្ភ ${kd(c.rt)}នាក់ គឺស្មើនឹង ${fp(c.p)}%។</p></div>`;
+  return h+dirFoot();
+}
+/* ---- 1.5.1 / 1.2.1 letters ---- */
+function repLetter(k){
+  const L=S[k],st=S.settings,fill=t=>esc(t).replaceAll('{year}',esc(yr())).replaceAll('{school}',esc(st.school));
+  let h=rHead(L.code,['លិខិតបង្គាប់ការ']);
+  h=h.replace('<div class="rp-code">',`<div style="margin:-2px 0 2px">${esc(L.no)}</div><div class="rp-code">`);
+  h+=`<div class="lt"><p>${fill(L.intro)}</p><ol>${L.members.map((m,i)=>`<li><span>${kdAlways(i+1)}.</span><span>${esc(m.p)}</span><span>${esc(m.n)}</span><span>${esc(m.pos)}</span><span>${esc(m.role)}</span></li>`).join('')}</ol>
+  ${L.close.split('\n').filter(x=>x.trim()).map(x=>`<p>${fill(x)}</p>`).join('')}</div>`;
+  return h+dirFoot();
+}
+/* ---- 1.5.2 conduct ---- */
+function conductRows(){return sortedClasses().map(c=>{const d=S.conduct[c.id]||{},t=num(c.total),sk=blank(d.sk)?t:num(d.sk),co=blank(d.co)?t:num(d.co);return {c,t,sk,co}})}
+function rep152(){
+  const rows=conductRows(),T=sumRows(rows,['t','sk','co']);
+  let h=rHead('១.៥.២',['របាយការណ៍ស្ដីពី ៖','ចំនួនថ្នាក់រៀន ដាក់ពិន្ទុបំណិនសម្បទា និងចរិយាសម្បទាដល់សិស្សប្រចាំឆ្នាំ',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម + នាម</th><th rowspan="2">ថ្នាក់</th><th rowspan="2">ចំ.សិស្ស</th><th colspan="2">បំណិនសម្បទា</th><th colspan="2">ចរិយាសម្បទា</th><th rowspan="2">ហត្ថលេខា</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>ចំនួន</th><th>ភាគរយ</th><th>ចំនួន</th><th>ភាគរយ</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.c.teacher)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.sk)}</td><td>${fp(pct(r.sk,r.t))}</td><td>${kd(r.co)}</td><td>${fp(pct(r.co,r.t))}</td><td style="height:26px"></td><td></td></tr>`).join('')}
+  <tr class="tot"><td>សរុប</td><td>${kd(rows.length)} ថ្នាក់</td><td></td><td>${kd(T.t)}</td><td>${kd(T.sk)}</td><td>${fp(pct(T.sk,T.t))}</td><td>${kd(T.co)}</td><td>${fp(pct(T.co,T.t))}</td><td></td><td></td></tr></tbody></table>`;
+  return h+repFoot();
+}
+
+/* ================= preview / print / export ================= */
+function previewBox(id,label){return `<div class="pv-wrap"><div class="pv-bar"><span>${esc(label||'មើលរបាយការណ៍មុនបោះពុម្ព (A4)')}</span>
+<button class="btn s" data-act="print">🖨 បោះពុម្ព / PDF</button><button class="btn s g" data-act="xls">Excel</button><button class="btn s o" data-act="doc">Word</button><button class="btn s o" data-act="copy">ចម្លងតារាង</button></div><div id="${id}"></div></div>`}
+let currentReports=()=>[];
+function doPrint(){
+  const reps=currentReports();if(!reps.length)return;
+  const pa=document.getElementById('printArea');pa.innerHTML=reps.join('');
+  const land=pa.querySelector('.paper.land');let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.append(st)}
+  st.textContent=`@media print{@page{size:A4 ${land?'landscape':'portrait'};margin:0}.paper{padding:12mm 12mm}}`;
+  if(inFrame)toast('ប្រសិនបើផ្ទាំងបោះពុម្ពមិនបើក — សូមទាញយកឯកសារ HTML ហើយបើកក្នុង Chrome');
+  try{window.print()}catch(e){}
+}
+function download(name,mime,text){
+  if(inFrame){toast('ទំព័រមើលនេះមិនអនុញ្ញាតឲ្យទាញយកទេ — សូមប្រើ «ចម្លងតារាង» ឬបើកឯកសារ HTML');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:mime}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function officeDoc(kind){
+  const reps=currentReports().join('<br style="page-break-before:always">');
+  const css=`body{font-family:'Khmer OS Battambang';font-size:11pt}.rp-k,.rp-k2,.rp-t,.rp-left,.r,.nm{font-family:'Khmer OS Muol Light';text-align:center}.rp-left{text-align:left}table{border-collapse:collapse}td,th{border:.5pt solid #000;padding:2px 4px;text-align:center;font-family:'Khmer OS Battambang';font-size:10.5pt}.sig{text-align:right}`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:${kind}" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>${css}</style></head><body>${reps}</body></html>`;
+  const title=(document.querySelector('#app h2')?.textContent||'report').replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+  download(title+(kind==='excel'?'.xls':'.doc'),kind==='excel'?'application/vnd.ms-excel':'application/msword',html);
+}
+async function copyTables(){
+  const d=document.createElement('div');d.innerHTML=currentReports().join('');
+  const out=[...d.querySelectorAll('table.rt')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(out);toast('បានចម្លងតារាង — បិទភ្ជាប់ (Ctrl+V) ក្នុង Excel')}catch(e){toast('មិនអាចចម្លងបាន')}
+}
+
+/* ================= views ================= */
+const V={};
+const NAV=[['home','','ផ្ទាំងដើម'],['setup','','ព័ត៌មានសាលា & ថ្នាក់'],['s132','១.៣.២','បញ្ជីស្រង់ពិន្ទុ'],['s131','១.៣.១','របាយការណ៍សរុបតេស្ត'],['s133','១.៣.៣-៤','អំណានតាមស្តង់ដា'],
+  ['s121','១.២.១','សិស្សបោះបង់'],['s122','១.២.២','សិស្សធ្លាក់មធ្យមភាគ'],['s143','១.៤.៣','អាហារូបករណ៍'],['s151','១.២.១/១.៥.១','លិខិតបង្គាប់ការ'],['s152','១.៥.២','ពិន្ទុសម្បទា'],['data','','ទិន្នន័យ']];
+let view='home';
+function nav(){document.getElementById('nav').innerHTML=NAV.map(([k,c,t])=>`<a href="#${k}" class="${k===view?'on':''}">${c?`<b>${c}</b>`:''}${t}</a>`).join('');
+  document.getElementById('hdrSchool').innerHTML=`${esc(S.settings.school)}<br>ឆ្នាំសិក្សា ${esc(S.settings.year)}`}
+function render(){const v=V[view]||V.home;currentReports=()=>[];document.getElementById('app').innerHTML=v.html();nav();v.calc&&v.calc();}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'home';render();window.scrollTo(0,0)}
+const needClasses=()=>S.classes.length?'':`<div class="note warn">មិនទាន់មានបញ្ជីថ្នាក់។ សូមចូល <a href="#setup">ព័ត៌មានសាលា & ថ្នាក់</a> ដើម្បីបញ្ចូលថ្នាក់ ឬ <a href="#data">ផ្ទុកទិន្នន័យគំរូ</a>។</div>`;
+const inp=(path,cls='',type='text',extra='')=>`<input class="${cls}" data-b="${path}" type="${type}" value="${esc(getP(path)??'')}" ${type==='number'?'inputmode="decimal"':''} ${extra}>`;
+const fld=(lbl,path,type='text',extra='')=>`<label class="f">${lbl}${inp(path,'',type,extra)}</label>`;
+function setPv(id,html){const el=document.getElementById(id);if(el)el.innerHTML=html}
+
+/* ---- home ---- */
+V.home={html(){
+  const kh=gradeSummary('kh'),ma=gradeSummary('ma'),tk=sumRows(kh,['t','ABC']),tm=sumRows(ma,['t','ABC']);
+  const r3=sortedClasses().filter(c=>+c.grade===3).map(c=>readClass(c.id)),r6=sortedClasses().filter(c=>+c.grade===6).map(c=>readClass(c.id));
+  const R3=sumRows(r3,['t','ok']),R6=sumRows(r6,['t','ok']),D=sumRows(dropRows(),['t','dt']),F=sumRows(failRows(),['t','ft']),C=sumRows(conductRows(),['t','sk','co']),sc=schCalc();
+  const cards=[['s121','១.២.១','អត្រាសិស្សបោះបង់ការសិក្សា',pct(D.dt,D.t),`${kd(D.dt)} / ${kd(D.t)} នាក់`,true],
+    ['s122','១.២.២','អត្រាសិស្សធ្លាក់មធ្យមភាគ',pct(F.ft,F.t),`${kd(F.ft)} / ${kd(F.t)} នាក់`,true],
+    ['s131','១.៣.១','ភាសាខ្មែរ និទ្ទេស A B C',pct(tk.ABC,tk.t),`${kd(tk.ABC)} / ${kd(tk.t)} នាក់`],
+    ['s131','១.៣.១','គណិតវិទ្យា និទ្ទេស A B C',pct(tm.ABC,tm.t),`${kd(tm.ABC)} / ${kd(tm.t)} នាក់`],
+    ['s133','១.៣.៣','ថ្នាក់ទី៣ អានតាមស្តង់ដា',pct(R3.ok,R3.t),`${kd(R3.ok)} / ${kd(R3.t)} នាក់`],
+    ['s133','១.៣.៤','ថ្នាក់ទី៦ អានតាមស្តង់ដា',pct(R6.ok,R6.t),`${kd(R6.ok)} / ${kd(R6.t)} នាក់`],
+    ['s143','១.៤.៣','សិស្សក្រីក្របានអាហារូបករណ៍',sc.p,`${kd(sc.rt)} / ${kd(sc.ct)} នាក់`],
+    ['s152','១.៥.២','សិស្សបានពិន្ទុចរិយាសម្បទា',pct(C.co,C.t),`${kd(C.co)} / ${kd(C.t)} នាក់`]];
+  const dist=subj=>gradesPresent().map(g=>{const cls=sortedClasses().filter(c=>+c.grade===g&&(S.scores[c.id]||[]).length);if(!cls.length)return '';
+    const cnt={};GRADES.forEach(L=>cnt[L]=0);let n=0;cls.forEach(c=>{const st=classStats(c.id);GRADES.forEach(L=>{cnt[L]+=st[subj][L][0];n+=st[subj][L][0]})});
+    return `<div class="r"><span>ថ្នាក់ទី${kd(g)}</span><div class="st" title="${GRADES.map(L=>L+': '+cnt[L]).join(' · ')}">${GRADES.map(L=>`<i style="width:${pct(cnt[L],n)}%;background:${GCOL[L]}"></i>`).join('')}</div></div>`}).join('');
+  const dk=dist('kh'),dm=dist('ma');
+  return `<section class="hero"><div><h2>ស្តង់ដារទី១ · លទ្ធផលសិក្សារបស់សិស្ស</h2>
+    <p>${esc(S.settings.school)} · ឆ្នាំសិក្សា ${esc(S.settings.year)} · ${kd(S.classes.length)} ថ្នាក់ · សិស្ស ${kd(S.classes.reduce((a,c)=>a+num(c.total),0))} នាក់</p>
+    <p style="margin-top:12px">បញ្ចូលទិន្នន័យម្ដង — ប្រព័ន្ធគណនានិទ្ទេស A–F ភាគរយសរុប និងភាគរយសិស្សស្រី រួចរៀបចំរបាយការណ៍តាមទម្រង់សូចនាករនីមួយៗសម្រាប់បោះពុម្ព។</p>
+    ${S.classes.length?'':`<p style="margin-top:14px"><a class="btn g" href="#setup" style="text-decoration:none;display:inline-block">ចាប់ផ្ដើម ៖ បញ្ចូលថ្នាក់រៀន</a> <a class="btn o" href="#data" style="text-decoration:none;display:inline-block;color:#fff;border-color:#fff">មើលទិន្នន័យគំរូ</a></p>`}</div>
+    <div>${dk||dm?`<div style="font-weight:700;margin-bottom:6px">ការបែងចែកនិទ្ទេស ភាសាខ្មែរ</div><div class="dist">${dk}</div><div style="font-weight:700;margin:12px 0 6px">ការបែងចែកនិទ្ទេស គណិតវិទ្យា</div><div class="dist">${dm}</div>
+    <div class="lg">${GRADES.map(L=>`<span style="--c:${GCOL[L]}">${L}</span>`).join('')}</div>`:'<p style="opacity:.8">ក្រាហ្វនិទ្ទេសនឹងបង្ហាញនៅទីនេះ បន្ទាប់ពីបញ្ចូលពិន្ទុតេស្ត (១.៣.២)។</p>'}</div></section>
+  <div class="dash">${cards.map(([h,c,t,v,s,low])=>`<a class="ind" href="#${h}"><span class="cd">${c}</span><span class="t">${t}</span><span class="v">${fp(v)}<small> %</small></span><span class="t" style="color:var(--mute)">${s}</span><span class="bar"><i style="width:${Math.min(100,v)}%;${low?'background:var(--clay)':''}"></i></span></a>`).join('')}</div>`;
+}};
+
+/* ---- setup ---- */
+V.setup={html(){
+  return `<h2>ព័ត៌មានសាលា & ថ្នាក់រៀន</h2><p class="lead">ព័ត៌មាននេះប្រើក្នុងក្បាល និងហត្ថលេខារបាយការណ៍ទាំងអស់ ហើយបញ្ជីថ្នាក់ (សិស្សសរុប/ស្រី) ប្រើសម្រាប់គណនា ១.២.១ ១.២.២ និង ១.៥.២។</p>
+  <div class="card"><h3 style="margin-top:0">ព័ត៌មានសាលា</h3><div class="grid">
+  ${fld('ឈ្មោះសាលា','settings.school')}${fld('ទីកន្លែង (សម្រាប់កាលបរិច្ឆេទ)','settings.place')}${fld('កម្រងសាលារៀន','settings.cluster')}${fld('ការិយាល័យ/មន្ទីរ (ជាជម្រើស)','settings.office')}
+  ${fld('លេខកូដសាលា','settings.code')}${fld('ឆ្នាំសិក្សា','settings.year')}${fld('ឈ្មោះនាយកសាលា','settings.director')}${fld('ឈ្មោះនាយករងសាលា','settings.deputy')}
+  ${fld('ឈ្មោះអ្នកធ្វើរបាយការណ៍','settings.reporter')}${fld('តួនាទីអ្នកធ្វើរបាយការណ៍','settings.reporterRole')}</div>
+  <div class="grid" style="margin-top:12px">${fld('កាលបរិច្ឆេទចន្ទគតិ','settings.lunar')}<label class="f">កាលបរិច្ឆេទសុរិយគតិ (ទុកទទេ = ថ្ងៃនេះ)${inp('settings.solar','','text',`placeholder="${esc(solarLine(S.settings.place))}"`)}</label></div>
+  <div class="row" style="margin-top:12px"><label><input type="checkbox" data-b="settings.kdigits" ${S.settings.kdigits?'checked':''}> បង្ហាញលេខខ្មែរ (០១២...) ក្នុងរបាយការណ៍</label>
+  <label><input type="checkbox" data-b="settings.approve" ${S.settings.approve?'checked':''}> បន្ថែម «បានឃើញ និងឯកភាព នាយកសាលា» នៅខាងឆ្វេង</label></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">បញ្ជីថ្នាក់រៀន</h3><div class="row"><button class="btn s o" data-act="mk12">បង្កើត ១ក–៦ខ (១២ ថ្នាក់)</button><button class="btn s" data-act="addcls">+ បន្ថែមថ្នាក់</button></div></div>
+  <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ល.រ</th><th>កម្រិតថ្នាក់</th><th>ផ្នែក</th><th>ឈ្មោះគ្រូបន្ទុកថ្នាក់</th><th>សិស្សសរុប</th><th>ស្រី</th><th>ពិន្ទុតេស្ត (បញ្ចូលរួច)</th><th></th></tr></thead><tbody>
+  ${S.classes.map((c,i)=>`<tr><td>${i+1}</td><td><select data-b="classes.${i}.grade" data-n="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+c.grade===g?'selected':''}>ថ្នាក់ទី${kdAlways(g)}</option>`).join('')}</select></td>
+  <td>${inp(`classes.${i}.sec`,'n')}</td><td>${inp(`classes.${i}.teacher`,'nm')}</td><td>${inp(`classes.${i}.total`,'n','number')}</td><td>${inp(`classes.${i}.female`,'n','number')}</td>
+  <td>${(S.scores[c.id]||[]).length} នាក់</td><td><button class="x" data-act="delcls" data-i="${i}" title="លុប">✕</button></td></tr>`).join('')||'<tr><td colspan="8">មិនទាន់មានថ្នាក់</td></tr>'}
+  ${S.classes.length?`<tr><td colspan="4"><b>សរុប</b></td><td class="c" data-c="ct"></td><td class="c" data-c="cf"></td><td colspan="2"></td></tr>`:''}</tbody></table></div></div>
+  <div class="card"><h3 style="margin-top:0">ពិន្ទុអតិបរមាតេស្តស្តង់ដា (តាមកម្រិតថ្នាក់)</h3><p class="lead" style="margin:0 0 8px">និទ្ទេសភាសាខ្មែរ = (ពិន្ទុអំណាន + សំណេរ) ÷ (ពិន្ទុអតិបរមាអំណាន + សំណេរ) × ១០០។ និទ្ទេសគណិត = ពិន្ទុគណិត ÷ ពិន្ទុអតិបរមា × ១០០។</p>
+  <div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th>${RN.map(n=>`<th>${n}</th>`).join('')}${WN.map(n=>`<th>${n}</th>`).join('')}<th>គណិត</th><th>សរុបភាសាខ្មែរ</th></tr></thead><tbody>
+  ${[1,2,3,4,5,6].map(g=>`<tr><td>ទី${kdAlways(g)}</td>${S.max[g].r.map((v,k)=>`<td>${inp(`max.${g}.r.${k}`,'n','number')}</td>`).join('')}${S.max[g].w.map((v,k)=>`<td>${inp(`max.${g}.w.${k}`,'n','number')}</td>`).join('')}<td>${inp(`max.${g}.m`,'n','number')}</td><td class="c" data-c="mx${g}"></td></tr>`).join('')}</tbody></table></div>
+  <h3>កម្រិតនិទ្ទេស (ភាគរយអប្បបរមា)</h3><div class="row">${['A','B','C','D','E'].map((L,k)=>`<label class="f">${L} ≥ ${inp(`settings.cut.${k}`,'n','number')}</label>`).join('')}<span style="color:var(--mute)">F &lt; ${esc(S.settings.cut[4])}</span></div></div>`;
+},calc(){
+  const q=s=>document.querySelector(`[data-c="${s}"]`);
+  if(q('ct')){q('ct').textContent=S.classes.reduce((a,c)=>a+num(c.total),0);q('cf').textContent=S.classes.reduce((a,c)=>a+num(c.female),0)}
+  for(let g=1;g<=6;g++){const M=S.max[g];q('mx'+g).textContent=M.r.reduce((a,v)=>a+num(v),0)+M.w.reduce((a,v)=>a+num(v),0)}
+}};
+
+/* ---- 1.3.2 scores ---- */
+function ensureCls(key){if(!byId(S.ui[key])&&S.classes.length)S.ui[key]=sortedClasses()[0].id;return byId(S.ui[key])}
+V.s132={html(){
+  const c=ensureCls('cls');
+  let h=`<h2>១.៣.២ បញ្ជីស្រង់ពិន្ទុតេស្តស្តង់ដាចុងឆ្នាំ</h2><p class="lead">បញ្ចូលពិន្ទុតាមជំនាញ — ភាគរយ និងនិទ្ទេស A–F គណនាភ្លាមៗ។ ទុកពិន្ទុទទេទាំងអស់ = អវត្តមាន។</p>${needClasses()}`;
+  if(!c)return h;
+  const M=S.max[c.grade],L=S.scores[c.id]||(S.scores[c.id]=[]);
+  h+=`<div class="card"><div class="row"><label class="f">ជ្រើសថ្នាក់<select data-ui="cls">${clsOptions(c.id)}</select></label>
+  <button class="btn s" data-act="addstu">+ បន្ថែមសិស្ស</button><button class="btn s o" data-act="pastebox">បិទភ្ជាប់ពី Excel</button>${L.length?'<button class="btn s c" data-act="clrstu">លុបបញ្ជីថ្នាក់នេះ</button>':''}</div>
+  <div id="pbox" hidden style="margin-top:10px"><div class="note">ចម្លងជួរពី Excel (ល.រ ជាជម្រើស) ៖ <b>ឈ្មោះ · ភេទ · ពិន្ទុអំណាន៥ · ពិន្ទុសំណេរ៤ · គណិត</b> រួចបិទភ្ជាប់ខាងក្រោម។ ជួរឈរទទេ «..........» ត្រូវបានរំលងដោយស្វ័យប្រវត្តិ។</div>
+  <textarea id="pasteTxt" placeholder="ខេន ស្រីលីន	ស្រី	77	9	72	88	50	27	5	15	22.5	25"></textarea><div class="row" style="margin-top:6px"><button class="btn s" data-act="dopaste">បញ្ចូល (បន្ថែម)</button><button class="btn s o" data-act="dopaste" data-replace="1">បញ្ចូល (ជំនួសបញ្ជីចាស់)</button></div></div>
+  <div class="scroll" style="margin-top:12px"><table class="ed"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម និងនាម</th><th rowspan="2">ភេទ</th><th colspan="5">ផ្នែកអំណាន</th><th colspan="4">ផ្នែកសំណេរ</th><th>គណិត</th><th colspan="2">ភាសាខ្មែរ</th><th colspan="2">គណិតវិទ្យា</th><th rowspan="2"></th></tr>
+  <tr>${M.r.map((v,k)=>`<th title="${RN[k]}">${RN[k].split('-')[0]}<br>/${v}</th>`).join('')}${M.w.map((v,k)=>`<th title="${WN[k]}">${WN[k].split('-')[0]}<br>/${v}</th>`).join('')}<th>/${M.m}</th><th>%</th><th>និទ្ទេស</th><th>%</th><th>និទ្ទេស</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${i+1}</td><td>${inp(`scores.${c.id}.${i}.name`,'nm')}</td><td><select data-b="scores.${c.id}.${i}.sex"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(s.sex)?'selected':''}>ស្រី</option></select></td>
+  ${s.r.map((v,k)=>`<td>${inp(`scores.${c.id}.${i}.r.${k}`,'n','number',`data-mx="${M.r[k]}"`)}</td>`).join('')}${s.w.map((v,k)=>`<td>${inp(`scores.${c.id}.${i}.w.${k}`,'n','number',`data-mx="${M.w[k]}"`)}</td>`).join('')}
+  <td>${inp(`scores.${c.id}.${i}.m`,'n','number',`data-mx="${M.m}"`)}</td><td class="c" data-c="kp${i}"></td><td class="c" data-c="kg${i}"></td><td class="c" data-c="mp${i}"></td><td class="c" data-c="mg${i}"></td><td><button class="x" data-act="delstu" data-i="${i}">✕</button></td></tr>`).join('')}
+  </tbody></table></div><div id="stu-sum" class="note" style="margin-top:12px"></div></div>${previewBox('pv','បញ្ជីស្រង់ពិន្ទុ (A4 ផ្ដេក)')}`;
+  return h;
+},calc(){
+  const c=byId(S.ui.cls);if(!c)return;const L=S.scores[c.id]||[];
+  const tag=g=>`<span class="g${g}">${g}</span>`;
+  L.forEach((s,i)=>{const e=evalStu(s,c.grade),q=k=>document.querySelector(`[data-c="${k}${i}"]`);if(!q('kp'))return;
+    if(e.abs){q('kp').textContent='អវត្តមាន';q('kg').textContent='';q('mp').textContent='';q('mg').textContent='';return}
+    q('kp').textContent=e.kp.toFixed(2);q('kg').innerHTML=tag(e.kg);q('mp').textContent=e.mp.toFixed(2);q('mg').innerHTML=tag(e.mg)});
+  document.querySelectorAll('input[data-mx]').forEach(el=>el.classList.toggle('bad',!blank(el.value)&&(num(el.value)>num(el.dataset.mx)||num(el.value)<0)));
+  const st=classStats(c.id);
+  const ss=document.getElementById('stu-sum');if(ss)ss.innerHTML=`សិស្ស <b>${st.t}</b> នាក់ ស្រី <b>${st.f}</b> · អវត្តមាន ${st.abs} · ភាសាខ្មែរ ${GRADES.map(g=>`${g}=${st.kh[g][0]}`).join(' ')} · គណិត ${GRADES.map(g=>`${g}=${st.ma[g][0]}`).join(' ')}`;
+  currentReports=()=>[rep132(c.id)];setPv('pv',currentReports()[0]);
+}};
+
+/* ---- 1.3.1 summary ---- */
+V.s131={html(){
+  const subj=S.ui.subj,rows=gradeSummary(subj);
+  return `<h2>១.៣.១ របាយការណ៍សរុបតេស្តស្តង់ដាចុងឆ្នាំ</h2><p class="lead">គណនាពីបញ្ជីស្រង់ពិន្ទុ (១.៣.២) ដោយស្វ័យប្រវត្តិ។ កម្រិតថ្នាក់ដែលមិនទាន់មានបញ្ជីពិន្ទុ អាចបញ្ចូលចំនួនដោយផ្ទាល់ខាងក្រោម។</p>${needClasses()}
+  <div class="tabs2"><button data-subj="kh" class="${subj==='kh'?'on':''}">ភាសាខ្មែរ</button><button data-subj="ma" class="${subj==='ma'?'on':''}">គណិតវិទ្យា</button><button data-act="printboth" class="">បោះពុម្ពទាំងពីរមុខវិជ្ជា</button></div>
+  ${rows.some(r=>!r.auto)?`<div class="card"><h3 style="margin-top:0">បញ្ចូលដោយផ្ទាល់ (កម្រិតថ្នាក់គ្មានបញ្ជីពិន្ទុ) — ${subj==='kh'?'ភាសាខ្មែរ':'គណិតវិទ្យា'}</h3><div class="scroll"><table class="ed"><thead><tr><th>កម្រិត</th><th>សិស្សសរុប</th><th>ស្រី</th><th>A</th><th>A ស្រី</th><th>B</th><th>B ស្រី</th><th>C</th><th>C ស្រី</th></tr></thead><tbody>
+  ${rows.filter(r=>!r.auto).map(r=>`<tr><td>ទី${kdAlways(r.g)}</td>${['t','f','A','AF','B','BF','C','CF'].map(k=>`<td>${inp(`manual131.${subj}.${r.g}.${k}`,'n','number')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:''}
+  <div id="chk"></div>${previewBox('pv','របាយការណ៍សរុប (A4 ផ្ដេក)')}`;
+},calc(){
+  const subj=S.ui.subj,rows=gradeSummary(subj),bad=rows.filter(r=>r.ABC>r.t||r.ABCF>r.f||r.f>r.t);
+  document.getElementById('chk').innerHTML=bad.length?`<div class="note warn">ពិនិត្យ ៖ ថ្នាក់ទី${bad.map(r=>r.g).join(', ')} មានចំនួននិទ្ទេស ឬសិស្សស្រី លើសចំនួនសិស្សសរុប។</div>`:'';
+  currentReports=()=>[rep131(subj)];setPv('pv',currentReports()[0]);
+}};
+
+/* ---- 1.3.3/1.3.4 reading ---- */
+V.s133={html(){
+  const g=+S.ui.rgrade,b=S.reading.bench[g],cls=sortedClasses().filter(c=>+c.grade===g);
+  if(!cls.some(c=>c.id===S.ui.cls2))S.ui.cls2=cls[0]?.id||'';
+  const c=byId(S.ui.cls2),L=c?(S.reading.data[c.id]||(S.reading.data[c.id]=[])):[];
+  return `<h2>១.៣.៣ / ១.៣.៤ សិស្សមានសមត្ថភាពអានតាមស្តង់ដា</h2><p class="lead">ពាក្យត្រូវក្នុង១នាទី = ចំនួនពាក្យបានអាន − ខុសពាក្យ − រំលងពាក្យ។ សិស្ស «ដល់ស្តង់ដា» ពេលពាក្យត្រូវ ≥ ស្តង់ដាអប្បបរមា។</p>${needClasses()}
+  <div class="tabs2">${[1,2,3,4,5,6].map(x=>`<button data-rg="${x}" class="${x===g?'on':''}">ថ្នាក់ទី${kdAlways(x)}${x===3?' (១.៣.៣)':x===6?' (១.៣.៤)':''}</button>`).join('')}</div>
+  <div class="card"><div class="row">${fld('ស្តង់ដាអប្បបរមា (ពាក្យ/នាទី)',`reading.bench.${g}.min`,'number')}${fld('ស្តង់ដាអតិបរមា',`reading.bench.${g}.max`,'number')}
+  ${cls.length?`<label class="f">ថ្នាក់<select data-ui="cls2">${cls.map(x=>`<option value="${x.id}" ${x.id===S.ui.cls2?'selected':''}>ថ្នាក់ទី${esc(clsName(x))}</option>`).join('')}</select></label>`:'<span class="note warn">គ្មានថ្នាក់ក្នុងកម្រិតនេះ</span>'}</div>
+  ${c?`<div class="row" style="margin-top:10px"><button class="btn s" data-act="addrd">+ បន្ថែមសិស្ស</button><button class="btn s o" data-act="rdfrom">ទាញឈ្មោះពីបញ្ជីពិន្ទុ ១.៣.២</button><button class="btn s o" data-act="pastebox">បិទភ្ជាប់ពី Excel</button>${L.length?'<button class="btn s c" data-act="clrrd">លុបបញ្ជី</button>':''}</div>
+  <div id="pbox" hidden style="margin-top:10px"><div class="note">ជួរ ៖ <b>ឈ្មោះ · ភេទ · ចំនួនពាក្យបានអាន · ខុសពាក្យ · រំលងពាក្យ</b> (សរសេរ A ឬ អ = អវត្តមាន)</div><textarea id="pasteTxt"></textarea><div class="row" style="margin-top:6px"><button class="btn s" data-act="dopasterd">បញ្ចូល</button></div></div>
+  ${L.length?`<div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ល.រ</th><th>គោត្តនាម និងនាម</th><th>ភេទ</th><th>ពាក្យបានអាន</th><th>ខុសពាក្យ</th><th>រំលងពាក្យ</th><th>អវត្តមាន</th><th>ពាក្យត្រូវ/នាទី</th><th>លទ្ធផល</th><th></th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${i+1}</td><td>${inp(`reading.data.${c.id}.${i}.name`,'nm')}</td><td><select data-b="reading.data.${c.id}.${i}.sex"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(s.sex)?'selected':''}>ស្រី</option></select></td>
+  <td>${inp(`reading.data.${c.id}.${i}.words`,'n','number')}</td><td>${inp(`reading.data.${c.id}.${i}.wrong`,'n','number')}</td><td>${inp(`reading.data.${c.id}.${i}.skip`,'n','number')}</td><td><input type="checkbox" data-b="reading.data.${c.id}.${i}.abs" ${s.abs?'checked':''}></td><td class="c" data-c="rc${i}"></td><td class="c" data-c="ro${i}"></td><td><button class="x" data-act="delrd" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`:
+  `<div class="note">មិនទាន់មានបញ្ជីឈ្មោះ — អាចបញ្ចូលតួលេខសង្ខេបដោយផ្ទាល់ ៖</div><div class="row">${fld('សិស្សសរុប',`reading.manual.${c.id}.t`,'number')}${fld('ស្រី',`reading.manual.${c.id}.f`,'number')}${fld('ដល់ស្តង់ដា សរុប',`reading.manual.${c.id}.ok`,'number')}${fld('ដល់ស្តង់ដា ស្រី',`reading.manual.${c.id}.okF`,'number')}</div>`}`:''}
+  <div id="rd-sum" class="note" style="margin-top:12px"></div></div>
+  <div class="tabs2"><button data-rv="sum" class="${S.ui.rv!=='list'?'on':''}">របាយការណ៍សរុបតាមថ្នាក់</button><button data-rv="list" class="${S.ui.rv==='list'?'on':''}">បញ្ជីលទ្ធផលសិស្ស</button></div>${previewBox('pv')}`;
+},calc(){
+  const g=+S.ui.rgrade,c=byId(S.ui.cls2);
+  if(c){(S.reading.data[c.id]||[]).forEach((s,i)=>{const e=readEval(s,g),a=document.querySelector(`[data-c="rc${i}"]`),b=document.querySelector(`[data-c="ro${i}"]`);if(!a)return;
+    a.textContent=e.abs?'—':e.c;b.innerHTML=e.abs?'អវត្តមាន':e.ok?'<span class="gA">ដល់</span>':'<span class="gF">មិនដល់</span>'});
+    const r=readClass(c.id);document.getElementById('rd-sum').innerHTML=`ថ្នាក់ទី${esc(clsName(c))} ៖ សិស្ស ${r.t} ស្រី ${r.f} · ដល់ស្តង់ដា <b>${r.ok}</b> (${pct(r.ok,r.t).toFixed(2)}%) · ស្រី ${r.okF} (${pct(r.okF,r.f).toFixed(2)}%)`}
+  else document.getElementById('rd-sum').hidden=true;
+  currentReports=()=>[S.ui.rv==='list'&&c?repReadList(c.id):repRead(g)];setPv('pv',currentReports()[0]);
+}};
+
+/* ---- 1.2.1 dropout ---- */
+V.s121={html(){
+  const rows=dropRows();
+  return `<h2>១.២.១ ស្ថិតិសិស្សបោះបង់ការសិក្សា</h2><p class="lead">សិស្សសរុប/ស្រី តាមកម្រិតថ្នាក់ យកពីបញ្ជីថ្នាក់រៀនដោយស្វ័យប្រវត្តិ។ បញ្ចូលតែចំនួនបោះបង់ កើន និងមូលហេតុ។ លិខិតបង្គាប់ការប្រព័ន្ធរំលឹកជាមុន នៅក្នុង <a href="#s151">លិខិតបង្គាប់ការ</a>។</p>${needClasses()}
+  <div class="card scroll"><table class="ed"><thead><tr><th rowspan="2">កម្រិតថ្នាក់</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="2">បោះបង់</th><th colspan="2">កើន (ផ្ទេរចូល)</th><th rowspan="2">មូលហេតុ</th><th rowspan="2">អត្រាបោះបង់</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>ថ្នាក់ទី${kdAlways(r.g)}</td><td>${r.t}</td><td>${r.f}</td>${['dt','df','it','iF'].map(k=>`<td>${inp(`dropout.${r.g}.${k}`,'n','number')}</td>`).join('')}<td>${inp(`dropout.${r.g}.why`,'nm')}</td><td class="c" data-c="dr${r.g}"></td></tr>`).join('')}</tbody></table><div id="chk"></div></div>${previewBox('pv')}`;
+},calc(){
+  const rows=dropRows();rows.forEach(r=>{const e=document.querySelector(`[data-c="dr${r.g}"]`);if(e)e.textContent=pct(r.dt,r.t).toFixed(2)+'%'});
+  const bad=rows.filter(r=>r.df>r.dt||r.dt>r.t||r.iF>r.it);document.getElementById('chk').innerHTML=bad.length?`<div class="note warn">ពិនិត្យថ្នាក់ទី${bad.map(r=>r.g).join(', ')} ៖ ចំនួនស្រីលើសចំនួនសរុប ឬបោះបង់លើសចំនួនសិស្ស។</div>`:'';
+  currentReports=()=>[rep121()];setPv('pv',currentReports()[0]);
+}};
+
+/* ---- 1.2.2 failing ---- */
+V.s122={html(){
+  const ft=S.ui.ftype,L=S.failList;
+  return `<h2>១.២.២ សិស្សធ្លាក់មធ្យមភាគ</h2><p class="lead">បញ្ចូលចំនួនសិស្សជាប់មធ្យមភាគ — ចំនួនធ្លាក់ = សរុប − ជាប់ គណនាតាមថ្នាក់ និងតាមកម្រិតថ្នាក់។</p>${needClasses()}
+  <div class="card scroll"><table class="ed"><thead><tr><th rowspan="2">ថ្នាក់</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="2">ជាប់មធ្យមភាគ</th><th colspan="3">ធ្លាក់មធ្យមភាគ</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>%</th></tr></thead><tbody>
+  ${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${num(c.female)}</td><td>${inp(`pass.${c.id}.t`,'n','number')}</td><td>${inp(`pass.${c.id}.f`,'n','number')}</td><td class="c" data-c="ft${c.id}"></td><td class="c" data-c="ff${c.id}"></td><td class="c" data-c="fp${c.id}"></td></tr>`).join('')}</tbody></table><div id="chk"></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">បញ្ជីរាយនាមសិស្សធ្លាក់មធ្យមភាគ</h3><button class="btn s" data-act="addfail">+ បន្ថែមសិស្ស</button></div>
+  ${L.length?`<div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ល.រ</th><th>គោត្តនាម+នាម</th><th>ភេទ</th><th>ថ្នាក់</th><th>ថ្ងៃខែឆ្នាំកំណើត</th><th>ឪពុក/ម្តាយ</th><th>ភូមិ</th><th>ស្ថានភាពគ្រួសារ</th><th>ផ្សេងៗ</th><th>ប្រភេទ</th><th></th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${i+1}</td><td>${inp(`failList.${i}.name`,'nm')}</td><td><select data-b="failList.${i}.sex"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(s.sex)?'selected':''}>ស្រី</option></select></td>
+  <td><select data-b="failList.${i}.cls" data-full="1"><option value="">—</option>${clsOptions(s.cls)}</select></td><td>${inp(`failList.${i}.dob`)}</td><td>${inp(`failList.${i}.parent`)}</td><td>${inp(`failList.${i}.village`)}</td>
+  <td><select data-b="failList.${i}.family">${['','ក្រីក្រ','មធ្យម','លែងលះ','នៅជាមួយយាយតា','កំព្រា','ឪពុកម្តាយធ្វើការឆ្ងាយ'].map(o=>`<option ${o===s.family?'selected':''}>${o}</option>`).join('')}</select></td><td>${inp(`failList.${i}.note`)}</td>
+  <td><select data-b="failList.${i}.type" data-full="1"><option value="repeat">រៀនត្រួតថ្នាក់</option><option value="remedial" ${s.type==='remedial'?'selected':''}>រៀនបំប៉ន</option></select></td><td><button class="x" data-act="delfail" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="lead" style="margin:8px 0 0">មិនទាន់មានឈ្មោះ</p>'}</div>
+  <div class="tabs2"><button data-fv="stat" class="${ft==='stat'?'on':''}">របាយការណ៍ស្ថិតិ</button><button data-fv="repeat" class="${ft==='repeat'?'on':''}">បញ្ជីរៀនត្រួតថ្នាក់</button><button data-fv="remedial" class="${ft==='remedial'?'on':''}">បញ្ជីរៀនបំប៉នមហាវិស្សមកាល</button></div>${previewBox('pv')}`;
+},calc(){
+  const rows=failRows();rows.forEach(r=>{const q=k=>document.querySelector(`[data-c="${k}${r.c.id}"]`);if(!q('ft'))return;q('ft').textContent=r.ft;q('ff').textContent=r.ff;q('fp').textContent=r.fp.toFixed(2)});
+  const bad=rows.filter(r=>r.pt>r.t||r.pf>r.f||r.pf>r.pt||r.ff<0);const T=sumRows(rows,['ft']);const nl=S.failList.length;
+  document.getElementById('chk').innerHTML=(bad.length?`<div class="note warn">ពិនិត្យថ្នាក់ ${bad.map(r=>clsName(r.c)).join(', ')} ៖ ចំនួនជាប់លើសចំនួនសិស្ស ឬស្រីលើសសរុប។</div>`:'')+(nl&&nl!==T.ft?`<div class="note">ចំនួនសិស្សធ្លាក់តាមស្ថិតិ = ${T.ft} នាក់ ប៉ុន្តែបញ្ជីរាយនាមមាន ${nl} នាក់។</div>`:'');
+  const ft=S.ui.ftype;currentReports=()=>[ft==='repeat'||ft==='remedial'?repFailList(ft):rep122()];setPv('pv',currentReports()[0]);
+}};
+
+/* ---- 1.4.3 ---- */
+V.s143={html(){return `<h2>១.៤.៣ សិស្សក្រីក្រទទួលបានអាហារូបករណ៍</h2><p class="lead">បញ្ចូលចំនួនសិស្សមានបណ្ណមូលនិធិសមធម៌ និងចំនួនបានទទួល — អត្ថបទរបាយការណ៍ ភាគរយ និងថវិកាសរុប រៀបចំដោយស្វ័យប្រវត្តិ។</p>
+  <div class="card"><div class="grid">${fld('សិស្សមានបណ្ណសមធម៌ សរុប','sch.cardT','number')}${fld('— ស្រី','sch.cardF','number')}${fld('បានទទួលអាហារូបករណ៍ សរុប','sch.recT','number')}${fld('— ស្រី','sch.recF','number')}${fld('ថវិកាម្នាក់ក្នុង១ខែ (រៀល)','sch.amount','number')}${fld('បើកតាមរយៈ','sch.via')}</div>
+  <label class="f" style="margin-top:10px">កថាខណ្ឌបន្ថែម (ជាជម្រើស)<textarea data-b="sch.extra">${esc(S.sch.extra)}</textarea></label><div id="chk" class="note" style="margin-top:10px"></div></div>${previewBox('pv','A4 បញ្ឈរ')}`},
+calc(){const c=schCalc();document.getElementById('chk').innerHTML=`ភាគរយទទួលបាន ៖ <b>${c.p.toFixed(2)}%</b> (ស្រី ${c.pf.toFixed(2)}%) · ថវិកាសរុប/ខែ ${Math.round(c.rt*c.amt).toLocaleString('en-US')} រៀល${c.rt>c.ct||c.rf>c.cf?' · <b style="color:var(--clay)">ចំនួនទទួលលើសចំនួនមានបណ្ណ!</b>':''}`;
+  currentReports=()=>[rep143()];setPv('pv',currentReports()[0])}};
+
+/* ---- letters ---- */
+V.s151={html(){
+  const k=S.ui.ltype==='cns'?'cns':'ews',L=S[k];
+  return `<h2>លិខិតបង្គាប់ការ</h2><p class="lead">គណៈកម្មការប្រព័ន្ធរំលឹកជាមុន (ទប់ស្កាត់ការបោះបង់ការសិក្សា) និងគណៈកម្មការផ្តល់ប្រឹក្សាដល់សិស្សរងអំពើហិង្សា។ {year} និង {school} ត្រូវជំនួសដោយស្វ័យប្រវត្តិ។</p>
+  <div class="tabs2"><button data-lt="ews" class="${k==='ews'?'on':''}">ប្រព័ន្ធរំលឹកជាមុន</button><button data-lt="cns" class="${k==='cns'?'on':''}">គណៈកម្មការផ្តល់ប្រឹក្សា</button></div>
+  <div class="card"><div class="grid">${fld('លេខសូចនាករ',`${k}.code`)}${fld('លេខលិខិត',`${k}.no`)}</div>
+  <label class="f" style="margin-top:10px">សេចក្តីផ្តើម<textarea data-b="${k}.intro">${esc(L.intro)}</textarea></label>
+  <div class="row" style="justify-content:space-between;margin-top:12px"><h3 style="margin:0">សមាជិក (${L.members.length} នាក់)</h3><div class="row"><button class="btn s o" data-act="genmem">បង្កើតពីបញ្ជីថ្នាក់ & គ្រូ</button><button class="btn s" data-act="addmem">+ បន្ថែម</button></div></div>
+  <div class="scroll" style="margin-top:8px"><table class="ed"><thead><tr><th>ល.រ</th><th>ងារ</th><th>ឈ្មោះ</th><th>មុខតំណែង</th><th>តួនាទី</th><th></th></tr></thead><tbody>
+  ${L.members.map((m,i)=>`<tr><td>${i+1}</td><td><select data-b="${k}.members.${i}.p">${PREF.map(p=>`<option ${p===m.p?'selected':''}>${p}</option>`).join('')}</select></td><td>${inp(`${k}.members.${i}.n`,'nm')}</td><td>${inp(`${k}.members.${i}.pos`,'nm')}</td>
+  <td><select data-b="${k}.members.${i}.role">${['ប្រធាន','អនុប្រធាន','លេខាធិការ','សមាជិក'].map(p=>`<option ${p===m.role?'selected':''}>${p}</option>`).join('')}</select></td><td><button class="x" data-act="delmem" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <label class="f" style="margin-top:10px">សេចក្តីបញ្ចប់ (មួយបន្ទាត់ = មួយកថាខណ្ឌ)<textarea data-b="${k}.close" style="min-height:120px">${esc(L.close)}</textarea></label></div>${previewBox('pv','A4 បញ្ឈរ — ហត្ថលេខានាយកសាលា')}`;
+},calc(){const k=S.ui.ltype==='cns'?'cns':'ews';currentReports=()=>[repLetter(k)];setPv('pv',currentReports()[0])}};
+
+/* ---- 1.5.2 ---- */
+V.s152={html(){return `<h2>១.៥.២ ថ្នាក់រៀនដាក់ពិន្ទុបំណិនសម្បទា និងចរិយាសម្បទា</h2><p class="lead">ទុកទទេ = ដាក់ពិន្ទុគ្រប់សិស្សក្នុងថ្នាក់ (១០០%)។ ឈ្មោះគ្រូ និងចំនួនសិស្ស យកពីបញ្ជីថ្នាក់។</p>${needClasses()}
+  <div class="card scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូបន្ទុកថ្នាក់</th><th>ចំ.សិស្ស</th><th>បំណិនសម្បទា</th><th>%</th><th>ចរិយាសម្បទា</th><th>%</th></tr></thead><tbody>
+  ${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td><td>${num(c.total)}</td><td>${inp(`conduct.${c.id}.sk`,'n','number',`placeholder="${num(c.total)}"`)}</td><td class="c" data-c="sk${c.id}"></td><td>${inp(`conduct.${c.id}.co`,'n','number',`placeholder="${num(c.total)}"`)}</td><td class="c" data-c="co${c.id}"></td></tr>`).join('')}</tbody></table></div>${previewBox('pv')}`},
+calc(){conductRows().forEach(r=>{const a=document.querySelector(`[data-c="sk${r.c.id}"]`);if(!a)return;a.textContent=pct(r.sk,r.t).toFixed(2);document.querySelector(`[data-c="co${r.c.id}"]`).textContent=pct(r.co,r.t).toFixed(2)});
+  currentReports=()=>[rep152()];setPv('pv',currentReports()[0])}};
+
+/* ---- data ---- */
+V.data={html(){return `<h2>គ្រប់គ្រងទិន្នន័យ</h2><p class="lead">ទិន្នន័យរក្សាទុកក្នុងកម្មវិធីរុករកនេះ (localStorage) លើកុំព្យូទ័រនេះតែប៉ុណ្ណោះ។ សូមរក្សាទុកច្បាប់ចម្លង (Backup) ជាប្រចាំ។</p>
+  <div class="dash"><div class="card"><h3 style="margin-top:0">រក្សាទុក / ស្ដារ</h3><div class="row"><button class="btn" data-act="backup">ទាញយក Backup (.json)</button><button class="btn o" data-act="copyjson">ចម្លង JSON</button></div>
+  <label class="f" style="margin-top:12px">ស្ដារពីឯកសារ Backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div>
+  <div class="card"><h3 style="margin-top:0">ទិន្នន័យគំរូ</h3><p style="margin:0 0 10px">ផ្ទុកថ្នាក់ ១២ ពិន្ទុតេស្ត អំណាន និងស្ថិតិគំរូ ដើម្បីសាកល្បងការគណនា (ឈ្មោះសិស្សជាឈ្មោះសម្មតិ)។ ទិន្នន័យបច្ចុប្បន្ននឹងត្រូវជំនួស។</p><button class="btn g" data-act="sample">ផ្ទុកទិន្នន័យគំរូ</button></div>
+  <div class="card"><h3 style="margin-top:0">ចាប់ផ្ដើមឆ្នាំសិក្សាថ្មី</h3><p style="margin:0 0 10px">លុបពិន្ទុ អំណាន និងស្ថិតិទាំងអស់ ប៉ុន្តែរក្សាព័ត៌មានសាលា និងបញ្ជីថ្នាក់។</p><button class="btn c" data-act="newyear">សម្អាតទិន្នន័យឆ្នាំ</button>
+  <p style="margin:14px 0 6px">ឬលុបទាំងអស់ ៖</p><button class="btn c" data-act="reset">លុបទិន្នន័យទាំងអស់</button></div></div><div id="confirm"></div>`}};
+
+/* ================= sample data ================= */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function loadSample(){
+  const keep=S.settings;S=fresh();S.settings={...S.settings,...keep};const R=rng(2025);
+  const T=[[33,18,31,18],[34,12,32,11],[47,22,47,22],[45,17,42,16],[51,17,51,17],[48,22,46,21],[44,29,44,29],[44,22,44,22],[33,22,33,22],[33,18,33,18],[34,14,34,14],[32,15,32,15]];
+  T.forEach((t,i)=>{const g=Math.floor(i/2)+1,sec=i%2?'ខ':'ក',c={id:'s'+i,grade:g,sec,teacher:`គ្រូថ្នាក់ទី${kdAlways(g)}${sec}`,total:t[0],female:t[1]};S.classes.push(c);S.pass[c.id]={t:t[2],f:t[3]};
+    const M=S.max[g],L=[];const sexes=Array.from({length:t[0]},(_,k)=>k<t[1]?'ស្រី':'ប្រុស').sort(()=>R()-.5);
+    sexes.forEach((sx,k)=>{const ab=Math.min(1,Math.max(.12,.45+R()*.55)),sc=m=>Math.round(m*Math.min(1,ab*(.85+R()*.3)));
+      L.push({name:`សិស្សទី ${kdAlways(k+1)}`,sex:sx,r:M.r.map(sc),w:M.w.map(sc),m:Math.round(M.m*Math.min(1,Math.max(.1,ab*(.8+R()*.35)))),abs:k===t[0]-1&&i%3===0});
+    });S.scores[c.id]=L;
+    if(g===3||g===6){const b=S.reading.bench[g];S.reading.data[c.id]=L.map(s=>{const w=Math.round(num(b.min)*(.7+R()*.55));return {name:s.name,sex:s.sex,words:w,wrong:Math.floor(R()*3),skip:Math.floor(R()*3),abs:false}})}
+  });
+  S.dropout={2:{it:1},3:{it:1,iF:1},5:{it:1,iF:1,why:'ផ្ទេរចូល'}};
+  S.sch={...S.sch,cardT:84,cardF:44,recT:84,recF:44};
+  S.failList=[{name:'សិស្សសម្មតិ ក',sex:'ប្រុស',cls:'s0',dob:'១៣/០៧/២០១៨',parent:'',village:'',family:'ក្រីក្រ',note:'',type:'repeat'},{name:'សិស្សសម្មតិ ខ',sex:'ស្រី',cls:'s3',dob:'០៦/១២/២០១៦',parent:'',village:'',family:'មធ្យម',note:'',type:'remedial'}];
+  genMembers('ews');genMembers('cns');
+}
+function genMembers(k){
+  const st=S.settings,cls=sortedClasses(),M=[{p:'លោក',n:st.director,pos:'នាយកសាលា',role:'ប្រធាន'},{p:'លោក',n:st.deputy,pos:'នាយករងសាលា',role:'អនុប្រធាន'}];
+  if(k==='ews'){M.push({p:'លោក',n:'',pos:'សមាជិក គ.គ.ស',role:'អនុប្រធាន'},{p:'លោក',n:st.reporter,pos:'លេខាធិការ / ICT',role:'សមាជិក'},{p:'លោក',n:'',pos:'បណ្ណារក្ស',role:'សមាជិក'});
+    cls.forEach(c=>M.push({p:'លោក',n:c.teacher||'',pos:`គ្រូបន្ទុកថ្នាក់ទី${kdAlways(c.grade)} (${c.sec})`,role:'សមាជិក'}));
+    for(let i=0;i<3;i++)M.push({p:i<2?'កុមារា':'កុមារី',n:'',pos:'ក្រុមប្រឹក្សាកុមារ',role:'សមាជិក'});
+    cls.forEach(c=>M.push({p:'លោក',n:'',pos:`ប្រធាន គ.គ.ថ ថ្នាក់ទី${kdAlways(c.grade)} (${c.sec})`,role:'សមាជិក'}));}
+  else{M.push({p:'លោក',n:st.reporter,pos:'លេខាធិការ / ICT',role:'សមាជិក'});
+    cls.filter(c=>c.sec==='ក').forEach(c=>M.push({p:'លោក',n:c.teacher||'',pos:`គ្រូបន្ទុកថ្នាក់ទី${kdAlways(c.grade)} (${c.sec})`,role:'សមាជិក'}));
+    for(let i=0;i<6;i++)M.push({p:i<2?'កុមារា':'កុមារី',n:'',pos:'ក្រុមប្រឹក្សាកុមារ',role:'សមាជិក'});}
+  S[k].members=M;
+}
+
+/* ================= paste parsing ================= */
+function rowsFrom(txt){return txt.split(/\r?\n/).map(l=>l.split('\t').map(x=>x.trim())).filter(r=>r.some(x=>x))}
+function parseScores(txt){return rowsFrom(txt).map(r=>{
+  if(/^[\d០-៩]+$/.test(r[0])&&r[1]&&!/^[\d.០-៩]+$/.test(r[1]))r=r.slice(1);
+  let name=r[0],sex=r[1],rest=r.slice(2);
+  if(!/^(ប|ស|ប្រុស|ស្រី|m|f)$/i.test(sex||'')){rest=r.slice(1);sex='ប្រុស'}
+  if(rest.length>=11&&(rest[5]===''||/^\.+$/.test(rest[5])))rest.splice(5,1);
+  const v=i=>blank(rest[i])?'':num(rest[i]);
+  return {name,sex:sexF(sex)?'ស្រី':'ប្រុស',r:[0,1,2,3,4].map(v),w:[5,6,7,8].map(v),m:v(9),abs:false}})}
+function parseRead(txt){return rowsFrom(txt).map(r=>{if(/^[\d០-៩]+$/.test(r[0])&&r[1])r=r.slice(1);
+  const abs=/^(a|អ|អវត្តមាន)$/i.test(r[2]||'');return {name:r[0],sex:sexF(r[1])?'ស្រី':'ប្រុស',words:abs?'':num(r[2]),wrong:num(r[3]),skip:num(r[4]),abs}})}
+const newStu=()=>({name:'',sex:'ប្រុស',r:['','','','',''],w:['','','',''],m:'',abs:false});
+
+/* ================= events ================= */
+const app=document.getElementById('app');
+app.addEventListener('input',e=>{const el=e.target,p=el.dataset.b;if(!p||el.type==='file')return;
+  let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number')v=el.value===''?'':num(el.value);if(el.dataset.n)v=+v;
+  setP(p,v);save();
+  if(el.dataset.full)render();else{V[view].calc&&V[view].calc();if(p.startsWith('settings.'))nav()}});
+app.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.ui){S.ui[el.dataset.ui]=el.value;save();render();return}
+  if(el.id==='restoreFile'&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);S=deepMerge(fresh(),j);save();toast('បានស្ដារទិន្នន័យ');location.hash='#home';render()}catch(x){toast('ឯកសារមិនត្រឹមត្រូវ')}};fr.readAsText(el.files[0])}
+  if(el.dataset.b&&(el.tagName==='SELECT')&&el.dataset.n)render();});
+function ask(msg,fn){const box=document.getElementById('confirm')||app.appendChild(Object.assign(document.createElement('div'),{id:'confirm'}));
+  box.innerHTML=`<div class="note warn" style="position:sticky;bottom:10px">${esc(msg)} <button class="btn s c" id="yes">បាទ/ចាស បន្ត</button> <button class="btn s o" id="no">បោះបង់</button></div>`;
+  box.querySelector('#yes').onclick=()=>{box.innerHTML='';fn()};box.querySelector('#no').onclick=()=>box.innerHTML='';box.scrollIntoView({block:'nearest'})}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.act,c=byId(S.ui.cls);
+  if(d.subj){S.ui.subj=d.subj;save();render();return}
+  if(d.rg){S.ui.rgrade=+d.rg;save();render();return}
+  if(d.rv){S.ui.rv=d.rv;save();render();return}
+  if(d.fv){S.ui.ftype=d.fv;save();render();return}
+  if(d.lt){S.ui.ltype=d.lt;save();render();return}
+  if(!a)return;
+  const A={
+    print:doPrint,xls:()=>officeDoc('excel'),doc:()=>officeDoc('word'),copy:copyTables,
+    printboth:()=>{currentReports=()=>[rep131('kh'),rep131('ma')];doPrint();V.s131.calc()},
+    addcls:()=>{const g=S.classes.length?Math.min(6,+sortedClasses().at(-1).grade):1;S.classes.push({id:uid(),grade:g,sec:'',teacher:'',total:'',female:''});render()},
+    mk12:()=>{const go=()=>{S.classes=[];for(let g=1;g<=6;g++)['ក','ខ'].forEach(s=>S.classes.push({id:uid(),grade:g,sec:s,teacher:'',total:'',female:''}));save();render()};S.classes.length?ask('ជំនួសបញ្ជីថ្នាក់បច្ចុប្បន្ន?',go):go()},
+    delcls:()=>{const cl=S.classes[+d.i];ask(`លុបថ្នាក់ ${clsName(cl)} និងទិន្នន័យរបស់វា?`,()=>{S.classes.splice(+d.i,1);delete S.scores[cl.id];delete S.reading.data[cl.id];save();render()})},
+    addstu:()=>{S.scores[c.id].push(newStu());render();const ins=app.querySelectorAll('input.nm');ins[ins.length-1]?.focus()},
+    delstu:()=>{S.scores[c.id].splice(+d.i,1);render()},
+    clrstu:()=>ask('លុបបញ្ជីពិន្ទុថ្នាក់នេះទាំងអស់?',()=>{S.scores[c.id]=[];save();render()}),
+    pastebox:()=>{const p=document.getElementById('pbox');p.hidden=!p.hidden;if(!p.hidden)document.getElementById('pasteTxt').focus()},
+    dopaste:()=>{const L=parseScores(document.getElementById('pasteTxt').value);if(!L.length)return toast('គ្មានទិន្នន័យ');S.scores[c.id]=d.replace?L:[...S.scores[c.id],...L];toast(`បានបញ្ចូល ${L.length} នាក់`);render()},
+    addrd:()=>{S.reading.data[S.ui.cls2].push({name:'',sex:'ប្រុស',words:'',wrong:'',skip:'',abs:false});render()},
+    delrd:()=>{S.reading.data[S.ui.cls2].splice(+d.i,1);render()},
+    clrrd:()=>ask('លុបបញ្ជីអំណានថ្នាក់នេះ?',()=>{S.reading.data[S.ui.cls2]=[];save();render()}),
+    rdfrom:()=>{const src=S.scores[S.ui.cls2]||[];if(!src.length)return toast('ថ្នាក់នេះមិនទាន់មានបញ្ជីពិន្ទុ ១.៣.២');const have=new Set(S.reading.data[S.ui.cls2].map(s=>s.name));
+      src.filter(s=>!have.has(s.name)).forEach(s=>S.reading.data[S.ui.cls2].push({name:s.name,sex:s.sex,words:'',wrong:'',skip:'',abs:false}));render()},
+    dopasterd:()=>{const L=parseRead(document.getElementById('pasteTxt').value);S.reading.data[S.ui.cls2].push(...L);toast(`បានបញ្ចូល ${L.length} នាក់`);render()},
+    addfail:()=>{S.failList.push({name:'',sex:'ប្រុស',cls:'',dob:'',parent:'',village:'',family:'',note:'',type:S.ui.ftype==='remedial'?'remedial':'repeat'});render()},
+    delfail:()=>{S.failList.splice(+d.i,1);render()},
+    addmem:()=>{const k=S.ui.ltype==='cns'?'cns':'ews';S[k].members.push({p:'លោក',n:'',pos:'',role:'សមាជិក'});render()},
+    delmem:()=>{const k=S.ui.ltype==='cns'?'cns':'ews';S[k].members.splice(+d.i,1);render()},
+    genmem:()=>{const k=S.ui.ltype==='cns'?'cns':'ews';const go=()=>{genMembers(k);save();render()};S[k].members.length?ask('ជំនួសបញ្ជីសមាជិកបច្ចុប្បន្ន?',go):go()},
+    backup:()=>download(`backup-standard1-${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(S,null,1)),
+    copyjson:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('បានចម្លង JSON')}catch(x){toast('មិនអាចចម្លងបាន')}},
+    sample:()=>ask('ជំនួសទិន្នន័យបច្ចុប្បន្នដោយទិន្នន័យគំរូ?',()=>{loadSample();save();location.hash='#home';render();toast('បានផ្ទុកទិន្នន័យគំរូ')}),
+    newyear:()=>ask('សម្អាតពិន្ទុ អំណាន និងស្ថិតិទាំងអស់?',()=>{const f=fresh();Object.assign(S,{scores:{},reading:{...S.reading,data:{},manual:{}},manual131:f.manual131,pass:{},failList:[],dropout:{},conduct:{},sch:{...f.sch,amount:S.sch.amount,via:S.sch.via}});save();toast('រួចរាល់');render()}),
+    reset:()=>ask('លុបទិន្នន័យទាំងអស់ ហើយមិនអាចត្រឡប់វិញបានទេ?',()=>{S=fresh();save();location.hash='#home';render()})
+  };
+  if(A[a]){A[a]();save()}
+});
+window.addEventListener('hashchange',route);
+load();route();
+}
+</script>
+<style id="ux-theme">
+/* ===== UX theme: same design as the teacher-helper launcher (SchoolFree) ===== */
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#0b1220;--mute:#5b6578;--line:#e5e8f0;--pine:#3454d1;--pine2:#2a45b8;--gold:#e0b04a;--clay:#c94a5c;--soft:#eef2ff;--hv:#f3f5fa;
+ --ui:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',system-ui,sans-serif;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--sh2:0 10px 28px -12px rgba(16,24,40,.22);--c1:#5b8cff;--c2:#2f55d4}
+html[data-std="2"]{--c1:#34d399;--c2:#0f9d74}html[data-std="3"]{--c1:#fbbf24;--c2:#d97706}html[data-std="4"]{--c1:#a78bfa;--c2:#6d28d9}html[data-std="5"]{--c1:#fb7185;--c2:#be123c}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--card:#151c30;--ink:#e8ecf6;--mute:#9aa6bd;--line:#262f47;--soft:#1e2a52;--hv:#1c2540;--pine2:#8fa6ff;--sh:0 1px 2px rgba(0,0,0,.45);--sh2:0 12px 30px -12px rgba(0,0,0,.7)}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+input,select,textarea,button{font-family:var(--ui)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:12px clamp(14px,3vw,32px) 0;box-shadow:var(--sh);position:sticky;top:0;z-index:8}
+.seal{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;font:700 20px var(--ui);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 14px -8px var(--c2)}
+.top h1{font:700 clamp(17px,2.2vw,22px)/1.5 var(--ui);color:var(--ink)}
+.top p{color:var(--mute);opacity:1;font-size:13.5px}
+.top .sch{color:var(--mute);font-size:13px}
+.ux-home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-height:40px}
+.ux-home:hover{background:var(--hv)}
+html.embed .top{display:none}html.embed header{padding-top:6px}
+nav{gap:4px;margin-top:10px;padding-bottom:8px;scrollbar-width:thin}
+nav a{color:var(--mute);border-radius:10px;padding:8px 12px;font-weight:500;font-size:14px}
+nav a:hover{background:var(--hv);color:var(--ink)}
+nav a.on{background:var(--soft);color:var(--pine2);font-weight:700}
+nav a b{color:var(--c2);font-weight:700}
+nav a.on b{color:var(--pine2)}
+html[data-theme=dark] nav a.on{color:#a9bbff}
+main{max-width:1320px}
+h2{font:700 21px/1.55 var(--ui);color:var(--ink)}
+h3{color:var(--ink)}
+.lead{color:var(--mute)}
+.card{border-radius:16px;border-color:var(--line);box-shadow:var(--sh)}
+input,select,textarea{border-radius:10px;border-color:var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pine);box-shadow:0 0 0 4px rgba(52,84,209,.14)}
+.btn{background:var(--pine);border-radius:10px;font-weight:600;box-shadow:0 6px 14px -10px rgba(52,84,209,.9)}
+.btn:hover{filter:none;background:var(--pine2)}
+html[data-theme=dark] .btn:hover{background:#4561e0}
+.btn.g{background:linear-gradient(135deg,#f6d77e,#e0b04a);color:#1b2440;box-shadow:none}
+.btn.o{background:var(--card);color:var(--pine2);border:1px solid var(--line);box-shadow:none}
+.btn.o:hover{background:var(--hv)}
+.btn.c{background:var(--clay);box-shadow:none}
+.btn.s{border-radius:9px}
+.x{border-radius:9px}
+.tabs2 button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:500}
+.tabs2 button:hover{background:var(--hv);color:var(--ink)}
+.tabs2 button.on{background:var(--soft);border-color:transparent;color:var(--pine2);font-weight:700}
+html[data-theme=dark] .tabs2 button.on{color:#a9bbff}
+.note{background:var(--soft);border-inline-start-color:var(--c1);border-radius:10px}
+.warn{border-inline-start-color:var(--clay)}
+table.ed th{background:var(--hv);color:var(--ink)}
+table.ed th,table.ed td{border-color:var(--line)}
+table.ed td.c{color:var(--pine2)}
+.pv-wrap{background:var(--hv);border:1px solid var(--line);border-radius:16px}
+html[data-theme=dark] .pv-wrap{background:#0f1626}
+.hero{position:relative;overflow:hidden;color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);
+ background:radial-gradient(60% 120% at 100% 0,color-mix(in srgb,var(--c2) 15%,transparent),transparent 60%),radial-gradient(50% 100% at 0 100%,rgba(15,157,116,.08),transparent 60%),var(--card)}
+.hero h2{color:var(--ink);font-size:23px}
+.hero p{color:var(--mute);opacity:1}
+.hero .btn.o{color:var(--pine2)!important;border-color:var(--line)!important}
+.hero .btn.g{color:#1b2440!important}
+.dist .st{background:var(--hv)}
+.dist .r{color:var(--ink)}
+.lg{color:var(--mute)}
+.dash{gap:14px}
+.ind{border-radius:16px;border-color:var(--line);box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ind:hover{border-color:color-mix(in srgb,var(--c2) 45%,var(--line));box-shadow:var(--sh2);transform:translateY(-2px)}
+.ind .cd{color:var(--c2);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c1) 14%,var(--card));border-radius:999px;padding:0 10px;align-self:flex-start}
+.ind .v{font-family:var(--ui);color:var(--ink)}
+.ind .bar{background:var(--hv)}
+.ind .bar i{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.toast{background:#0b1220;border-radius:12px}
+html[data-theme=dark] .toast{background:#e8ecf6;color:#0b1220}
+#confirm>div{border-radius:12px}
+@media(max-width:700px){.ux-home span{display:none}header{position:relative}}
+@media print{header,html.embed header{display:none}}
+</style>
+</body>
+</html>

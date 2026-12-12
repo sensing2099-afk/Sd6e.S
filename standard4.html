@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ប្រព័ន្ធកិច្ចការស្តង់ដារទី៤</title>
+<meta name="claude:search" content="A Khmer-language web app for primary-school quality assurance Standard 4 (learning environment and technology). Staff keep weekly library borrow and return logs, teacher agreement tables, environment and safety statements, activity reports with participant totals, food-vendor meeting minutes with dates and times written out in Khmer, an ICT training plan with automatic week ranges, and duty letters for projector use, computer classes and sports sub-committees. It works like a set of linked report templates in one offline page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#101a16);--card:light-dark(#fff,#18251f);--ink:light-dark(#1b2420,#e9efe9);--mute:light-dark(#5d6a63,#9fb0a6);--line:light-dark(#d9d3c4,#2d3d35);--pine:#1f4d3a;--pine2:light-dark(#1f4d3a,#5fa883);--gold:#c9a227;--clay:light-dark(#b5543c,#e08a70);--soft:light-dark(#eef4ef,#1d2d25);--kh:'Khmer OS Battambang','Battambang',sans-serif;--muol:'Khmer OS Muol Light','Moul',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--kh);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.dataset.std='4';try{var t=localStorage.getItem('ux-theme');if(t)d.dataset.theme=t}catch(e){}
+var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}if(emb&&/[?&]hub=1/.test(location.search))d.classList.add('embed');
+function ping(){try{if(emb)parent.postMessage({ux:'route',std:4,view:location.hash.slice(1)||'home'},'*')}catch(e){}}
+addEventListener('hashchange',ping);addEventListener('load',ping);
+addEventListener('message',function(e){if(e.data&&e.data.ux==='theme')d.dataset.theme=e.data.theme})})();</script>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;padding:14px clamp(14px,3vw,32px) 0}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seal{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font:20px var(--muol);flex:none;box-shadow:0 0 0 3px #ffffff33}
+.top h1{font:clamp(18px,2.6vw,26px)/1.3 var(--muol);margin:0;font-weight:400}
+.top p{margin:0;opacity:.8;font-size:14px}
+.top .sch{margin-inline-start:auto;text-align:end;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;color:#ffffffcc;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;font-size:14px;white-space:nowrap}
+nav a b{color:var(--gold);font-weight:700;margin-inline-end:6px}
+nav a.on{background:var(--bg);color:var(--ink)}nav a.on b{color:var(--clay)}
+nav a:focus-visible{outline:2px solid var(--gold)}
+</style>
+<header>
+  <div class="top">
+    <a class="ux-home" href="index.html" title="ទំព័រដើម ប្រព័ន្ធកិច្ចការស្តង់ដារ"><b>‹</b><span>ទំព័រដើម</span></a>
+    <div class="seal">៤</div>
+    <div><h1>ប្រព័ន្ធកិច្ចការស្តង់ដារទី៤</h1><p>បរិយាកាសសិក្សា បណ្ណាល័យ សុវត្ថិភាព និងបច្ចេកវិទ្យា · គណនារបាយការណ៍ដោយស្វ័យប្រវត្តិ</p></div>
+    <div class="sch" id="hdrSchool"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 60px}
+h2{font:22px/1.4 var(--muol);font-weight:400;margin:4px 0 4px;color:var(--pine2)}
+h3{font-size:17px;margin:18px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+label.f input,label.f select,label.f textarea{font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+textarea{width:100%;min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;background:var(--pine);color:#fff;cursor:pointer;font-weight:700}
+.btn.g{background:var(--gold);color:#1b2420}.btn.c{background:var(--clay)}.btn.o{background:transparent;color:var(--pine2);border:1.5px solid var(--pine2)}
+.btn.s{padding:4px 10px;min-height:34px;font-weight:400}
+.btn:hover{filter:brightness(1.08)}
+.x{border:0;background:none;color:var(--clay);cursor:pointer;font-size:18px;min-width:34px;min-height:34px;border-radius:8px}
+.x:hover{background:var(--soft)}
+.note{background:var(--soft);border-inline-start:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.warn{border-inline-start-color:var(--clay)}
+table.ed{border-collapse:collapse;width:100%;font-size:14px}
+table.ed th,table.ed td{border:1px solid var(--line);padding:3px 4px;text-align:center;vertical-align:middle}
+table.ed th{background:var(--soft);font-weight:700;font-size:13px;line-height:1.35}
+table.ed input,table.ed select{min-height:34px;padding:3px 5px;width:100%;border-radius:6px;text-align:center;font-size:15px}
+table.ed input.nm{text-align:start;min-width:150px}
+table.ed input[type=checkbox]{width:auto;min-height:0;transform:scale(1.25)}
+.rt.tiny{font-size:10.5px}.rt.tiny th,.rt.tiny td{padding:1px 2px}
+table.ed input.n{width:62px;-moz-appearance:textfield}
+table.ed input::-webkit-outer-spin-button,table.ed input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+table.ed select{min-width:76px}
+table.ed td.c{font-weight:700;color:var(--pine2);white-space:nowrap}
+table.ed input.bad{border-color:var(--clay);background:light-dark(#fbe7e1,#3b201a)}
+.gA,.gB,.gC{color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.gA{background:#1f7a4f}.gB{background:#3d8c6a}.gC{background:#8a9a3c}
+.gD,.gE{background:#e5b94b;color:#1b2420;border-radius:6px;padding:1px 8px;display:inline-block}
+.gF{background:var(--clay);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs2 button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;cursor:pointer;min-height:38px}
+.tabs2 button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pv-wrap{background:light-dark(#e9e4d8,#0b120f);border-radius:14px;padding:14px;overflow-x:auto}
+.pv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pv-bar span{color:var(--mute);font-size:13px;margin-inline-end:auto}
+</style>
+<main id="app"></main>
+
+<style>
+/* ---------- official report (preview + print) ---------- */
+.paper{background:#fff;color:#000;margin:0 auto;box-shadow:0 2px 14px #0003;padding:14mm 12mm;font:12.5px/1.65 var(--kh);width:210mm}
+.paper.land{width:297mm}
+.rp-k{text-align:center;font:15px/1.6 var(--muol)}
+.rp-k2{text-align:center;font:13px/1.6 var(--muol)}
+.orn{text-align:center;color:#000;letter-spacing:2px;font-size:12px;margin:-2px 0 4px}
+.rp-left{font:12.5px/1.7 var(--muol);margin-top:-6px}
+.rp-left div{font-family:var(--muol)}
+.rp-code{font-weight:700;margin:2px 0}
+.rp-t{text-align:center;font:14px/1.75 var(--muol)}
+.rp-t2{text-align:center;font-weight:700;font-size:13.5px}
+table.rt{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+table.rt th,table.rt td{border:1px solid #000;padding:2px 4px;text-align:center;vertical-align:middle;line-height:1.45}
+table.rt th{font-weight:700;background:#f1f1f1}
+table.rt td.l{text-align:start}
+table.rt tr.tot td{font-weight:700;background:#f7f7f7}
+.sig{display:flex;justify-content:space-between;margin-top:10px;page-break-inside:avoid;gap:20px}
+.sig .b{text-align:center;min-width:240px}
+.sig .b .r{font-family:var(--muol);font-size:12.5px}
+.sig .b .nm{font-family:var(--muol);margin-top:52px;font-size:12.5px}
+.sig .sp{flex:1}
+.lt p{text-indent:1.2cm;margin:6px 0;text-align:justify}
+.lt ol{list-style:none;padding:0;margin:6px 0 6px 1.2cm}
+.lt li{display:grid;grid-template-columns:2.4em 5em 9em minmax(0,1fr) minmax(0,12em);gap:4px}
+.lt li.h{display:block;font-weight:700;margin:6px 0 2px -0.6cm}
+.chk{font-family:Arial,sans-serif}
+.cnt{margin:4px 0}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;inset:0 auto auto 0}
+  header,main{display:none}
+  .paper{box-shadow:none;margin:0;page-break-after:always;width:auto}
+  .paper:last-child{page-break-after:auto}
+  table.rt th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="printArea"></div>
+
+<style>
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px}
+.ind:hover{border-color:var(--pine2)}
+.ind .cd{font-weight:700;color:var(--clay)}
+.ind .v{font:34px/1.1 var(--kh);font-weight:700;color:var(--pine2)}
+.ind .v small{font-size:15px;color:var(--mute);font-weight:400}
+.ind .t{font-size:14px}
+.ind .bar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:4px}
+.ind .bar i{display:block;height:100%;background:var(--gold)}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--pine);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero h2{color:var(--gold);font-size:24px}
+.hero p{margin:4px 0;opacity:.9}
+.dist{display:grid;gap:6px}
+.dist .r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.dist .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#ffffff22}
+.dist .st i{display:block;height:100%}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 4px 16px #0004;z-index:9;font-size:14px;max-width:92vw}
+@media(max-width:600px){.top .sch{margin:0;text-align:start}.paper{transform-origin:top left}}
+</style>
+
+<script>
+{
+const KEY='std4-qa-v1',KEY1='std1-qa-v1',KEY2='std2-qa-v1',KEY3='std3-qa-v1';
+const KD='០១២៣៤៥៦៧៨៩';
+const MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const SYM=[8,9,10,11,0,1,2,3,4,5,6,7];
+const WD=['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+const PREF=['លោក','លោកស្រី','កញ្ញា','ព្រះតេជគុណ','ព្រះគ្រូ','អាចារ្យ'];
+const GRADES=['A','B','C','D','E','F'];
+const inFrame=(()=>{if(/[?&]hub=1/.test(location.search))return false;try{return window.self!==window.top}catch(e){return true}})();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/[០-៩]/g,d=>KD.indexOf(d)).replace(',','.'));return isFinite(n)?n:0};
+const blank=v=>v===''||v==null;
+const kdAlways=v=>String(v).replace(/\d/g,d=>KD[d]);
+const kd=v=>S.settings.kdigits?kdAlways(v):String(v);
+const pct=(a,b)=>b?a*100/b:0;
+const fp=v=>kd((Math.round(v*100)/100).toFixed(2));
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const sexF=v=>/^(ស|ស្រី|f|female)$/i.test(String(v||'').trim());
+const sx=v=>sexF(v)?'ស្រី':'ប្រុស';
+const mName=m=>MONTHS[m];
+
+/* ================= report pieces ================= */
+function rHead(code,titles,land){
+  const st=S.settings;
+  return `<div class="paper${land?' land':''}"><div class="rp-k">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="rp-k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="orn">✤✤✤</div>
+  <div class="rp-left">${st.office?`<div>${esc(st.office)}</div>`:''}${st.cluster?`<div>${esc(st.cluster)}</div>`:''}<div>${esc(st.school)}</div></div>
+  ${code?`<div class="rp-code">${esc(kdAlways(code))}</div>`:''}${titles.map((t,i)=>`<div class="${i?'rp-t2':'rp-t'}">${esc(t)}</div>`).join('')}`;
+}
+function rFoot(role,name,left){
+  const st=S.settings;
+  const L=left||(st.approve?{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:st.director}:null);
+  const lh=L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>';
+  return `<div class="sig">${lh}<div class="b"><div>${esc(st.lunar)}</div><div>${esc(st.solar||solarLine(st.place))}</div><div class="r">${esc(role)}</div><div class="nm">${esc(name)}</div></div></div></div>`;
+}
+const repFoot=()=>rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter);
+const dirFoot=()=>rFoot('នាយកសាលា',S.settings.director,{a:'',r:'',n:''});
+const yr=()=>S.settings.year;
+const stopLine=(L,nameKey='name')=>L.length?`<div class="cnt">បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី ${kd(L.length)} ឈ្មោះ ${esc(L.at(-1)[nameKey])} ភេទ ${sx(L.at(-1).sex)} (សរុប ${kd(L.length)} នាក់ ស្រី ${kd(L.filter(s=>sexF(s.sex)).length)} នាក់)។</div>`:'';
+const fill=t=>esc(t).replaceAll('{year}',esc(yr())).replaceAll('{school}',esc(S.settings.school));
+const paras=t=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>`<p>${fill(x)}</p>`).join('');
+
+
+/* ================= preview / print / export ================= */
+function previewBox(label){return `<div class="pv-wrap"><div class="pv-bar"><span>${esc(label||'មើលរបាយការណ៍មុនបោះពុម្ព (A4)')}</span>
+<button class="btn s" data-act="print">🖨 បោះពុម្ព / PDF</button><button class="btn s g" data-act="xls">Excel</button><button class="btn s o" data-act="doc">Word</button><button class="btn s o" data-act="copy">ចម្លងតារាង</button></div><div id="pv"></div></div>`}
+let currentReports=()=>[];
+function doPrint(){const reps=currentReports();if(!reps.length)return;const pa=document.getElementById('printArea');pa.innerHTML=reps.join('');
+  const land=pa.querySelector('.paper.land');let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.append(st)}
+  st.textContent=`@media print{@page{size:A4 ${land?'landscape':'portrait'};margin:0}.paper{padding:12mm 12mm}}`;
+  if(inFrame)toast('ប្រសិនបើផ្ទាំងបោះពុម្ពមិនបើក — សូមទាញយកឯកសារ HTML ហើយបើកក្នុង Chrome');try{window.print()}catch(e){}}
+function download(name,mime,text){if(inFrame){toast('ទំព័រមើលនេះមិនអនុញ្ញាតឲ្យទាញយកទេ — សូមប្រើ «ចម្លងតារាង» ឬបើកឯកសារ HTML');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:mime}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function officeDoc(kind){const reps=currentReports().join('<br style="page-break-before:always">');
+  const css=`body{font-family:'Khmer OS Battambang';font-size:11pt}.rp-k,.rp-k2,.rp-t,.rp-left,.r,.nm{font-family:'Khmer OS Muol Light';text-align:center}.rp-left{text-align:left}table{border-collapse:collapse}td,th{border:.5pt solid #000;padding:2px 4px;text-align:center;font-family:'Khmer OS Battambang';font-size:10.5pt}.sig{text-align:right}`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:${kind}" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>${css}</style></head><body>${reps}</body></html>`;
+  const title=(document.querySelector('#app h2')?.textContent||'report').replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+  download(title+(kind==='excel'?'.xls':'.doc'),kind==='excel'?'application/vnd.ms-excel':'application/msword',html)}
+async function copyTables(){const d=document.createElement('div');d.innerHTML=currentReports().join('');
+  const out=[...d.querySelectorAll('table.rt')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(out);toast('បានចម្លងតារាង — បិទភ្ជាប់ (Ctrl+V) ក្នុង Excel')}catch(e){toast('មិនអាចចម្លងបាន')}}
+
+
+/* ================= UI helpers ================= */
+const inp=(path,cls='',type='text',extra='')=>`<input class="${cls}" data-b="${path}" type="${type}" value="${esc(getP(path)??'')}" ${type==='number'?'inputmode="decimal"':''} ${extra}>`;
+const fld=(lbl,path,type='text',extra='')=>`<label class="f">${lbl}${inp(path,'',type,extra)}</label>`;
+const sexSel=path=>`<select data-b="${path}"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(getP(path))?'selected':''}>ស្រី</option></select>`;
+const chk=(path,lbl='')=>`<label><input type="checkbox" data-b="${path}" ${getP(path)?'checked':''}> ${lbl}</label>`;
+const ta=(path,lbl,h=110)=>`<label class="f">${lbl}<textarea data-b="${path}" style="min-height:${h}px">${esc(getP(path)??'')}</textarea></label>`;
+const needClasses=()=>S.classes.length?'':`<div class="note warn">មិនទាន់មានបញ្ជីថ្នាក់។ សូមចូល <a href="#setup">ព័ត៌មានសាលា & ថ្នាក់</a> ឬ <a href="#data">ផ្ទុកទិន្នន័យគំរូ</a>។</div>`;
+const sub=(page,list)=>{const cur=S.ui.sub[page]||list[0][0];return {cur,html:`<div class="tabs2">${list.map(([k,l])=>`<button data-sub="${page}:${k}" class="${k===cur?'on':''}">${l}</button>`).join('')}</div>`}};
+const monSel=(key,list=SYM)=>`<label class="f">ខែ<select data-ui="${key}">${list.map(m=>`<option value="${m}" ${+S.ui[key]===m?'selected':''}>${mName(m)}</option>`).join('')}</select></label>`;
+const gradeChecks=path=>`<div class="row">${[1,2,3,4,5,6].map(g=>`<label><input type="checkbox" data-arr="${path}" value="${g}" ${getP(path).map(Number).includes(g)?'checked':''}> ទី${kdAlways(g)}</label>`).join('')}</div>`;
+const monthChecks=path=>`<div class="row">${SYM.map(m=>`<label><input type="checkbox" data-arr="${path}" value="${m}" ${getP(path).map(Number).includes(m)?'checked':''}> ${mName(m)}</label>`).join('')}</div>`;
+/* generic list editor: cols = [key,label,kind,opts] */
+function listEd(path,cols,tpl){const L=getP(path)||[];
+  return `<div class="scroll"><table class="ed"><thead><tr><th>ល.រ</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+  ${L.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(([k,l,kind,o])=>{const p=`${path}.${i}.${k}`;
+    if(kind==='sex')return `<td>${sexSel(p)}</td>`;if(kind==='num')return `<td>${inp(p,'n','number')}</td>`;
+    if(kind==='sel')return `<td><select data-b="${p}">${o.map(x=>`<option ${x===r[k]?'selected':''}>${x}</option>`).join('')}</select></td>`;
+    if(kind==='grade')return `<td><select data-b="${p}" data-n="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+r[k]===g?'selected':''}>ទី${kdAlways(g)}</option>`).join('')}</select></td>`;
+    if(kind==='calc')return `<td class="c" data-c="${o}${i}"></td>`;
+    if(kind==='date')return `<td>${inp(p,'','date')}</td>`;
+    if(kind==='chk')return `<td><input type="checkbox" data-b="${p}" ${r[k]?'checked':''}></td>`;
+    if(kind==='cls')return `<td><select data-b="${p}"><option value="">—</option>${clsOptions(r[k],o)}</select></td>`;
+    return `<td>${inp(p,kind==='wide'?'nm':'')}</td>`}).join('')}<td><button class="x" data-act="delrow" data-p="${path}" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" data-act="addrow" data-p="${path}" data-tpl='${esc(JSON.stringify(tpl))}'>+ បន្ថែមជួរ</button></div>`}
+
+
+
+function today(){const d=new Date();return {d:d.getDate(),m:d.getMonth(),y:d.getFullYear()}}
+function solarLine(place){const t=today();return `${place||'.......'} ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`}
+function sumRows(rows,keys){const t={};keys.forEach(k=>t[k]=rows.reduce((a,r)=>a+num(r[k]),0));return t}
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks.at(-1)]=v}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+const sortedClasses=()=>[...S.classes].sort((a,b)=>a.grade-b.grade||String(a.sec).localeCompare(String(b.sec),'km'));
+const clsName=c=>c?kd(c.grade)+' '+(c.sec||''):'';
+const byId=id=>S.classes.find(c=>c.id===id);
+function clsOptions(sel,list){return (list||sortedClasses()).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>ថ្នាក់ទី${esc(clsName(c))}</option>`).join('')}
+
+/* ================= Khmer number & date words ================= */
+const KW=['សូន្យ','មួយ','ពីរ','បី','បួន','ប្រាំ','ប្រាំមួយ','ប្រាំពីរ','ប្រាំបី','ប្រាំបួន'];
+const KT=['','ដប់','ម្ភៃ','សាមសិប','សែសិប','ហាសិប','ហុកសិប','ចិតសិប','ប៉ែតសិប','កៅសិប'];
+const w3=n=>{const h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;return (h?KW[h]+'រយ':'')+(t?KT[t]:'')+(o?KW[o]:'')};
+function kWords(n){n=Math.round(Math.abs(num(n)));if(!n)return 'សូន្យ';const b=Math.floor(n/1e9),m=Math.floor(n/1e6)%1000,k=Math.floor(n/1e3)%1000,r=n%1000;
+  return (b?w3(b)+'ប៊ីលាន':'')+(m?w3(m)+'លាន':'')+(k?w3(k)+'ពាន់':'')+(r?w3(r):'')}
+const rielWords=n=>`${kWords(n)}រៀលគត់`;
+const riel=n=>kd(Math.round(num(n)).toLocaleString('en-US'));
+function timeWords(hm){const m=/^(\d{1,2}):(\d{2})$/.exec(hm||'');if(!m)return '..........';const H=+m[1],M=+m[2],h12=H>12?H-12:H||12;
+  const per=H<12?'ព្រឹក':H<17?'រសៀល':'ល្ងាច';return `${kWords(h12)}${M?` និង${kWords(M)}នាទី`:''}${per}`}
+const isoD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?{y:+m[1],m:+m[2]-1,d:+m[3]}:null};
+const dKh=v=>{const t=isoD(v);return t?`ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`:'ថ្ងៃទី....... ខែ....... ឆ្នាំ.......'};
+const wday=v=>{const t=isoD(v);return t?WD[new Date(t.y,t.m,t.d).getDay()]:''};
+const dWords=v=>{const t=isoD(v);return t?`ឆ្នាំ${kWords(t.y)} ខែ${MONTHS[t.m]} ថ្ងៃទី${kWords(t.d)}`:'ឆ្នាំ........ ខែ........ ថ្ងៃទី........'};
+const y0=()=>num((String(S.settings.year).match(/[\d០-៩]{4}/)||[''])[0])||today().y;
+const monthYear=m=>m>=8?y0():y0()+1;
+
+const PRE={"s457t": "ការរក្សាសន្តិសុខសណ្ដាប់ធ្នាប់ ការការពារកុមារ និងការបង្ការគ្រោះថា្នក់មហន្តរាយផ្សេងៗ", "s457": ["សាលារៀនមានរបងព័ទ្ធជុំវិញ និង មានទ្វារសម្រាប់ចេញ ចូល ។", "សាលាមានបែងចែកគ្រូប្រចាំសប្ដាហ៍ រួមជាមួយក្រុមប្រឹក្សាកុមារក្នុងការការពារសណ្ដាប់ធ្នាប់ រក្សាសុវត្ថិភាព និង របៀបរៀបរយពេលចេញ ចូលសាលារៀន និង ថ្នាក់រៀន ។", "សាលារៀនមានដាក់ស្លាកសញ្ញាហាមឃាត់ទីតាំងដែលអាចបង្ករហានិភ័យផ្សេងៗដល់កុមារ ។", "សាលាបានរៀបចំឱ្យមាន និង ទុកដាក់បំពង់ពន្លត់អគ្គីភ័យសម្រាប់ការពារការឆាបឆេះជាយថាហេតុ។", "សាលាបានបន្តការផ្សព្វផ្សាយជាប្រចាំក្រោយពេលគោរពទង់ជាតិពីកិច្ចការពារកុមារពីគ្រប់ទម្រង់នៃអំពើហិង្សា។", "ពង្រឹងគ្រូបន្ទុកថ្នាក់នីមួយៗ ត្រូវចេះអប់រំពីអំពើហិង្សា និងផលប៉ះពាល់របស់វានៅចុងម៉ោងសិក្សារៀងរាល់ថ្ងៃ។", "ផ្សព្វផ្សាយរាល់ការជួបប្រជុំជាមួយមាតាបិតា អាណាព្យាបាលសិស្ស ពីកិច្ចការពារកុមារពីគ្រប់ទម្រង់នៃអំពើហិង្សា។", "សាលារៀន មានការសហការណ៍ ជាមួយបុស្តិ៍រដ្ឋបាលឃុំ និងប្រជាការពារ ជួយសម្រួលចរាចរណ៍ដល់សិស្សានុសិស្សឆ្លងថ្នល់ ពេលព្រឹក និងថ្ងៃត្រង់ (ពេលចូល និងចេញពីរៀន)។"], "s461t": "សាលារៀនមានបណ្តាញអគ្គិសនី និងបំពាក់អ៊ិនធឺណិត", "s461": ["សាលារៀនបានតបណ្តាញអគ្គិសនីចូលតាមលក្ខណៈបច្ចេកទេស ។", "បណ្តាញអគ្គិសនីបានតភ្ជាប់ទៅទីចាត់ការ និងគ្រប់បន្ទប់រៀន និងបន្ទប់ផ្សេងៗទៀតប្រកបដោយសណ្តាប់ធ្នាប់និង មានធានាបាននូវសុវត្ថិភាពខ្ពស់។", "សាលារៀនបានតបណ្តាញអ៊ិនធឺណិតភ្ជាប់ទៅទីចាត់ការ និងគ្រប់បន្ទប់រៀន និងបន្ទប់ផ្សេងៗទៀត។"], "s456t": "ការលើកកម្ពស់បរិស្ថាន ស្អាតបៃតង សុវត្ថិភាព អនាម័យ និងមេត្រីភាព", "s456": ["មានបំណែងចែកតួនាទីភារកិច្ចអភិវឌ្ឍ និងថែរក្សាអនាម័យ តាមមុខសញ្ញាអគារសិក្សានីមួយៗនិងបែងចែកលម្អិតឲ្យទទួលខុសត្រូវអភិវឌ្ឍ ទាំងក្នុងថ្នាក់រៀន និងក្រៅថ្នាក់រៀននីមួយ។", "ដាំ និងថែទាំសួនច្បារ ឱ្យមានផ្ការីកស្រស់បំព្រងគ្រប់រដូវ គួរជាទីមេត្រីភាព ដល់សិស្សានុសិស្សគ្រប់រូប ក៏ដូចជាមហាជនទូទៅ។", "ដាំរុក្ខជាតិផ្តល់ម្លប់ សម្រាប់សិស្សានុសិស្សជ្រក និងផ្ដល់ភាពបៃតងស្រស់ដល់បរិស្ថាន។", "មានបិទបម្រាមផ្សេងៗ តាមដើមឈើ តាមបន្ទប់អគារទ្រុឌទ្រោម តាមស្រះទឹក (ដែលមានពាក្យថា ហាមឡើងដើមឈើ ហាមចុះស្រះទឹក ហាមចូលក្នុងអាគារចាស់ទ្រុឌទ្រោមប្រយ័ត្នគ្រោះថ្នាក់ -ល-។", "មានក្រុមវេនធ្វើអនាម័យជាប្រចាំ ក្នុងថ្នាក់ និងក្រៅថ្នាក់តាមទីធ្លាសាលារៀន បង្គន់អនាម័យកន្លែងលាងសម្អាតដៃ។", "មានក្រុមទទួលខុសត្រូវរក្សាសណ្ដាប់ធ្នាប់កង់ ម៉ូតូជាប្រចាំរៀងរាល់ថ្ងៃ។", "មានក្រុមត្រួតពិនិត្យការលក់ដូរចំណីអាហារក្នុងសាលារៀនរៀងរាល់ថ្ងៃ រួចរាយការណ៍ជូនគណៈគ្រប់គ្រងសាលារៀន"], "ev": ["កាលពីព្រឹកថ្ងៃទី ២៩ ខែមីនា ឆ្នាំ២០២៥ ត្រូវនឹងថ្ងៃសៅរ៍ ១កើត ខែចេត្រ ឆ្នាំរោង ឆស័ស ព.ស ២០៥៦៨ {school} ឃុំបាស្រែ ស្រុកអង្គរបូរី ខេត្តតាកែវ មានកិត្តិយសបានទទួលប្រតិភូរបស់មន្ទីរបរិស្ថានខេត្តតាកែវ ចុះមកវាយតម្លៃ ”ភាពស្អាត” និង ”បៃតង” ដើម្បីផ្ញើរបាយការណ៍លទ្ធផល និង សម្រេចទទួលស្គាល់ជាសាលាដែលធានាបាននូវចីរភាពបរិស្ថាននៅកម្ពុជា។", "កាលពីព្រឹកថ្ងៃទី ១៨ ខែកក្កដា ឆ្នាំ២០២៥ ត្រូវនឹងថ្ងៃសុក្រ ៨រោច ខែអាសាឍ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២០៥៦៩ {school} ឃុំបាស្រែ ស្រុកអង្គរបូរី ខេត្តតាកែវ មានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ ទទួលបាន ”បណ្ណសរសើរមេត្រីបរិស្ថាន” ពីក្រសួងបរិស្ថាន ដែលបានប្រតិបត្តិមេត្រីបរិស្ថានបានល្អប្រសើរ ឆ្លើយតបទៅនឹងយុទ្ធសាស្រ្តចក្រាវិស័យបរិស្ថាន តាមរយះការអនុវត្តន៍ ”ភាពស្អាត” និង ”បៃតង” ដើម្បីធានាបាននូវចីរភាពបរិស្ថាននៅកម្ពុជា។"], "inspT": "ការចុះពិនិត្យ អនាម័យកន្លែងទឹកស្អាត ផ្សារលក់ដូរ ចំណីអាហារ និងកន្លែងគ្រប់គ្រងសំរាម ដោយលោកប្រធានអង្គការ ពុទ្ធិកបណ្ណាល័យកម្ពុជា នៅ{school}", "insp": ["ការចុះពិនិត្យ អនាម័យកន្លែងទឹកស្អាត ផ្សារលក់ដូរ ចំណីអាហារ និងកន្លែងគ្រប់គ្រងសំរាម ដោយលោកប្រធានអង្គការ ពុទ្ធិកបណ្ណាល័យកម្ពុជា នៅ{school}", "ថ្ងៃអង្គារ ៩រោច ខែពិសាខ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩ ត្រូវនឹងថ្ងៃទី ២០ ខែឧសភា ឆ្នាំ ២០២៥ លោក វង្ស សារី ប្រធានអង្គការពុទ្ធិកបណ្ណាល័យកម្ពុជា រួមជាមួយលោកនាយក នាយករង នៃ{school} ចុះពិនិត្យ កន្លែងប្រព័ន្ធបន្សុទ្ធទឹកស្អាត អាងស្តុបទឹកភ្លៀង បរិវេណសាលា បន្ទប់រៀន កន្លែងលក់ដូរ ចំណីអាហារ និងកន្លែងគ្រប់គ្រងសំរាម (ឡដុតសំរាម)។", "បន្ទាប់ពីបានចុះពិនិត្យ អំពីទិដ្ឋភាពជាក់ស្តែងរួចមក លោកប្រធានអង្គការ បានកោតសរសើរចំពោះគណៈគ្រប់គ្រងសាលា លោកគ្រូ អ្នកគ្រូ និងអ្នកពាក់ព័ន្ធ ថាបាន រៀបចំសណ្តាប់ធ្នាប់ អនាម័យ និងអភិវឌ្ឍសាលារៀនបានល្អប្រសើរ ស័កិ្តសមជាសាលាបឋមសិក្សាស្តង់ដាគំរូ ពិតមែន។ បន្តមកទៀត លោកប្រធានអង្គការ ក៏បានអញ្ជើញ លោកនាយក នាយករង លោកគ្រួ អ្នកគ្រួ សិស្សានុសិស្ស មកមើលពីការធ្វើពិសោធគុណភាពទឹក ប្រាំប្រភេទគឺ (ទឹកបរិសុទ្ធធម្មតា ទឹកបរិសុទ្ធហាយធិច ទឹកបរិសុទ្ធវីតាល់ ទឹកឆ្អិនដាំពុះ និងទឹកស្អាតដែលយកចេញពីប្រព័ន្ធបន្សុទ្ធទឹករបស់អង្គការពុទ្ធិកបណ្ណាល័យកម្ពុជា) ដោយមានសមាសសភាពចូលរួមខាងក្រោម៖", "ទឹកឆ្អិនដាំពុះ និងទឹកស្អាតដែលយកចេញពីប្រព័ន្ធបន្សុទ្ធទឹករបស់អង្គការពុទ្ធិកបណ្ណាល័យកម្ពុជា មិនមានជាតិអាស៊ីតទេ គឺល្អបំផុតសម្រាប់ទទួលទានប្រចាំថ្ងៃ។", "ក្រោយមក លោកប្រធានអង្គការ បានលើកទឹកចិត្តដល់លោកគ្រួ អ្នកគ្រួ សិស្សានុសិស្សទាំងអស់ ឲ្យទទួលទានទឹកឆ្អិនដាំពុះ និងទឹកស្អាតដែលយកចេញពីប្រព័ន្ធបន្សុទ្ធទឹករបស់អង្គការពុទ្ធិកបណ្ណាល័យកម្ពុជា ជាប្រចាំថ្ងៃ ដើម្បីសុវត្ថិភាព ផ្នែកសុខភាពរបស់ពួកគាត់។", "ជាចុងបញ្ចប់ {director} នាយកសាសាបឋមសិក្សាកោះ បានថ្លែងអំណគុណយ៉ាងជ្រាលជ្រៅដល់លោកប្រធានអង្គការពុទ្ធិកបណ្ណាល័យកម្ពុជា ដែលបានជួយកសាងប្រព័ន្ធបន្សុទ្ធទឹកស្អាត និងបានផ្តល់ចំណេះដឹងពីសុខភាព អនាម័យទឹកស្អាត។ ហើយលោកនាយក ក៏បានប្តេជ្ញានឹងលុបបំបាត់ទឹកពិសារដែលគ្មាន គុណភាព និងប៉ះពាល់ដល់សុខភាព អ្នកប្រើប្រាស់ មិនអោយចរាចរចូលក្នុងសាលារៀនទៀតជាដាច់ខាត។"], "food": "{school} មានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ កាលពីថ្ងៃទី ០៩ ខែ សីហា ឆ្នាំ ២០២៥ លោកជំទាវ ឆាយ គឹម សុទ្ធាវី ប្រធាននាយកដ្ឋានសុខភាពសិក្សា នៃក្រសួងអប់រំ យុវជន និងកីឡា រួមដំណើរដោយលោកស្រី ហេង សុទ្ធាវី អគ្គនាយិកាក្រុមហ៊ុន វ៉ាយ អេច អេស (ខេមបូឌេ) និងសហការី កញ្ញា ចាន់ វណ្ណៈ ប្រធានការិយាល័យសុខភាពសិក្សា នៃមន្ទីរអប់រំ យុវជន និងកីឡាខេត្តតាកែវ លោក សាន លីម អនុប្រធានការិយាល័យ អប់រំ យុវជន និងកីឡា នៃរដ្ឋាបាលស្រុកអង្គរបូរី បានចុះមកពង្រឹង និងលើកកម្ពស់សុវត្ថិភាពចំណីអាហារ ដល់លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្សទាំងអស់។ មិនតែប៉ុណ្ណោះ លោកជំទាវ និង លោកស្រី អគ្គនាយិកាក្រុមហ៊ុន វ៉ាយ អេច អេស បានចែកទឹកដោះគោ និងទឹក សណ្តែក Yeos ដល់សិស្សានុសិស្ស ចំនួន ៤៧៧ នាក់ ក្នុងម្នាក់ៗ ទទួលបាន ១ដប់ និងជូនដល់លោកគ្រូ អ្នកគ្រូ ចំនួន ១៨ កេស ថែមទៀត។", "f1": ["ជាកិច្ចចាប់ផ្តើម {director} ប្រធានអង្គប្រជុំបានលើកឡើងពីគោលបំណងនៃការប្រជុំពេលនេះ គឺផ្សព្វផ្សាយ តាមសេចក្តីណែនាំលេខ ១៨ អយក.សណន ចុះថ្ងៃទី ០២ ខែឧសភា ឆ្នាំ ២០១៩ របស់ក្រសួងអប់រំ យុវជន និងកីឡា ស្តីពីការពង្រឹងវិធានការលើកកម្ពស់សុវត្ថិភាព និងសុខុមាលភាពចំណីអាហារ នៅតាមគ្រឹះស្ថានសិក្សាសាធារណៈ និងឯកជន ដែលមានចែងក្នុងចំណុច ខ១ ខ២ និង ខ៣។", "ក្រោយពីបានផ្សព្វផ្សាយរួច ប្រធានអង្គប្រជុំ បានសង្កត់ធ្ងន់ដល់អាជីវករលក់ដូរចំណីអាហារក្នុងសាលា ត្រូវអនុវត្តឲ្យបានតាមតាមសេចក្តីណែនាំរបស់ក្រសួងអប់រំ យុវជន និងកីឡា។ រួចក៏បានធ្វើកិច្ចសន្យារវាងអ្នកល់ដូរ និងគណៈគ្រប់គ្រងសាលា (មានកិច្ចសន្យាជូនភ្ជាប់។", "ជាចុងបញ្ចប់នៃការប្រជុំ {director} ប្រធានអង្គប្រជុំ បានវាយតម្លៃខ្ពស់ចំពោះការប្តេជ្ញាចិត្តរបស់ក្រុមអាជីវករលក់ដូរ ក្នុងការអនុវត្តតាមសេចក្តីណែនាំរបស់ក្រសួង ដើម្បលើកកម្ពស់សុវត្ថិភាព និងសុខុមាលភាពចំណីអាហារ នៅក្នុងសាលា។"], "f2": ["ជាកិច្ចចាប់ផ្តើម {director} ប្រធានអង្គប្រជុំបានលើកឡានពីគោលបំណងនៃការប្រជុំពេលនេះ គឺពេលកន្លងមកអ្នកលក់ដូរមួយចំនួនលក់ចំណីអាហារដែលក្រសួងហាមឃាត់ បំពានលើកិច្ចសន្យាការលក់ដូរចំណីអាហារ។ អាស្រ័យដោយមានចំណុចខុសឆ្គងមួយចំនួនដែលបានត្រួតពិនិត្យឃើញកន្លងមក ទើបថ្ងៃនេះត្រូវដាក់បញ្ញត្តិយ៉ាងតឹងរ៉ឹងបំផុត។ ក្រោយពីទទួលការណែនាំរួចហើយ បើអាជីវករណាម្នាក់នៅប្រព្រឹត្តកំហុសទៀត អាជីវករនោះនឹងត្រូវតែបញ្ឈប់ការលក់ដូរក្នុងសាលារៀនចាប់ពីថ្ងៃ ដែលបានប្រព្រឹត្តកំហុស តទៅ។"], "ref": "\tសេចក្តីណែនាំលេខ ៥៤ អ.យ.ក. សណន ចុះថ្ងៃព្រហស្បតិ៍ ១៥កើត ខែអស្សុជ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨ រាជធានីភ្នុំពេញ ថ្ងៃទី ១៧ ខែតុលា ឆ្នាំ ២០២៤ ស្តីពីដំណើរការគ្រឹះស្ថានបឋមសិក្សាសាធារណៈ ឆ្នាំសិក្សា ២០២៤ - ២០២៥ ត្រង់ចំណុច (ច) បង្ហាញថា ៖ លើកទឹកចិត្តគ្រូបង្រៀនឲ្យប្រើប្រាស់ឧបករណ៍បច្ចេកវិទ្យាជាជំនួយក្នុងការបង្រៀនសិស្ស ដើម្បីបង្កើនភាពទាក់ទាញ និងប្រសិទ្ធិភាពក្នុងការបង្រៀន និងរៀន ។", "prb": "មន្រ្តីអប់រំ នៃ{school} ដូចមានរាយនាមខាងក្រោម ត្រូវយកចិត្តទុកដាក់ប្រើឲ្យអស់លទ្ធភាពនូវម៉ាស៊ីនបញ្ចាំងស្លាយ ចំនួន ៥គ្រឿង (ប្រាំគ្រឿង) ដោយប្តូរវេនគ្នាយកទៅបង្រៀនតាមថ្នាក់នីមួយៗ ពីថ្នាក់ទី១ ដល់ទី៦) ឲ្យបានគ្រប់ថ្នាក់។", "cref": "\tសេចក្តីណែនាំលេខ ៥៤ អ.យ.ក. សណន ចុះថ្ងៃព្រហស្បតិ៍ ១៥កើត ខែអស្សុជ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨ រាជធានីភ្នុំពេញ ថ្ងៃទី ១៧ ខែតុលា ឆ្នាំ ២០២៤ ស្តីពីដំណើរការគ្រឹះស្ថានបឋមសិក្សាសាធារណៈ ឆ្នាំសិក្សា ២០២៤ - ២០២៥ ត្រង់ចំណុច (ច) បង្ហាញថា ៖ លើកទឹកចិត្តគ្រូបង្រៀនពីទី៤ ដល់ទី៦ ឲ្យបង្រៀនកុំព្យូទ័រដល់សិស្ស ដើម្បីបង្កើនសមត្ថភាពផ្នែកបច្ចេកវិទ្យាឌីជីថល ដល់ពួកគេ ។", "cpb": "មន្រ្តីអប់រំ នៃ{school} ដូចមានរាយនាមខាងក្រោម ត្រូវយកចិត្តទុកដាក់បង្រៀនឲ្យអស់លទ្ធភាព ដល់សិស្សានុសិស្សពីថ្នាក់ទី៤ ដល់ទី៦) ឲ្យមានប្រសិទ្ធភាពខ្ពស់។", "sportIntro": "យោងផែនការសកម្មភាពប្រចាំឆ្នាំ ស្តីពីអប់រំកាយ និងកីឡា។ មន្រ្តីអប់រំ នៃ{school} ដូចមានរាយនាមខាងក្រោម ត្រូវបានចាត់តាំងជាអនុគណៈកម្មការ រៀបចំទីលានកីឡា និងគ្រប់គ្រងដឹកនាំ សកម្មភាពកីឡា ឆ្នាំសិក្សា២០២៤-២០២៥៖", "sportClose": "អនុគណៈកម្មការ នីមួយៗត្រូវអនុវត្តតាមតួនាទី ភារកិច្ចឲ្យមានប្រសិទ្ទភាពខ្ពស់ ចាប់ពីថ្ងៃចុះហត្ថលេខានេះតទៅ។"};
+/* ================= state ================= */
+const T=t=>String(t||'').replace(/ដល់ទី៦\)/g,'ដល់ទី៦').replace(/២០៥៦([៨៩])/g,'២៥៦$1').replace('ឆស័ស','ឆស័ក');
+const fx=(t,o={})=>{const st=S.settings,st_=stuTot();let r=esc(T(t)).replaceAll('{year}',esc(st.year)).replaceAll('{school}',esc(st.school)).replaceAll('{director}',esc(st.director?((st.dirP||'លោក')+' '+st.director):'លោកនាយកសាលា'))
+  .replaceAll('{students}',kd(st_.t)).replaceAll('{studentsF}',kd(st_.f));for(const k in o)r=r.replaceAll('{'+k+'}',o[k]);return r};
+const rawFx=t=>T(t).replaceAll('{year}',S.settings.year).replaceAll('{school}',S.settings.school);
+const parasX=(t,o)=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>`<p>${fx(x,o)}</p>`).join('');
+const stuTot=()=>S.classes.reduce((a,c)=>({t:a.t+num(c.total),f:a.f+num(c.female)}),{t:0,f:0});
+const KL='កខគឃងចឆជឈញដឋឌឍណតថទធន';
+const meta=(o,role)=>({code:o.code||'',lunar:'',date:'',signRole:role||'នាយកសាលា',signName:'',appr:false,apprRole:'បានឃើញ និងឯកភាព\nនាយកសាលា',apprName:'',...o});
+function fresh(){const t=today(),yy=t.m>=10?t.y:t.y-1;
+  return {settings:{school:'សាលាបឋមសិក្សាព្រៃអារ',place:'ព្រៃអារ',cluster:'',office:'',code:'',year:kdAlways(yy)+'-'+kdAlways(yy+1),lunar:'ថ្ងៃ.............. ខែ............ ឆ្នាំ.............. ព.ស ២៥៧០',solar:'',director:'',dirP:'លោក',deputy:'',reporter:'',reporterRole:'អ្នកធ្វើរបាយការណ៍',sscChair:'',kdigits:true,approve:false},
+    classes:[],
+    lib:{librarian:'',ws:0,months:{}},
+    apps:meta({code:'៤.១.២',title:'របាយការណ៍ស្ដីពី សាលាប្រើប្រាស់ APP សម្រាប់ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ',list:[{n:'ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យសិស្សតាមថ្នាលបឋម (PLP)'},{n:'ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យស្តង់ដាសាលារៀនគំរូរបស់គម្រោងកែលម្អការអប់រំចំណេះទូទៅ មូលនិធិបន្ថែម (GEIP)'},{n:'ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យមូលនិធិដំណើរការសាលារៀន (SOF)'}]}),
+    agr:meta({code:'៤.៣.១',title:'របាយការណ៍ស្តីពី៖ ចំនួនលោកគ្រូ អ្នកគ្រូបានចុះកិច្ចព្រមព្រៀង ជាមួយនាយកសាលារៀន',sig:{},note:{}},'អ្នកធ្វើតារាង'),
+    don:{title:'នាមអ្នកចូលរួមបុណ្យ',sub:'',rate:4000,rows:[]},
+    stm:[meta({code:'៤.៥.៦',title:PRE.s456t,items:PRE.s456.join('\n')}),meta({code:'៤.៥.៧',title:PRE.s457t,items:PRE.s457.join('\n')},'អ្នកធ្វើតារាង'),meta({code:'៤.៦.១',title:PRE.s461t,items:PRE.s461.join('\n')},'អ្នកធ្វើតារាង')],
+    nr:[],
+    food:[],
+    ict:{plan:meta({code:'៤.៦.២',title:'ផែនការស្តីពី ការបណ្តុះបណ្តាលគ្រូបង្រៀនឲ្យចេះប្រើប្រាស់ឧបករណ៍ទំនើប ឆ្នាំសិក្សា {year}',y:yy+1,ws:0,merge:true,notes:{}},'អ្នកធ្វើតារាង'),
+      letters:[meta({code:'៤.៦.២',title:'លិខិតបង្គាប់ការ',sub:'ស្តីពីការប្រើប្រាស់ម៉ាស៊ីនបញ្ចាំងស្លាយក្នុងការបង្រៀន ឆ្នាំសិក្សា {year}',ref:PRE.ref,body:PRE.prb.replace(/ចំនួន ៥គ្រឿង \(ប្រាំគ្រឿង\)/,'ចំនួន {qty}គ្រឿង ({qtyw}គ្រឿង)'),qty:5,grades:[1,2,3,4,5,6],ex:{},pl:'ភាគរយបន្ទប់រៀនបានប្រើប្រាស់ឧបករណ៍សិក្សាទំនើប'}),
+        meta({code:'៤.៦.៤',title:'លិខិតបង្គាប់ការ',sub:'ស្តីពីការបង្រៀនកុំព្យូទ័រ (ថ្នាក់ទី៤ ដល់ទី៦) ឆ្នាំសិក្សា {year}',ref:PRE.cref,body:PRE.cpb,qty:'',grades:[4,5,6],ex:{},pl:'ភាគរយថ្នាក់រៀនបានបង្រៀនកុំព្យូទ័រ'})]},
+    sport:meta({code:'៤.៦.៥',title:'លិខិតបង្គាប់ការ',intro:PRE.sportIntro.replace(/ឆ្នាំសិក្សា ?២០២៤-២០២៥/,'ឆ្នាំសិក្សា {year}'),close:PRE.sportClose,groups:[]}),
+    ui:{sub:{}}}}
+let S;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=deepMerge(fresh(),j);return}}catch(e){}
+  S=fresh();for(const k of [KEY3,KEY2,KEY1]){try{const j=JSON.parse(localStorage.getItem(k)||'null');if(j&&j.settings){Object.assign(S.settings,j.settings);S.classes=j.classes||[];S._from=k;break}}catch(e){}}}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+
+/* ================= shared report pieces ================= */
+const sgn=(o,def)=>{const r=o.signRole||def||'នាយកសាលា',st=S.settings;return {r,n:o.signName||(/នាយកសាលា/.test(r)?st.director:/ធ្វើ/.test(r)?st.reporter:/បណ្ណារក្ស/.test(r)?S.lib.librarian:'')}};
+function dFoot(o,def){const st=S.settings,s=sgn(o,def);
+  const ap=o.appr?String(o.apprRole||'').split('\n'):null,L=ap?{a:ap.length>1?ap[0]:'',r:ap.at(-1),n:o.apprName||(/នាយកសាលា/.test(ap.at(-1))?st.director:/គ\.គ\.ស/.test(ap.at(-1))?st.sscChair:'')}:null;
+  const lh=L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>';
+  const sol=o.date?`${st.place||''} ${dKh(o.date)}`:(st.solar||solarLine(st.place));
+  return `<div class="sig">${lh}<div class="b"><div>${esc(o.lunar||st.lunar)}</div><div>${esc(sol)}</div><div class="r">${esc(s.r)}</div><div class="nm">${esc(s.n)}</div></div></div></div>`}
+const metaEd=(p,def)=>{const o=getP(p);return `<div class="grid">${fld('លេខកូដសូចនាករ','' +p+'.code')}${fld('កាលបរិច្ឆេទ (សុរិយគតិ)',p+'.date','date')}${fld('ថ្ងៃខែចន្ទគតិ (ទុកទទេ = តាមព័ត៌មានសាលា)',p+'.lunar')}${fld('តួនាទីអ្នកចុះហត្ថលេខា',p+'.signRole')}<label class="f">ឈ្មោះអ្នកចុះហត្ថលេខា${inp(p+'.signName','','text',`placeholder="${esc(sgn(o,def).n||'')}"`)}</label></div>
+  <div class="row" style="margin-top:8px">${chk(p+'.appr','មានហត្ថលេខាខាងឆ្វេង (បានឃើញ និងឯកភាព)')}</div>${o.appr?`<div class="grid" style="margin-top:6px"><label class="f">តួនាទីខាងឆ្វេង (២ បន្ទាត់)<textarea data-b="${p}.apprRole" style="min-height:62px">${esc(o.apprRole)}</textarea></label>${fld('ឈ្មោះខាងឆ្វេង',p+'.apprName')}</div>`:''}`};
+const tick='✓';
+const letterNo=()=>`<div style="margin-top:-4px">លេខ៖ ......... អ.រ.ក/.......</div>`;
+
+/* ================= library ================= */
+const libM=m=>{S.lib.months[m]=S.lib.months[m]||{rows:[]};return S.lib.months[m]};
+function weeks(y,m,ws=0,merge=true){const n=new Date(y,m+1,0).getDate(),W=[];let s=1;
+  for(let d=1;d<=n;d++){if(new Date(y,m,d).getDay()===(ws+6)%7||d===n){W.push([s,d]);s=d+1}}
+  if(merge&&W.length>5){const x=W.splice(5);W[4]=[W[4][0],W[4][1],...x.map(w=>w)]}return W}
+const wkTxt=w=>{const f=(a,b)=>a===b?kdAlways(a):`${kdAlways(a)}–${kdAlways(b)}`;let t=f(w[0],w[1]);for(let i=2;i<w.length;i++)t+=', '+f(w[i][0],w[i][1]);return t};
+function weekOf(iso,ws){const t=isoD(iso);if(!t)return 0;const W=weeks(t.y,t.m,ws,true);for(let i=0;i<W.length;i++){const w=W[i];if(t.d>=w[0]&&t.d<=w[1])return i+1;for(let j=2;j<w.length;j++)if(t.d>=w[j][0]&&t.d<=w[j][1])return i+1}return 0}
+const nm=s=>String(s||'').trim().replace(/\s+/g,' ');
+function libStat(rows){const R=rows.filter(r=>nm(r.n)),U=new Map();R.forEach(r=>U.set(nm(r.n),sexF(r.sex)));
+  const ret=R.filter(r=>r.rd).length;return {b:R.length,u:U.size,uf:[...U.values()].filter(Boolean).length,ret,pend:R.length-ret,names:U}}
+const libMonths=()=>SYM.filter(m=>(S.lib.months[m]?.rows||[]).some(r=>nm(r.n)));
+function libYear(){const U=new Map();let b=0,ret=0;libMonths().forEach(m=>{const s=libStat(S.lib.months[m].rows);b+=s.b;ret+=s.ret;s.names.forEach((v,k)=>U.set(k,v))});const st=stuTot();
+  return {b,ret,u:U.size,uf:[...U.values()].filter(Boolean).length,p:pct(U.size,st.t),st}}
+function repLib(m){const M=libM(m),y=monthYear(m),st=S.settings,s=libStat(M.rows);
+  const R=M.rows.filter(r=>nm(r.n)),hasD=R.some(r=>r.bd),W=weeks(y,m,+S.lib.ws||0,true);
+  const row=(r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.n)}</td><td>${sx(r.sex)}</td><td class="l">${esc(r.title)}</td><td>${esc(r.code)}</td><td>${r.bd?kd(r.bd.split('-').reverse().join('-')):''}</td><td></td><td>${r.rd?kd(r.rd.split('-').reverse().join('-')):''}</td><td></td></tr>`;
+  let body='';if(hasD){W.forEach((w,i)=>{const L=R.filter(r=>weekOf(r.bd,+S.lib.ws||0)===i+1);body+=`<tr class="tot"><td colspan="9" class="l">សប្តាហ៍ទី${kdAlways(i+1)} (ថ្ងៃទី ${wkTxt(w)}) — ${kd(L.length)} ដង</td></tr>`+L.map(row).join('')});const nd=R.filter(r=>!weekOf(r.bd,+S.lib.ws||0));if(nd.length)body+=`<tr class="tot"><td colspan="9" class="l">មិនមានថ្ងៃខ្ចី</td></tr>`+nd.map(row).join('')}
+  else body=R.map(row).join('');
+  return rHead('',[`របាយការណ៍ស្តីពី ៖ ចំនួនសៀវភៅ សិស្សម្នាក់ៗខ្ចី-សងក្នុងឆ្នាំសិក្សា ${st.year}`,`ខែ${mName(m)} ឆ្នាំ${kdAlways(y)}`],true)+
+  `<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ចំណងជើងសៀវភៅ</th><th>លេខកូដសៀវភៅ</th><th>ថ្ងៃ.ខែ.ឆ្នាំ ខ្ចី</th><th>ហត្ថលេខាអ្នកខ្ចី</th><th>ថ្ងៃ.ខែ.ឆ្នាំ សង</th><th>ហត្ថលេខាបណ្ណារក្ស</th></tr></thead><tbody>${body||'<tr><td colspan="9">—</td></tr>'}</tbody></table>
+  <div class="cnt">សរុបក្នុងខែ ៖ ការខ្ចីសៀវភៅ ${kd(s.b)} ដង · សិស្សខ្ចី ${kd(s.u)} នាក់ ស្រី ${kd(s.uf)} នាក់ · បានសងវិញ ${kd(s.ret)} ក្បាល · មិនទាន់សង ${kd(s.pend)} ក្បាល។</div>`+dFoot({signRole:'អ្នកធ្វើរបាយការណ៍',signName:S.lib.librarian},'')}
+function repLibYear(){const st=S.settings,Y=libYear(),ms=libMonths();
+  return rHead('',[`របាយការណ៍សរុបស្តីពី ៖ ចំនួនសៀវភៅ សិស្សម្នាក់ៗខ្ចី-សង`,`ឆ្នាំសិក្សា ${st.year}`])+
+  `<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ខែ</th><th rowspan="2">ការខ្ចី (ដង)</th><th colspan="2">សិស្សខ្ចី</th><th rowspan="2">បានសង</th><th rowspan="2">មិនទាន់សង</th></tr><tr><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${ms.map((m,i)=>{const s=libStat(S.lib.months[m].rows);return `<tr><td>${kd(i+1)}</td><td>${mName(m)} ${kd(monthYear(m))}</td><td>${kd(s.b)}</td><td>${kd(s.u)}</td><td>${kd(s.uf)}</td><td>${kd(s.ret)}</td><td>${kd(s.pend)}</td></tr>`}).join('')}
+  <tr class="tot"><td colspan="2">សរុបពេញមួយឆ្នាំ</td><td>${kd(Y.b)}</td><td>${kd(Y.u)}</td><td>${kd(Y.uf)}</td><td>${kd(Y.ret)}</td><td>${kd(Y.b-Y.ret)}</td></tr></tbody></table>
+  <div class="cnt">សិស្សសរុបក្នុងសាលា ${kd(Y.st.t)} នាក់ ស្រី ${kd(Y.st.f)} នាក់ · សិស្សបានខ្ចីសៀវភៅយ៉ាងហោចណាស់ម្តង ${kd(Y.u)} នាក់ ស្រី ${kd(Y.uf)} នាក់ ស្មើនឹង ${fp(Y.p)}% (សិស្សមិនស្ទួនឈ្មោះ)។ មធ្យមភាគ ${Y.u?fp(Y.b/Y.u):kd(0)} ដង/នាក់។</div>`+dFoot({signRole:'អ្នកធ្វើរបាយការណ៍',signName:S.lib.librarian},'')}
+function repLibCover(){const st=S.settings;return `<div class="paper"><div class="rp-k">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="rp-k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="orn">✤✤✤</div>
+  <div style="height:70mm"></div><div class="rp-t" style="font-size:30px;line-height:2">បញ្ជី</div><div class="rp-t" style="font-size:22px;line-height:2">ចំនួនសៀវភៅ សិស្សម្នាក់ៗខ្ចី-សង</div><div class="rp-t" style="font-size:20px;line-height:2">ក្នុងឆ្នាំសិក្សា ${esc(st.year)}</div>
+  <div style="height:60mm"></div><div class="rp-t" style="font-size:18px">${esc(st.school)}</div><div class="rp-t2" style="font-size:16px;margin-top:8px">បណ្ណារក្ស ៖ ${esc(S.lib.librarian||'....................')}</div></div>`}
+
+/* ================= 4.1.2 apps ================= */
+function repApps(){const A=S.apps;return rHead(A.code,[rawFx(A.title)])+`<div class="lt"><p>${esc(S.settings.school)} បានប្រើប្រាស់កម្មវិធី (APP) សម្រាប់ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ ចំនួន ${kd(A.list.filter(x=>x.n).length)} ដូចខាងក្រោម ៖</p>
+  ${A.list.filter(x=>x.n).map((x,i)=>`<p style="text-indent:0;margin-left:1.6cm">${kdAlways(i+1)}. ${esc(x.n)}${x.use?` — ${esc(x.use)}`:''}</p>`).join('')}</div>`+dFoot(A)}
+
+/* ================= 4.3.1 agreements ================= */
+const agrRows=()=>sortedClasses().filter(c=>c.teacher||c.total);
+function agrStat(){const R=agrRows(),s=R.filter(c=>S.agr.sig[c.id]);const g={};R.forEach(c=>{g[c.grade]=g[c.grade]||{t:0,s:0};g[c.grade].t++;if(S.agr.sig[c.id])g[c.grade].s++});return {t:R.length,s:s.length,p:pct(s.length,R.length),g}}
+function repAgrTable(){const A=S.agr,R=agrRows(),st=stuTot();return rHead(A.code,[A.title,`ឆ្នាំសិក្សា ${S.settings.year}`])+
+  `<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម + នាម</th><th rowspan="2">ភេទ</th><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">ចំនួនសិស្ស</th><th colspan="2">កិច្ចព្រមព្រៀង</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>បានចុះ</th><th>មិនបានចុះ</th></tr></thead><tbody>
+  ${R.map((c,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(c.teacher)}</td><td>${sx(c.tsex)}</td><td>${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td class="chk">${A.sig[c.id]?tick:''}</td><td class="chk">${A.sig[c.id]?'':tick}</td><td>${esc(A.note[c.id]||'')}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប</td><td>${kd(R.reduce((a,c)=>a+num(c.total),0))}</td><td>${kd(agrStat().s)}</td><td>${kd(agrStat().t-agrStat().s)}</td><td></td></tr></tbody></table>`+dFoot(A,'អ្នកធ្វើតារាង')}
+function repAgrSum(){const A=S.agr,s=agrStat();return rHead(A.code,[`របាយការណ៍ស្ដីពី ចំនួនលោកគ្រូ អ្នកគ្រូបានចុះកិច្ចព្រមព្រៀង ជាមួយនាយកសាលារៀន`,`ប្រចាំឆ្នាំសិក្សា ${S.settings.year}`])+
+  `<div class="lt"><p>យោងៈ របាយការណ៍ចុះកិច្ចព្រមព្រៀងរបស់លោកគ្រូអ្នកគ្រូជាមួយនាយកសាលារៀន ជាលទ្ធផលទទួលបានដូចខាងក្រោម៖</p>
+  ${Object.keys(s.g).sort().map(g=>`<p style="margin-left:1.2cm">- កម្រិតថ្នាក់ទី${kdAlways(g)} មាន ${kd(s.g[g].s)}នាក់${s.g[g].s<s.g[g].t?` (ក្នុងចំណោម ${kd(s.g[g].t)}នាក់)`:''}</p>`).join('')}
+  <p><b>សរុបរួមៈ មាន${kd(s.s)}នាក់ ក្នុងចំណោម ${kd(s.t)}នាក់ គិតជាភាគរយស្មើនឹង ${fp(s.p)} ភាគរយ ។</b></p></div>`+dFoot(A,'អ្នកធ្វើតារាង')}
+function donTot(){const D=S.don,r=D.rows.reduce((a,x)=>a+num(x.riel),0),u=D.rows.reduce((a,x)=>a+num(x.usd),0);return {r,u,all:r+u*num(D.rate)}}
+function repDon(){const D=S.don,t=donTot();return rHead('',[D.title,D.sub].filter(Boolean))+
+  `<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម + នាម</th><th rowspan="2">អាសយដ្ឋាន</th><th colspan="2">ចំនួនទឹកប្រាក់</th></tr><tr><th>ប្រាក់រៀល</th><th>ប្រាក់ដុល្លារ</th></tr></thead><tbody>
+  ${D.rows.filter(x=>x.n).map((x,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(x.n)}</td><td class="l">${esc(x.addr)}</td><td>${num(x.riel)?riel(x.riel):''}</td><td>${num(x.usd)?kd(num(x.usd)):''}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">សរុប</td><td>${riel(t.r)}</td><td>${kd(t.u)}</td></tr></tbody></table>
+  <div class="cnt">សរុបរួម (អត្រា ១ដុល្លារ = ${riel(D.rate)}រៀល) ៖ <b>${riel(t.all)} រៀល</b> (${rielWords(t.all)})។</div>`+dFoot({signRole:'អ្នកធ្វើតារាង'},'')}
+
+/* ================= statements & narrative reports ================= */
+function repStm(o){return rHead(o.code,[rawFx(o.title)])+`<div class="lt">${String(o.items||'').split('\n').filter(x=>x.trim()).map(x=>`<p style="text-indent:0;padding-left:1.6cm;position:relative"><span style="position:absolute;left:1cm">-</span>${fx(x)}</p>`).join('')}</div>`+dFoot(o)}
+const newNr=(o={})=>meta({code:'',title:'របាយការណ៍ស្ដីពី',sub:'',body:'',parts:[],...o});
+function partsHtml(o){const P=o.parts.filter(x=>x.l);if(!P.length)return '';const t=P.reduce((a,x)=>a+num(x.t),0),f=P.reduce((a,x)=>a+num(x.f),0);
+  return `<div style="margin-left:1.6cm">${P.map((x,i)=>`<div>${kdAlways(i+1)}. ${esc(x.l)} ចំនួន ${kd(num(x.t))} ${esc(x.u||'នាក់')}${!blank(x.f)?` ស្រី ${kd(num(x.f))} នាក់`:''}</div>`).join('')}<div style="margin-left:1cm;font-weight:700">សរុប ${kd(t)} នាក់ ស្រី ${kd(f)} នាក់។</div></div>`}
+function repNr(o){const d=isoD(o.date),ph={date:d?dKh(o.date).replace('ថ្ងៃទី','ថ្ងៃទី '):'',wday:wday(o.date),lunar:esc(o.lunar||'')};
+  const body=String(o.body||'').split('\n').filter(x=>x.trim()).map(x=>x.trim()==='{parts}'?partsHtml(o):`<p>${fx(x,ph)}</p>`).join('');
+  return rHead(o.code,[o.title,o.sub].filter(Boolean).map(rawFx))+`<div class="lt">${body}${/\{parts\}/.test(o.body)?'':partsHtml(o)}</div>`+dFoot(o)}
+
+/* ================= 4.5.4 food-vendor meetings ================= */
+const newFood=()=>({id:uid(),about:'ស្តីពី ៖ ',date:'',start:'07:30',end:'09:00',lunarDay:'',purpose:'ការប្រជុំ',chair:'',chairP:'លោក',chairRole:'នាយកសាលា',sec:'',comp:'បញ្ជីវត្តមានជូនភ្ជាប់',agenda:'ការពិនិត្យវត្តមានអ្នកចូលរួម\n\nផ្សេងៗ',body:'',mood:'ឯកភាព និងទទួលខុសត្រូវខ្ពស់',att:[]});
+const chairOf=f=>`${f.chairP||''} ${f.chair||S.settings.director||'..........'}`.trim();
+function repFood(f){const st=S.settings,ch=chairOf(f);
+  return rHead('៤.៥.៤',['កំណត់ហេតុប្រជុំ',f.about])+`<div class="lt"><p>${dWords(f.date)} ត្រូវនឹងថ្ងៃ${wday(f.date)} ${esc(f.lunarDay)} វេលាម៉ោង ${timeWords(f.start)} នៅ${esc(st.school)} បានបើក${esc(f.purpose)}។ ការប្រជុំនេះ ស្ថិតក្រោមការដឹកនាំរបស់${esc(ch)} ${esc(f.chairRole)} ជាប្រធានអង្គប្រជុំ។</p>
+  <p><b>សមាសភាពចូលរួម</b> ៖ ${esc(f.comp)}${f.att.length?` (សរុប ${kd(f.att.length)} នាក់ ស្រី ${kd(f.att.filter(x=>sexF(x.sex)).length)} នាក់)`:''}</p><p style="text-indent:0"><b>របៀបវារៈ</b></p>
+  ${f.agenda.split('\n').filter(x=>x.trim()).map((x,i)=>`<p style="text-indent:0;margin-left:1.6cm">${kdAlways(i+1)}. ${esc(x)}</p>`).join('')}
+  ${parasX(f.body,{chair:esc(ch)})}<p>អង្គប្រជុំត្រូវបានបញ្ចប់ទៅ នៅវេលាម៉ោង ${timeWords(f.end)} ថ្ងៃខែឆ្នាំដដែល ប្រកបដោយបរិយាកាស${esc(f.mood)}។</p></div>
+  <div class="sig"><div class="b"><div class="r">លេខាកត់ត្រា</div><div class="nm">${esc(f.sec)}</div></div><div class="b"><div>${esc(st.place)} ${dKh(f.date)}</div><div class="r">ប្រធានអង្គប្រជុំ</div><div class="nm">${esc(f.chair||st.director)}</div></div></div></div>`}
+function repFoodAtt(f){return rHead('៤.៥.៤',['បញ្ជីវត្តមានអ្នកចូលរួមប្រជុំ',f.about,`${wday(f.date)?'ថ្ងៃ'+wday(f.date)+' ':''}${dKh(f.date)}`])+
+  `<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>តួនាទី / មុខទំនិញលក់</th><th>លេខទូរសព្ទ</th><th style="width:28mm">ហត្ថលេខា</th></tr></thead><tbody>
+  ${f.att.map((x,i)=>`<tr style="height:9mm"><td>${kd(i+1)}</td><td class="l">${esc(x.n)}</td><td>${sx(x.sex)}</td><td class="l">${esc(x.pos)}</td><td>${kd(esc(x.ph))}</td><td></td></tr>`).join('')}</tbody></table>${stopLine(f.att,'n')}`+dFoot({date:f.date,signRole:'លេខាកត់ត្រា',signName:f.sec},'')}
+
+/* ================= ICT ================= */
+function repPlan(){const P=S.ict.plan,y=+P.y||today().y;const W=SYM.map(m=>m).sort((a,b)=>a-b).map(m=>({m,w:weeks(y,m,+P.ws||0,P.merge)}));const mx=Math.max(5,...W.map(x=>x.w.length));
+  return rHead(P.code,[rawFx(P.title)],true)+`<table class="rt"><thead><tr><th>ល.រ</th><th>ខែ</th>${Array.from({length:mx},(_,i)=>`<th>សប្តាហ៍ទី${kdAlways(i+1)}</th>`).join('')}<th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${W.map((x,i)=>`<tr><td>${kd(i+1)}</td><td>${mName(x.m)} ${kd(y)}</td>${Array.from({length:mx},(_,j)=>`<td>${x.w[j]?wkTxt(x.w[j]):''}</td>`).join('')}<td class="l">${esc(P.notes[x.m]||'')}</td></tr>`).join('')}</tbody></table>
+  <div class="cnt" style="font-size:11px">សម្គាល់ ៖ សប្តាហ៍គិតពីថ្ងៃ${WD[+P.ws||0]} ដល់ថ្ងៃ${WD[((+P.ws||0)+6)%7]}${P.merge?' · សប្តាហ៍ទី៦ (បើមាន) បញ្ចូលក្នុងសប្តាហ៍ទី៥':''}។</div>`+dFoot(P,'អ្នកធ្វើតារាង')}
+const ltrCls=L=>sortedClasses().filter(c=>L.grades.map(Number).includes(+c.grade));
+function ltrStat(L){const C=ltrCls(L),I=C.filter(c=>!L.ex[c.id]);return {C,I,p:pct(I.length,C.length)}}
+function repLtr(L){const s=ltrStat(L),qw={qty:kd(num(L.qty)),qtyw:kWords(L.qty)};
+  return rHead(L.code,[])+letterNo()+`<div class="rp-t" style="margin-top:6px">${esc(L.title)}</div><div class="rp-t2">${fx(L.sub)}</div>
+  <div class="lt"><p style="text-indent:0;padding-left:1.6cm;text-indent:-1.6cm;margin-left:1.6cm"><b>យោង៖</b> ${fx(L.ref.trim())}</p><p>${fx(L.body,qw)}</p></div>
+  <table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម + នាម</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="2">ចំនួនសិស្ស</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${s.I.map((c,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(c.teacher)}</td><td>${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td>${kd(num(c.female))}</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">សរុប</td><td>${kd(s.I.reduce((a,c)=>a+num(c.total),0))}</td><td>${kd(s.I.reduce((a,c)=>a+num(c.female),0))}</td><td></td></tr></tbody></table>
+  <div class="cnt"><b>${esc(L.pl)} ចំនួន${kd(s.I.length)}ថ្នាក់ ក្នុងចំណោម ${kd(s.C.length)}ថ្នាក់ ស្មើនឹង ${fp(s.p)}%</b></div>`+dFoot(L)}
+
+/* ================= 4.6.5 sports ================= */
+function repSport(){const P=S.sport;return rHead(P.code,[])+letterNo()+`<div class="rp-t" style="margin-top:6px">${esc(P.title)}</div><div class="lt"><p>${fx(P.intro)}</p>
+  ${P.groups.map((g,i)=>`<p style="text-indent:0;margin-left:1cm;font-weight:700">${KL[i]||i+1}. ផ្នែក${esc(g.name)}</p>${g.mem.filter(x=>x.n).map((x,j)=>`<div style="display:grid;grid-template-columns:2.4em 6em 12em 1fr;margin-left:2cm">${kdAlways(j+1)}.<span>${esc(x.p)}</span><span>${esc(x.n)}</span><span>${esc(x.role)}</span></div>`).join('')}`).join('')}
+  <p>${fx(P.close)}</p></div>`+dFoot(P)}
+function sportStat(){const P=S.sport,U=new Set();let n=0,bad=[];P.groups.forEach(g=>{const M=g.mem.filter(x=>x.n);n+=M.length;M.forEach(x=>U.add(nm(x.n)));if(M.length&&!M.some(x=>x.role==='ប្រធាន'))bad.push(g.name)});return {g:P.groups.length,n,u:U.size,bad}}
+
+const V={};
+const NAV=[['home','','ផ្ទាំងដើម'],['setup','','ព័ត៌មានសាលា'],['lib','៤.២','បណ្ណាល័យ ខ្ចី-សង'],['apps','៤.១.២','APP គ្រប់គ្រងទិន្នន័យ'],['agr','៤.៣.១','កិច្ចព្រមព្រៀងគ្រូ'],['doc','៤.៥','បរិស្ថាន សុវត្ថិភាព របាយការណ៍'],['food','៤.៥.៤','ប្រជុំអ្នកលក់ចំណីអាហារ'],['ict','៤.៦','ICT ផែនការ និងលិខិត'],['sport','៤.៦.៥','អនុគណៈកម្មការកីឡា'],['data','','ទិន្នន័យ']];
+let view='home';
+function nav(){document.getElementById('nav').innerHTML=NAV.map(([k,c,t])=>`<a href="#${k}" class="${k===view?'on':''}">${c?`<b>${c}</b>`:''}${t}</a>`).join('');
+  document.getElementById('hdrSchool').innerHTML=`${esc(S.settings.school)}<br>ឆ្នាំសិក្សា ${esc(S.settings.year)}`}
+function render(){const v=V[view]||V.home;currentReports=()=>[];document.getElementById('app').innerHTML=v.html();nav();refresh()}
+function refresh(){const v=V[view]||V.home;v.calc&&v.calc();const r=currentReports();const pv=document.getElementById('pv');if(pv)pv.innerHTML=r.join('')}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'home';render();window.scrollTo(0,0)}
+const setC=(k,v)=>{const e=document.querySelector(`[data-c="${k}"]`);if(e)e.innerHTML=v};
+
+
+function ask(msg,fn){let box=document.getElementById('confirm');if(!box){box=document.createElement('div');box.id='confirm';app.append(box)}
+  box.innerHTML=`<div class="note warn" style="position:sticky;bottom:10px">${esc(msg)} <button class="btn s c" id="yes">បាទ/ចាស បន្ត</button> <button class="btn s o" id="no">បោះបង់</button></div>`;
+  box.querySelector('#yes').onclick=()=>{box.innerHTML='';fn()};box.querySelector('#no').onclick=()=>box.innerHTML='';box.scrollIntoView({block:'nearest'})}
+
+
+const pbar=(v,s)=>`<span class="v" style="font-size:34px">${fp(v)}<small> %</small></span><span class="t" style="color:var(--mute)">${s}</span><span class="bar"><i style="width:${Math.min(100,v)}%"></i></span>`;
+V.home={html(){const Y=libYear(),a=agrStat(),L=S.ict.letters.map(ltrStat),sp=sportStat(),ms=libMonths(),mx=Math.max(1,...ms.map(m=>libStat(S.lib.months[m].rows).b));
+  const cards=[['lib','៤.២','សិស្សបានខ្ចីសៀវភៅ (ក្នុងឆ្នាំ)',pbar(Y.p,`${kd(Y.u)} / ${kd(Y.st.t)} នាក់ · ខ្ចី ${kd(Y.b)} ដង`)],['agr','៤.៣.១','គ្រូបានចុះកិច្ចព្រមព្រៀង',pbar(a.p,`${kd(a.s)} / ${kd(a.t)} នាក់`)],
+    ['ict','៤.៦.២','ថ្នាក់ប្រើម៉ាស៊ីនបញ្ចាំង',pbar(L[0]?L[0].p:0,`${kd(L[0]?L[0].I.length:0)} / ${kd(L[0]?L[0].C.length:0)} ថ្នាក់`)],['ict','៤.៦.៤','ថ្នាក់ទី៤–៦ រៀនកុំព្យូទ័រ',pbar(L[1]?L[1].p:0,`${kd(L[1]?L[1].I.length:0)} / ${kd(L[1]?L[1].C.length:0)} ថ្នាក់`)],
+    ['food','៤.៥.៤','ការប្រជុំអ្នកលក់ចំណីអាហារ',`<span class="v" style="font-size:24px">${kd(S.food.length)} លើក</span>`],['sport','៤.៦.៥','អនុគណៈកម្មការកីឡា',`<span class="v" style="font-size:24px">${kd(sp.g)} ផ្នែក · ${kd(sp.u)} នាក់</span>`],
+    ['apps','៤.១.២','APP គ្រប់គ្រងទិន្នន័យ',`<span class="v" style="font-size:24px">${kd(S.apps.list.filter(x=>x.n).length)} ប្រព័ន្ធ</span>`],['doc','៤.៥','របាយការណ៍ និងសេចក្តីបញ្ជាក់',`<span class="v" style="font-size:24px">${kd(S.stm.length+S.nr.length)} ឯកសារ</span>`]];
+  return `<section class="hero"><div><h2>ស្តង់ដារទី៤ · បរិយាកាសសិក្សា និងបច្ចេកវិទ្យា</h2><p>${esc(S.settings.school)} · ឆ្នាំសិក្សា ${esc(S.settings.year)}</p>
+  <p style="margin-top:12px">បញ្ជីខ្ចី-សងសៀវភៅតាមសប្តាហ៍ កិច្ចព្រមព្រៀងគ្រូ សេចក្តីបញ្ជាក់ និងរបាយការណ៍បរិស្ថាន សុវត្ថិភាព កំណត់ហេតុប្រជុំអ្នកលក់ចំណីអាហារ ផែនការបណ្តុះបណ្តាល ICT និងលិខិតបង្គាប់ការ។ ភាគរយ សប្តាហ៍ និងអក្សរលេខ គណនាដោយស្វ័យប្រវត្តិ។</p>
+  ${S.classes.length?'':`<p style="margin-top:14px"><a class="btn g" href="#setup" style="text-decoration:none;display:inline-block">ចាប់ផ្ដើម ៖ បញ្ចូលបញ្ជីថ្នាក់</a> <a class="btn o" href="#data" style="text-decoration:none;display:inline-block;color:#fff;border-color:#fff">មើលទិន្នន័យគំរូ</a></p>`}</div>
+  <div><div style="font-weight:700;margin-bottom:6px">ការខ្ចីសៀវភៅតាមខែ</div><div class="dist">${ms.map(m=>{const s=libStat(S.lib.months[m].rows);return `<div class="r"><span>${mName(m)}</span><div class="st"><i style="width:${pct(s.b,mx)}%;background:#e5b94b"></i></div></div>`}).join('')||'<p style="opacity:.8">ក្រាហ្វនឹងបង្ហាញបន្ទាប់ពីបញ្ចូលបញ្ជីខ្ចី-សង។</p>'}</div></div></section>
+  <div class="dash">${cards.map(([h,c,t,v])=>`<a class="ind" href="#${h}"><span class="cd">${c}</span><span class="t">${t}</span>${v}</a>`).join('')}</div>`}};
+
+V.setup={html(){return `<h2>ព័ត៌មានសាលា និងថ្នាក់រៀន</h2><p class="lead">${S._from?'បាននាំចូលព័ត៌មានសាលា និងបញ្ជីថ្នាក់ពីកម្មវិធីស្តង់ដារមុនដោយស្វ័យប្រវត្តិ។ ':''}ប្រើក្នុងក្បាល ហត្ថលេខា តារាងគ្រូ និងការគណនាភាគរយ។</p>
+  <div class="card"><div class="grid">${fld('ឈ្មោះសាលា','settings.school')}${fld('ទីកន្លែង (សម្រាប់កាលបរិច្ឆេទ)','settings.place')}${fld('កម្រងសាលារៀន','settings.cluster')}${fld('ការិយាល័យ/មន្ទីរ (ជាជម្រើស)','settings.office')}${fld('ឆ្នាំសិក្សា','settings.year')}
+  <label class="f">គោរមងារនាយក<select data-b="settings.dirP">${['លោក','លោកស្រី','អ្នកស្រី','កញ្ញា'].map(x=>`<option ${x===S.settings.dirP?'selected':''}>${x}</option>`).join('')}</select></label>${fld('ឈ្មោះនាយកសាលា','settings.director')}${fld('ឈ្មោះនាយករងសាលា','settings.deputy')}${fld('ប្រធាន គ.គ.ស','settings.sscChair')}${fld('ឈ្មោះអ្នកធ្វើរបាយការណ៍ / តារាង','settings.reporter')}${fld('កាលបរិច្ឆេទចន្ទគតិ (លំនាំដើម)','settings.lunar')}
+  <label class="f">កាលបរិច្ឆេទសុរិយគតិ (ទុកទទេ = ថ្ងៃនេះ)${inp('settings.solar','','text',`placeholder="${esc(solarLine(S.settings.place))}"`)}</label></div><div class="row" style="margin-top:12px">${chk('settings.kdigits','បង្ហាញលេខខ្មែរក្នុងរបាយការណ៍')}</div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">បញ្ជីថ្នាក់រៀន និងគ្រូបន្ទុកថ្នាក់</h3><div class="row"><button class="btn s o" data-act="mk12">បង្កើត ១ក–៦ខ</button><button class="btn s" data-act="addcls">+ បន្ថែមថ្នាក់</button></div></div>
+  <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ល.រ</th><th>កម្រិតថ្នាក់</th><th>ផ្នែក</th><th>ឈ្មោះគ្រូបន្ទុកថ្នាក់</th><th>ភេទគ្រូ</th><th>សិស្សសរុប</th><th>ស្រី</th><th></th></tr></thead><tbody>
+  ${S.classes.map((c,i)=>`<tr><td>${i+1}</td><td><select data-b="classes.${i}.grade" data-n="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+c.grade===g?'selected':''}>ថ្នាក់ទី${kdAlways(g)}</option>`).join('')}</select></td>
+  <td>${inp(`classes.${i}.sec`,'n')}</td><td>${inp(`classes.${i}.teacher`,'nm')}</td><td>${sexSel(`classes.${i}.tsex`)}</td><td>${inp(`classes.${i}.total`,'n','number')}</td><td>${inp(`classes.${i}.female`,'n','number')}</td><td><button class="x" data-act="delcls" data-i="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="8">មិនទាន់មានថ្នាក់</td></tr>'}
+  ${S.classes.length?`<tr><td colspan="5"><b>សរុប</b></td><td class="c" data-c="ct"></td><td class="c" data-c="cf"></td><td></td></tr>`:''}</tbody></table></div><div id="clsw"></div></div>`},
+  calc(){const t=stuTot();setC('ct',kd(t.t));setC('cf',kd(t.f));const bad=S.classes.filter(c=>num(c.female)>num(c.total));const e=document.getElementById('clsw');if(e)e.innerHTML=bad.length?`<div class="note warn">ចំនួនសិស្សស្រីលើសសិស្សសរុប ៖ ថ្នាក់ ${bad.map(clsName).join(', ')}</div>`:''}};
+
+V.lib={html(){const t=sub('lib',[['m','បញ្ជីខ្ចី-សងប្រចាំខែ'],['y','សរុបប្រចាំឆ្នាំ'],['c','ក្របបញ្ជី']]);if(S.ui.lm==null)S.ui.lm=today().m;const m=+S.ui.lm;libM(m);
+  let h=`<h2>៤.២ បណ្ណាល័យ · បញ្ជីសៀវភៅសិស្សខ្ចី-សង</h2>${t.html}<div class="card"><div class="grid">${fld('ឈ្មោះបណ្ណារក្ស','lib.librarian')}<label class="f">សប្តាហ៍ចាប់ផ្ដើមថ្ងៃ<select data-b="lib.ws" data-n="1"><option value="0">អាទិត្យ (អាទិត្យ–សៅរ៍)</option><option value="1" ${+S.lib.ws===1?'selected':''}>ចន្ទ (ចន្ទ–អាទិត្យ)</option></select></label>${t.cur==='m'?monSel('lm'):''}</div>`;
+  if(t.cur==='m'){const y=monthYear(m);h+=`<div class="note">ខែ${mName(m)} ឆ្នាំ${kdAlways(y)} មានសប្តាហ៍ ៖ ${weeks(y,m,+S.lib.ws||0,true).map((w,i)=>`<b>ទី${kdAlways(i+1)}</b> ${wkTxt(w)}`).join(' · ')}។ ការខ្ចីត្រូវបានបែងចែកតាមសប្តាហ៍ដោយស្វ័យប្រវត្តិតាម «ថ្ងៃខ្ចី»។</div>
+    <div class="row" style="margin-bottom:8px"><button class="btn s o" data-act="libprev">ចម្លងឈ្មោះ និងសៀវភៅដែលមិនទាន់សងពីខែមុន</button><button class="btn s o" data-act="libret">កំណត់ «ថ្ងៃសង» = ថ្ងៃខ្ចី + ៧ ថ្ងៃ (ជួរទទេ)</button></div>
+    ${listEd(`lib.months.${m}.rows`,[['n','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['title','ចំណងជើងសៀវភៅ','wide'],['code','លេខកូដ'],['bd','ថ្ងៃខ្ចី','date'],['rd','ថ្ងៃសង','date']],{n:'',sex:'ប្រុស',title:'',code:'',bd:'',rd:''})}<div id="libS" class="note"></div>`}
+  else if(t.cur==='y')h+=`<div class="note" id="libS"></div>`;
+  return h+'</div>'+previewBox()},
+  calc(){const t=S.ui.sub.lib||'m',m=+S.ui.lm,e=document.getElementById('libS');
+    if(t==='m'){const M=libM(m),s=libStat(M.rows),y=monthYear(m),bad=M.rows.filter(r=>r.bd&&r.rd&&r.rd<r.bd).length,out=M.rows.filter(r=>{const d=isoD(r.bd);return d&&(d.m!==m||d.y!==y)}).length;
+      if(e)e.innerHTML=`ខ្ចី <b>${s.b}</b> ដង · សិស្ស <b>${s.u}</b> នាក់ ស្រី <b>${s.uf}</b> · សង <b>${s.ret}</b> · មិនទាន់សង <b>${s.pend}</b>${bad?` · <span style="color:var(--clay)">ថ្ងៃសងមុនថ្ងៃខ្ចី ${bad} ជួរ</span>`:''}${out?` · <span style="color:var(--clay)">ថ្ងៃខ្ចីមិនស្ថិតក្នុងខែ${mName(m)} ${y} ៖ ${out} ជួរ</span>`:''}`;currentReports=()=>[repLib(m)]}
+    else if(t==='y'){const Y=libYear();if(e)e.innerHTML=`សិស្សបានខ្ចីយ៉ាងហោចណាស់ម្តង ${Y.u}/${Y.st.t} នាក់ = <b>${fp(Y.p)}%</b> · ខ្ចីសរុប ${Y.b} ដង`;currentReports=()=>[repLibYear()]}
+    else currentReports=()=>[repLibCover()]}};
+
+V.apps={html(){return `<h2>៤.១.២ សាលាប្រើប្រាស់ APP សម្រាប់គ្រប់គ្រងទិន្នន័យ</h2><div class="card">${fld('ចំណងជើង','apps.title')}<div style="margin-top:10px">${metaEd('apps')}</div><h3>បញ្ជីប្រព័ន្ធ / APP</h3>${listEd('apps.list',[['n','ឈ្មោះប្រព័ន្ធ','wide'],['use','កំណត់សម្គាល់ (ជាជម្រើស)','wide']],{n:'',use:''})}</div>`+previewBox()},calc(){currentReports=()=>[repApps()]}};
+
+V.agr={html(){const t=sub('agr',[['t','តារាងគ្រូ'],['s','របាយការណ៍សង្ខេប'],['d','បញ្ជីសប្បុរសជន']]),A=S.agr;let h=`<h2>៤.៣.១ កិច្ចព្រមព្រៀងរវាងគ្រូ និងនាយកសាលា</h2>${t.html}<div class="card">`;
+  if(t.cur==='d'){h+=`<div class="grid">${fld('ចំណងជើង','don.title')}${fld('ចំណងជើងរង (ឧ. កម្មវិធីបុណ្យ...)','don.sub')}${fld('អត្រាប្តូរប្រាក់ (រៀល/ដុល្លារ)','don.rate','number')}</div><div style="margin-top:8px">${listEd('don.rows',[['n','គោត្តនាម + នាម','wide'],['addr','អាសយដ្ឋាន','wide'],['riel','ប្រាក់រៀល','num'],['usd','ប្រាក់ដុល្លារ','num']],{n:'',addr:'',riel:'',usd:''})}</div><div class="note" id="donS"></div>`;return h+'</div>'+previewBox()}
+  const R=agrRows();h+=`${needClasses()}${fld('ចំណងជើង','agr.title')}<div style="margin-top:10px">${metaEd('agr','អ្នកធ្វើតារាង')}</div><div class="row" style="margin:12px 0 6px"><button class="btn s o" data-act="agrall">ធីក «បានចុះ» ទាំងអស់</button><button class="btn s o" data-act="agrnone">ដោះធីកទាំងអស់</button></div>
+   <div class="scroll"><table class="ed"><thead><tr><th>ល.រ</th><th>គ្រូបន្ទុកថ្នាក់</th><th>ភេទ</th><th>ថ្នាក់ទី</th><th>សិស្ស</th><th>បានចុះកិច្ចព្រមព្រៀង</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+   ${R.map((c,i)=>`<tr><td>${i+1}</td><td style="text-align:start">${esc(c.teacher)||'<i style="color:var(--clay)">មិនទាន់មានឈ្មោះ</i>'}</td><td>${sx(c.tsex)}</td><td>${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td><input type="checkbox" data-b="agr.sig.${c.id}" ${A.sig[c.id]?'checked':''}></td><td>${inp(`agr.note.${c.id}`)}</td></tr>`).join('')}</tbody></table></div><div class="note" id="agrS"></div>`;
+  return h+'</div>'+previewBox()},
+  calc(){const t=S.ui.sub.agr||'t';if(t==='d'){const x=donTot(),e=document.getElementById('donS');if(e)e.innerHTML=`សរុប ${riel(x.r)} រៀល + ${x.u} ដុល្លារ = <b>${riel(x.all)} រៀល</b> · ${rielWords(x.all)}`;currentReports=()=>[repDon()];return}
+    const s=agrStat(),e=document.getElementById('agrS');if(e)e.innerHTML=`បានចុះ <b>${s.s}</b> / ${s.t} នាក់ = <b>${fp(s.p)}%</b>`;currentReports=()=>[t==='t'?repAgrTable():repAgrSum()]}};
+
+const PRESETS=()=>[['insp','៤.៥.៣ ចុះពិនិត្យអនាម័យ ទឹកស្អាត',newNr({code:'៤.៥.៣',title:'របាយការណ៍ស្ដីពី',sub:PRE.inspT,body:'{wday} {lunar} ត្រូវនឹង{date} ...\n{parts}\n...',parts:[{l:'បុគ្គលិកអង្គការ',t:'',f:'',u:'នាក់'},{l:'លោកគ្រូ អ្នកគ្រូ',t:'',f:'',u:'នាក់'},{l:'សិស្សានុសិស្ស',t:stuTot().t,f:stuTot().f,u:'នាក់'}]})],
+  ['env','៤.៥.៦ ការវាយតម្លៃភាពស្អាត បៃតង',newNr({code:'៤.៥.៦',title:'របាយការណ៍ស្ដីពី ការចុះវាយតម្លៃសាលារៀនដែលបានប្រតិបត្តិមេត្រីបរិស្ថានបានល្អ',body:'កាលពីព្រឹក{date} ត្រូវនឹងថ្ងៃ{wday} {lunar} {school} ...',appr:true,apprRole:'បានឃើញ និងឯកភាព\nប្រធាន គ.គ.ស'})],
+  ['fs','៤.៦.៥ សុវត្ថិភាពចំណីអាហារ',newNr({code:'៤.៦.៥',title:'របាយការណ៍ស្តីពីការ លើកកម្ពស់ សុវត្ថិភាព',sub:'ចំណីអាហារនៅតាមគ្រឹះស្ថានសិក្សាសាធារណៈ ឆ្នាំសិក្សា {year}',body:'{school} មានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ កាលពី{date} ...'})],['blank','ទទេ',newNr()]];
+V.doc={html(){const t=sub('doc',[['stm','សេចក្តីបញ្ជាក់ (៤.៥.៦ · ៤.៥.៧ · ៤.៦.១)'],['nr','របាយការណ៍សកម្មភាព (៤.៥.៣ · ៤.៥.៦ · ៤.៦.៥)']]);let h=`<h2>៤.៥ – ៤.៦ បរិស្ថាន សុវត្ថិភាព និងរបាយការណ៍សកម្មភាព</h2>${t.html}<div class="card">`;
+  if(t.cur==='stm'){const L=S.stm,i=Math.min(+(S.ui.si||0),Math.max(0,L.length-1));S.ui.si=i;
+    h+=`<div class="row">${L.length?`<label class="f">ឯកសារ<select data-ui="si">${L.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(x.code)} ${esc(x.title).slice(0,60)}</option>`).join('')}</select></label>`:''}<button class="btn s" data-act="stmadd">+ ថ្មី</button>${L.length?'<button class="btn s c" data-act="stmdel">លុប</button>':''}</div>`;
+    if(L.length){const p='stm.'+i;h+=`<div style="margin-top:10px">${fld('ចំណងជើង',p+'.title')}</div><div style="margin-top:10px">${metaEd(p)}</div><div style="margin-top:10px">${ta(p+'.items','ចំណុចនីមួយៗ (មួយបន្ទាត់ = មួយចំណុច) · អាចប្រើ {school}',220)}</div>`}}
+  else{const L=S.nr,i=Math.min(+(S.ui.ni||0),Math.max(0,L.length-1));S.ui.ni=i;
+    h+=`<div class="row">${L.length?`<label class="f">របាយការណ៍<select data-ui="ni">${L.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(x.code)} ${esc(x.sub||x.title).slice(0,60)} ${x.date?'· '+x.date:''}</option>`).join('')}</select></label>`:''}<label class="f">បង្កើតថ្មីតាមគំរូ<select id="nrPre">${PRESETS().map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><button class="btn s" data-act="nradd">+ បង្កើត</button>${L.length?'<button class="btn s o" data-act="nrdup">ចម្លង</button><button class="btn s c" data-act="nrdel">លុប</button>':''}</div>`;
+    if(L.length){const p='nr.'+i;h+=`<div class="grid" style="margin-top:10px">${fld('ចំណងជើង',p+'.title')}${fld('ចំណងជើងរង',p+'.sub')}</div><div style="margin-top:10px">${metaEd(p)}</div>
+      <div style="margin-top:10px">${ta(p+'.body','ខ្លឹមសារ (មួយបន្ទាត់ = មួយកថាខណ្ឌ) · {date} {wday} {lunar} ពីកាលបរិច្ឆេទខាងលើ · {school} {year} {director} {students} {studentsF} · បន្ទាត់ {parts} = បញ្ជីអ្នកចូលរួម',220)}</div>
+      <h3>សមាសភាពចូលរួម (បូកសរុបស្វ័យប្រវត្តិ)</h3>${listEd(p+'.parts',[['l','ក្រុម','wide'],['t','សរុប','num'],['f','ស្រី','num'],['u','ឯកតា','sel',['នាក់','អង្គ']]],{l:'',t:'',f:'',u:'នាក់'})}<div class="row" style="margin-top:6px"><button class="btn s o" data-act="nrstu">បញ្ចូលចំនួនសិស្សពីបញ្ជីថ្នាក់</button></div><div class="note" id="nrS"></div>`}}
+  return h+'</div>'+previewBox()},
+  calc(){const t=S.ui.sub.doc||'stm';if(t==='stm'){const o=S.stm[+S.ui.si];currentReports=()=>o?[repStm(o)]:[];return}
+    const o=S.nr[+S.ui.ni];if(!o){currentReports=()=>[];return}const P=o.parts.filter(x=>x.l),e=document.getElementById('nrS'),bad=P.filter(x=>num(x.f)>num(x.t));
+    if(e)e.innerHTML=`សរុប <b>${P.reduce((a,x)=>a+num(x.t),0)}</b> នាក់ ស្រី <b>${P.reduce((a,x)=>a+num(x.f),0)}</b> នាក់${bad.length?` · <span style="color:var(--clay)">ស្រីលើសសរុប ៖ ${bad.map(x=>esc(x.l)).join(', ')}</span>`:''}${o.date?` · ${esc(dKh(o.date))} ជាថ្ងៃ${wday(o.date)}`:''}`;currentReports=()=>[repNr(o)]}};
+
+V.food={html(){const t=sub('food',[['min','កំណត់ហេតុប្រជុំ'],['att','បញ្ជីវត្តមាន / អ្នកលក់']]),L=S.food,i=Math.min(+(S.ui.fi||0),Math.max(0,L.length-1));S.ui.fi=i;
+  let h=`<h2>៤.៥.៤ ប្រជុំផ្សព្វផ្សាយ និងត្រួតពិនិត្យការលក់ដូរចំណីអាហារ</h2>${t.html}<div class="card"><div class="row">${L.length?`<label class="f">ការប្រជុំ<select data-ui="fi">${L.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(x.date||'—')} ${esc(x.about).slice(0,50)}</option>`).join('')}</select></label>`:''}<button class="btn s" data-act="fadd">+ ប្រជុំថ្មី</button>${L.length?'<button class="btn s o" data-act="fdup">ចម្លង (រក្សាអ្នកចូលរួម)</button><button class="btn s c" data-act="fdel">លុប</button>':''}</div>`;
+  if(!L.length)return h+'</div>';const p='food.'+i;
+  if(t.cur==='min')h+=`<div class="grid" style="margin-top:10px">${fld('ស្តីពី',p+'.about')}${fld('កាលបរិច្ឆេទ',p+'.date','date')}${fld('ម៉ោងចាប់ផ្ដើម',p+'.start','time')}${fld('ម៉ោងបញ្ចប់',p+'.end','time')}${fld('ថ្ងៃខែចន្ទគតិ (ឧ. ៨រោច ខែកត្តិក ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨)',p+'.lunarDay')}${fld('បានបើក... (គោលបំណង)',p+'.purpose')}
+    ${fld('គោរមងារប្រធាន',p+'.chairP')}<label class="f">ឈ្មោះប្រធានអង្គប្រជុំ${inp(p+'.chair','','text',`placeholder="${esc(S.settings.director)}"`)}</label>${fld('តួនាទីប្រធាន',p+'.chairRole')}${fld('លេខាកត់ត្រា',p+'.sec')}${fld('សមាសភាពចូលរួម',p+'.comp')}${fld('បរិយាកាសបិទប្រជុំ',p+'.mood')}</div>
+    <div class="note" id="fdS"></div>${ta(p+'.agenda','របៀបវារៈ (មួយបន្ទាត់ = មួយចំណុច)',100)}${ta(p+'.body','ខ្លឹមសារប្រជុំ (មួយបន្ទាត់ = មួយកថាខណ្ឌ · {chair} = ឈ្មោះប្រធាន)',200)}`;
+  else h+=`<div style="margin-top:10px">${listEd(p+'.att',[['n','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['pos','តួនាទី / មុខទំនិញ','wide'],['ph','លេខទូរសព្ទ']],{n:'',sex:'ស្រី',pos:'អាជីវករ',ph:''})}</div><div class="row" style="margin-top:6px"><button class="btn s o" data-act="fprev">ចម្លងអ្នកចូលរួមពីការប្រជុំមុន</button></div>`;
+  return h+'</div>'+previewBox()},
+  calc(){const f=S.food[+S.ui.fi];if(!f){currentReports=()=>[];return}const e=document.getElementById('fdS');
+    if(e)e.innerHTML=`${esc(dWords(f.date))} ${f.date?'· ថ្ងៃ'+wday(f.date):''} · ចាប់ផ្ដើម ${timeWords(f.start)} · បញ្ចប់ ${timeWords(f.end)}${f.start&&f.end&&f.end<=f.start?' · <b style="color:var(--clay)">ម៉ោងបញ្ចប់មិនក្រោយម៉ោងចាប់ផ្ដើម</b>':''}`;
+    currentReports=()=>[(S.ui.sub.food||'min')==='min'?repFood(f):repFoodAtt(f)]}};
+
+V.ict={html(){const t=sub('ict',[['plan','៤.៦.២ ផែនការបណ្តុះបណ្តាល'],['l0','លិខិតម៉ាស៊ីនបញ្ចាំង'],['l1','៤.៦.៤ លិខិតបង្រៀនកុំព្យូទ័រ']]);let h=`<h2>៤.៦ បច្ចេកវិទ្យា · ផែនការបណ្តុះបណ្តាល និងលិខិតបង្គាប់ការ</h2>${t.html}<div class="card">`;
+  if(t.cur==='plan'){const P=S.ict.plan;h+=`${fld('ចំណងជើង ({year} = ឆ្នាំសិក្សា)','ict.plan.title')}<div class="grid" style="margin-top:10px">${fld('ឆ្នាំប្រតិទិន (ខែមករា–ធ្នូ)','ict.plan.y','number')}<label class="f">សប្តាហ៍ចាប់ផ្ដើមថ្ងៃ<select data-b="ict.plan.ws" data-n="1"><option value="0">អាទិត្យ</option><option value="1" ${+P.ws===1?'selected':''}>ចន្ទ</option></select></label></div><div class="row" style="margin-top:8px">${chk('ict.plan.merge','បញ្ចូលសប្តាហ៍ទី៦ ក្នុងសប្តាហ៍ទី៥ (ដូចគំរូ)')}</div><div style="margin-top:10px">${metaEd('ict.plan','អ្នកធ្វើតារាង')}</div>
+    <h3>ផ្សេងៗ (មាតិកាបណ្តុះបណ្តាលតាមខែ)</h3><div class="grid">${[0,1,2,3,4,5,6,7,8,9,10,11].map(m=>fld(mName(m),'ict.plan.notes.'+m)).join('')}</div>`}
+  else{const k=t.cur==='l0'?0:1,p='ict.letters.'+k,L=S.ict.letters[k];h+=`${needClasses()}<div class="grid">${fld('ចំណងជើងរង',p+'.sub')}${k===0?fld('ចំនួនម៉ាស៊ីន (គ្រឿង)',p+'.qty','number'):''}${fld('ឃ្លាភាគរយ',p+'.pl')}</div><div style="margin-top:10px">${metaEd(p)}</div>
+    ${ta(p+'.ref','យោង',80)}${ta(p+'.body','ខ្លឹមសារ ({qty} = ចំនួន · {qtyw} = ចំនួនជាអក្សរ)',80)}<h3>កម្រិតថ្នាក់ពាក់ព័ន្ធ</h3>${gradeChecks(p+'.grades')}
+    <div class="scroll" style="margin-top:8px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូ</th><th>សិស្ស</th><th>ស្រី</th><th>បញ្ចូលក្នុងលិខិត</th></tr></thead><tbody>${ltrCls(L).map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td><td>${kd(num(c.total))}</td><td>${kd(num(c.female))}</td><td><input type="checkbox" data-exc="${p}.ex.${c.id}" ${L.ex[c.id]?'':'checked'}></td></tr>`).join('')}</tbody></table></div><div class="note" id="ltS"></div>`}
+  return h+'</div>'+previewBox()},
+  calc(){const t=S.ui.sub.ict||'plan';if(t==='plan'){currentReports=()=>[repPlan()];return}const L=S.ict.letters[t==='l0'?0:1],s=ltrStat(L),e=document.getElementById('ltS');if(e)e.innerHTML=`${s.I.length} / ${s.C.length} ថ្នាក់ = <b>${fp(s.p)}%</b>`;currentReports=()=>[repLtr(L)]}};
+
+V.sport={html(){const P=S.sport;return `<h2>៤.៦.៥ លិខិតបង្គាប់ការ · អនុគណៈកម្មការកីឡា</h2><div class="card">${metaEd('sport')}${ta('sport.intro','សេចក្តីផ្តើម ({school} {year})',90)}${ta('sport.close','សេចក្តីបញ្ចប់',60)}</div>
+  ${P.groups.map((g,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><label class="f" style="flex:1">${KL[i]||i+1}. ផ្នែក${inp(`sport.groups.${i}.name`)}</label><button class="btn s c" data-act="sgdel" data-i="${i}">លុបផ្នែក</button></div><div style="margin-top:8px">${listEd(`sport.groups.${i}.mem`,[['p','គោរមងារ','sel',['លោក','លោកស្រី','អ្នកស្រី','កញ្ញា']],['n','គោត្តនាម + នាម','wide'],['role','តួនាទី','sel',['ប្រធាន','អនុប្រធាន','សមាជិក']]],{p:'លោក',n:'',role:'សមាជិក'})}</div></div>`).join('')}
+  <div class="row" style="margin-bottom:16px"><button class="btn" data-act="sgadd">+ បន្ថែមផ្នែកកីឡា</button><button class="btn o" data-act="sgdef">បង្កើតផ្នែកតាមគំរូ (៥ ផ្នែក)</button></div><div class="note" id="spS"></div>`+previewBox()},
+  calc(){const s=sportStat(),e=document.getElementById('spS');if(e)e.innerHTML=`${s.g} ផ្នែក · ${s.n} តួនាទី · ${s.u} នាក់ (មិនស្ទួន)${s.bad.length?` · <span style="color:var(--clay)">គ្មានប្រធាន ៖ ${s.bad.map(esc).join(', ')}</span>`:''}`;currentReports=()=>[repSport()]}};
+
+V.data={html(){return `<h2>គ្រប់គ្រងទិន្នន័យ</h2><p class="lead">ទិន្នន័យរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ សូមរក្សាទុក Backup ជាប្រចាំ។</p>
+  <div class="dash"><div class="card"><h3 style="margin-top:0">រក្សាទុក / ស្ដារ</h3><div class="row"><button class="btn" data-act="backup">ទាញយក Backup (.json)</button><button class="btn o" data-act="copyjson">ចម្លង JSON</button></div><label class="f" style="margin-top:12px">ស្ដារពីឯកសារ Backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div>
+  <div class="card"><h3 style="margin-top:0">ទិន្នន័យគំរូ</h3><p style="margin:0 0 10px">ផ្ទុកទិន្នន័យគំរូតាមឯកសារស្តង់ដារទី៤ (ឈ្មោះគ្រូ និងសិស្សជាឈ្មោះសម្មតិ ចំនួនតាមឯកសារ)។</p><button class="btn g" data-act="sample">ផ្ទុកទិន្នន័យគំរូ</button></div>
+  <div class="card"><h3 style="margin-top:0">លុប</h3><button class="btn c" data-act="reset">លុបទិន្នន័យស្តង់ដារទី៤ ទាំងអស់</button></div></div><div id="confirm"></div>`}};
+
+/* ================= sample ================= */
+const SPORTS=['បាល់ទះ','ប៉េតង់','លោតកម្ពស់ និងលោតចម្ងាយ','ឡើងខ្សែពួរ','រត់ប្រណាំង និងរត់បណ្តាក់'];
+function loadSample(){const keep={...S.settings},cl=S.classes;S=fresh();Object.assign(S.settings,keep,{year:'២០២៤-២០២៥'});S.classes=cl;const y=2024;
+  const TN=[['សុខ ចាន់ធី','ស្រី'],['ពៅ វិចិត្រ','ប្រុស'],['កែវ ស្រីមុំ','ស្រី'],['ឈឹម សុផល','ប្រុស'],['ហេង ចន្ធូ','ស្រី'],['លី ស្រីពៅ','ស្រី'],['មាស សុវណ្ណ','ប្រុស'],['យឹម ដារ៉ា','ប្រុស'],['ចាន់ សុភា','ប្រុស'],['ទេព ម៉ាលី','ស្រី'],['សួន វុទ្ធី','ប្រុស'],['នួន សុភ័ក្រ','ស្រី']],TS=[[34,18],[33,12],[47,22],[45,17],[50,17],[49,22],[44,29],[44,22],[33,22],[33,18],[34,14],[31,14]];
+  if(!S.classes.length){let k=0;for(let g=1;g<=6;g++)['ក','ខ'].forEach(s=>{S.classes.push({id:uid(),grade:g,sec:s,teacher:TN[k][0],tsex:TN[k][1],total:TS[k][0],female:TS[k][1]});k++})}
+  if(!S.settings.director){S.settings.director='ស៊ាន សុវណ្ណារិទ្ធ';S.settings.reporter='ធី វណ្ណៈ';S.settings.sscChair='ព្រះតេជគុណ ពុទ្ធ សារី'}
+  sortedClasses().forEach(c=>S.agr.sig[c.id]=true);Object.assign(S.agr,{date:`${y+1}-04-28`,lunar:'ថ្ងៃចន្ទ ២កើត ខែពិសាខ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៨'});
+  Object.assign(S.apps,{date:`${y}-11-25`,lunar:'ថ្ងៃចន្ទ ១០រោច ខែកត្តិក ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨'});
+  S.stm[0].date=`${y}-12-02`;S.stm[1].date=S.stm[2].date=`${y}-11-25`;
+  S.lib.librarian='ឃុន សុខា';const ST=[['ស៊ុន ស្រីលីន','ស្រី'],['ចិន្តា រតនា','ប្រុស'],['សុខ ម៉ានិត','ស្រី'],['ហុង វិសាល','ប្រុស'],['ពេជ្រ ស្រីនាង','ស្រី'],['គឹម រដ្ឋា','ប្រុស'],['វ៉ាន់ ស្រីល័ក្ខ','ស្រី'],['សេង ពិសិដ្ឋ','ប្រុស']],BK=[['ទន្សាយឆ្លាត','ក-០១២'],['ក្អែកនិងចាប','ក-០៣៤'],['អំណានខ្លីៗ','ខ-១០៥'],['រឿងព្រេងខ្មែរ','គ-០២១'],['វិទ្យាសាស្ត្រជុំវិញខ្លួន','ឃ-០៥៥']];
+  [10,11,0,1].forEach((m,mi)=>{const yy=monthYear(m),rows=[];for(let k=0;k<6+mi*2;k++){const s=ST[(k+mi)%ST.length],b=BK[(k*3+mi)%BK.length],d=3+k*3;if(d>27)break;const bd=`${yy}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    rows.push({n:s[0],sex:s[1],title:b[0],code:b[1],bd,rd:k%5===4&&mi===3?'':`${yy}-${String(m+1).padStart(2,'0')}-${String(Math.min(d+7,28)).padStart(2,'0')}`})}S.lib.months[m]={rows}});S.ui.lm=10;
+  S.nr=[newNr({code:'៤.៥.៣',title:'របាយការណ៍ស្ដីពី',sub:PRE.inspT,date:`${y+1}-05-20`,lunar:'៩រោច ខែពិសាខ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩',
+      body:[PRE.insp[1].replace(/^ថ្ងៃអង្គារ ៩រោច ខែពិសាខ ឆ្នាំម្សាញ់ សប្តស័ក ព\.ស ២៥៦៩ ត្រូវនឹងថ្ងៃទី ២០ ខែឧសភា ឆ្នាំ ២០២៥/,'ថ្ងៃ{wday} {lunar} ត្រូវនឹង{date}'),PRE.insp[2],'{parts}','ក្រោយពីបានធ្វើការពិសោធគុណភាពទឹកទាំងប្រាំប្រភេទនេះរួច លទ្ធផលបង្ហាញឲ្យឃើញថា៖','- ទឹកបរិសុទ្ធធម្មតា ដែលនិយមហៅថា ទឹកយួរ នោះមានជាតិអាស៊ីតកម្រិតខ្ពស់ មិនអាចផឹកបាន។','- ទឹកបរិសុទ្ធហាយធិច មានជាតិអាស៊ីតកម្រិតតិចជាង ទឹកបរិសុទ្ធធម្មតា។','- ទឹកបរិសុទ្ធវីតាល់ មានជាតិអាស៊ីតកម្រិតតិចជាង ទឹកបរិសុទ្ធហាយធិច។','- '+PRE.insp[3],PRE.insp[4],PRE.insp[5]].join('\n'),
+      parts:[{l:'បុគ្គលិកអង្គការ',t:2,f:0,u:'នាក់'},{l:'លោកគ្រូ អ្នកគ្រូ',t:17,f:7,u:'នាក់'},{l:'សិស្សានុសិស្ស',t:477,f:227,u:'នាក់'}],signRole:'អ្នកធ្វើរបាយការណ៍'}),
+    ...PRE.ev.map((b,k)=>newNr({code:'៤.៥.៦',title:'របាយការណ៍ស្ដីពី ការចុះវាយតម្លៃសាលារៀនដែលបានប្រតិបត្តិមេត្រីបរិស្ថានបានល្អ',date:k?`${y+1}-07-18`:`${y+1}-03-29`,lunar:k?'ថ្ងៃសុក្រ ៨រោច ខែអាសាឍ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩':'ថ្ងៃសៅរ៍ ១កើត ខែចេត្រ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨',body:T(b),appr:true,apprRole:'បានឃើញ និងឯកភាព\nប្រធាន គ.គ.ស'})),
+    newNr({code:'៤.៦.៥',title:'របាយការណ៍ស្តីពីការ លើកកម្ពស់ សុវត្ថិភាព',sub:'ចំណីអាហារនៅតាមគ្រឹះស្ថានសិក្សាសាធារណៈ ឆ្នាំសិក្សា {year}',date:`${y+1}-08-09`,lunar:'ថ្ងៃសៅរ៍ ១៥កើត ខែស្រាពណ៍ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩',body:PRE.food.replace(/ចំនួន ៤៧៧ នាក់/,'ចំនួន {students} នាក់')})];
+  const V1=[['ម៉ៅ ស្រីល័ក្ខ','ស្រី','លក់នំបញ្ចុក'],['ហ៊ាង សុខុម','ស្រី','លក់ផ្លែឈើ'],['ឡុង ចន្ធី','ស្រី','លក់បាយ'],['សំ ពិសី','ប្រុស','លក់ទឹកក្រឡុក'],['ឈួន ធីតា','ស្រី','លក់នំ']];
+  S.food=[{...newFood(),about:'ស្តីពី ៖ ការផ្សព្វផ្សាយ ការលក់ដូរចំណីអាហារ និងធ្វើកិច្ចសន្យា',date:`${y}-11-23`,start:'07:30',end:'09:10',lunarDay:'៨រោច ខែកត្តិក ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨',purpose:'ការប្រជុំផ្សព្វផ្សាយការលក់ដូរចំណីអាហារ ក្នុងគ្រឹះស្ថានសិក្សាសាធារណៈ និងធ្វើកិច្ចសន្យាជាមួយអាជីវករលក់ដូរក្នុងសាលា',sec:'ធី វណ្ណៈ',
+      agenda:'ការពិនិត្យវត្តមានអ្នកចូលរួម\nផ្សព្វផ្សាយពីចំណីអាហារហាមឃាត់ ក្នុងគ្រឹះស្ថានសិក្សាសាធារណៈ\nការធ្វើកិច្ចសន្យារវាងអ្នកលក់ដូរ និងគណៈគ្រប់គ្រងគ្រឹះស្ថានសិក្សា\nផ្សេងៗ',body:PRE.f1.map(x=>x.replace('{director}','{chair}').replace('អ្នកល់ដូរ','អ្នកលក់ដូរ').replace('តាមតាម','តាម')).join('\n'),att:V1.map(([n,sex,pos])=>({n,sex,pos,ph:''}))},
+    {...newFood(),about:'ស្តីពី ៖ ការត្រួតពិនិត្យ ចំណីអាហារ',date:`${y+1}-01-04`,start:'08:10',end:'09:20',lunarDay:'៦កើត ខែបុស្ស ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨',purpose:'ការប្រជុំពង្រឹងការលក់ដូរចំណីអាហារ ក្នុងគ្រឹះស្ថានសិក្សាសាធារណៈ',sec:'ធី វណ្ណៈ',mood:'រីករាយ និងទទួលខុសត្រូវខ្ពស់',
+      agenda:'ការពិនិត្យវត្តមានអ្នកចូលរួម\nបង្ហាញពីគោលបំណង និងខ្លឹមសារ នៃការប្រជុំ\nផ្សេងៗ',body:PRE.f2.map(x=>x.replace('{director}','{chair}').replace('លើកឡាន','លើកឡើង')).join('\n'),att:V1.map(([n,sex,pos])=>({n,sex,pos,ph:''}))}];
+  Object.assign(S.ict.plan,{y:y+1,date:`${y}-12-02`,lunar:'ថ្ងៃចន្ទ ២កើត ខែមិគសិរ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨',notes:{0:'Word មូលដ្ឋាន',1:'Excel មូលដ្ឋាន',2:'PowerPoint',3:'ម៉ាស៊ីនបញ្ចាំង',4:'អ៊ីនធឺណិត និងអ៊ីមែល'}});
+  S.ict.letters.forEach(L=>Object.assign(L,{date:`${y}-12-04`,lunar:'ថ្ងៃចន្ទ ២កើត ខែមិគសិរ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨'}));
+  const G=[['ក្រុង','ប្រធាន'],['5','អនុប្រធាន'],['10','សមាជិក']],nmP=c=>sexF(c.tsex)?'លោកស្រី':'លោក',C=sortedClasses();
+  S.sport.groups=SPORTS.map((g,i)=>({name:' '+g,mem:[0,1,2].map(j=>{const c=C[(i*3+j*5)%C.length];return {p:nmP(c),n:c.teacher,role:G[j][1]}})}));Object.assign(S.sport,{date:`${y}-12-02`,lunar:'ថ្ងៃចន្ទ ២កើត ខែមិគសិរ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨'});
+  S.don={title:'នាមអ្នកចូលរួមបុណ្យ',sub:'កម្មវិធីបុណ្យកឋិនសាមគ្គី ដើម្បីអភិវឌ្ឍសាលារៀន',rate:4000,rows:[{n:'អ៊ុំ ស៊ីណា',addr:'ភូមិ ក',riel:200000,usd:''},{n:'ប៉ែន សុខា',addr:'ភូមិ ខ',riel:'',usd:50},{n:'គង់ វណ្ណា',addr:'ភូមិ ក',riel:100000,usd:''}]}}
+
+const app=document.getElementById('app');
+app.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.arr){const p=el.dataset.arr,set=new Set(getP(p).map(Number));el.checked?set.add(+el.value):set.delete(+el.value);setP(p,[...set].sort((a,b)=>a-b));save();render();return}
+  if(el.dataset.exc){setP(el.dataset.exc,!el.checked);save();refresh();return}
+  const p=el.dataset.b;if(!p||el.type==='file')return;let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number')v=el.value===''?'':num(el.value);if(el.dataset.n)v=+v;
+  setP(p,v);save();if(el.dataset.full||/\.appr$/.test(p))render();else{refresh();if(p.startsWith('settings.'))nav()}});
+app.addEventListener('change',e=>{const el=e.target;if(el.dataset.ui){S.ui[el.dataset.ui]=el.value;save();render();return}
+  if(el.dataset.n&&el.tagName==='SELECT')render();
+  if(el.id==='restoreFile'&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{S=deepMerge(fresh(),JSON.parse(fr.result));save();toast('បានស្ដារទិន្នន័យ');location.hash='#home';render()}catch(x){toast('ឯកសារមិនត្រឹមត្រូវ')}};fr.readAsText(el.files[0])}});
+const addDays=(iso,n)=>{const t=isoD(iso);if(!t)return '';const d=new Date(t.y,t.m,t.d+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.act;
+  if(d.sub){const[pg,k]=d.sub.split(':');S.ui.sub[pg]=k;save();render();return}
+  if(!a)return;
+  const A={print:doPrint,xls:()=>officeDoc('excel'),doc:()=>officeDoc('word'),copy:copyTables,
+    addrow:()=>{const L=getP(d.p)||(setP(d.p,[]),getP(d.p));const t=JSON.parse(d.tpl||'{}');if(t.id==='@uid')t.id=uid();L.push(t);render()},
+    delrow:()=>{getP(d.p).splice(+d.i,1);render()},
+    addcls:()=>{S.classes.push({id:uid(),grade:S.classes.length?+sortedClasses().at(-1).grade:1,sec:'',teacher:'',tsex:'ប្រុស',total:'',female:''});render()},
+    mk12:()=>{const go=()=>{S.classes=[];for(let g=1;g<=6;g++)['ក','ខ'].forEach(s=>S.classes.push({id:uid(),grade:g,sec:s,teacher:'',tsex:'ប្រុស',total:'',female:''}));save();render()};S.classes.length?ask('ជំនួសបញ្ជីថ្នាក់បច្ចុប្បន្ន?',go):go()},
+    delcls:()=>{const c=S.classes[+d.i];ask(`លុបថ្នាក់ ${clsName(c)}?`,()=>{S.classes.splice(+d.i,1);save();render()})},
+    libprev:()=>{const m=+S.ui.lm,pm=SYM[SYM.indexOf(m)-1];if(pm==null)return toast('ខែវិច្ឆិកា​ជាខែដំបូងក្នុងបញ្ជី');const P=(S.lib.months[pm]?.rows||[]).filter(r=>nm(r.n)&&!r.rd);if(!P.length)return toast('ខែ'+mName(pm)+' គ្មានសៀវភៅមិនទាន់សង');P.forEach(r=>libM(m).rows.push({...r,bd:'',rd:''}));render();toast(`បានចម្លង ${P.length} ជួរ — សូមបញ្ចូលថ្ងៃខ្ចីថ្មី`)},
+    libret:()=>{let n=0;libM(+S.ui.lm).rows.forEach(r=>{if(r.bd&&!r.rd){r.rd=addDays(r.bd,7);n++}});render();toast(`បានកំណត់ ${n} ជួរ`)},
+    agrall:()=>{agrRows().forEach(c=>S.agr.sig[c.id]=true);render()},agrnone:()=>{S.agr.sig={};render()},
+    stmadd:()=>{S.stm.push(meta({code:'',title:'',items:''}));S.ui.si=S.stm.length-1;render()},
+    stmdel:()=>ask('លុបឯកសារនេះ?',()=>{S.stm.splice(+S.ui.si,1);S.ui.si=0;save();render()}),
+    nradd:()=>{const k=document.getElementById('nrPre').value,P=PRESETS().find(x=>x[0]===k);S.nr.push(P[2]);S.ui.ni=S.nr.length-1;render()},
+    nrdup:()=>{S.nr.push({...JSON.parse(JSON.stringify(S.nr[+S.ui.ni])),date:'',lunar:''});S.ui.ni=S.nr.length-1;render()},
+    nrdel:()=>ask('លុបរបាយការណ៍នេះ?',()=>{S.nr.splice(+S.ui.ni,1);S.ui.ni=0;save();render()}),
+    nrstu:()=>{const o=S.nr[+S.ui.ni],t=stuTot();if(!t.t)return toast('មិនទាន់មានចំនួនសិស្សក្នុងបញ្ជីថ្នាក់');let r=o.parts.find(x=>/សិស្ស/.test(x.l));if(!r){r={l:'សិស្សានុសិស្ស',u:'នាក់'};o.parts.push(r)}r.t=t.t;r.f=t.f;render()},
+    fadd:()=>{S.food.push({...newFood(),chair:''});S.ui.fi=S.food.length-1;render()},
+    fdup:()=>{const f=S.food[+S.ui.fi];S.food.push({...JSON.parse(JSON.stringify(f)),id:uid(),date:'',lunarDay:''});S.ui.fi=S.food.length-1;render()},
+    fdel:()=>ask('លុបការប្រជុំនេះ?',()=>{S.food.splice(+S.ui.fi,1);S.ui.fi=0;save();render()}),
+    fprev:()=>{const i=+S.ui.fi;if(!i)return toast('គ្មានការប្រជុំមុន');S.food[i].att=JSON.parse(JSON.stringify(S.food[i-1].att));render()},
+    sgadd:()=>{S.sport.groups.push({name:'',mem:[{p:'លោក',n:'',role:'ប្រធាន'},{p:'លោក',n:'',role:'អនុប្រធាន'},{p:'លោក',n:'',role:'សមាជិក'}]});render()},
+    sgdel:()=>ask('លុបផ្នែកនេះ?',()=>{S.sport.groups.splice(+d.i,1);save();render()}),
+    sgdef:()=>{const go=()=>{S.sport.groups=SPORTS.map(g=>({name:' '+g,mem:[{p:'លោក',n:'',role:'ប្រធាន'},{p:'លោក',n:'',role:'អនុប្រធាន'},{p:'លោកស្រី',n:'',role:'សមាជិក'}]}));save();render()};S.sport.groups.length?ask('ជំនួសផ្នែកបច្ចុប្បន្ន?',go):go()},
+    backup:()=>download(`backup-standard4-${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(S,null,1)),
+    copyjson:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('បានចម្លង JSON')}catch(x){toast('មិនអាចចម្លងបាន')}},
+    sample:()=>ask('ជំនួសទិន្នន័យស្តង់ដារទី៤ ដោយទិន្នន័យគំរូ?',()=>{loadSample();save();location.hash='#home';render();toast('បានផ្ទុកទិន្នន័យគំរូ (ឆ្នាំសិក្សា ២០២៤-២០២៥ ដូចឯកសារ)')}),
+    reset:()=>ask('លុបទិន្នន័យស្តង់ដារទី៤ ទាំងអស់?',()=>{S=fresh();save();location.hash='#home';render()})};
+  if(A[a]){A[a]();save()}});
+window.addEventListener('hashchange',route);
+load();route();
+}
+</script>
+<style id="ux-theme">
+/* ===== UX theme: same design as the teacher-helper launcher (SchoolFree) ===== */
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#0b1220;--mute:#5b6578;--line:#e5e8f0;--pine:#3454d1;--pine2:#2a45b8;--gold:#e0b04a;--clay:#c94a5c;--soft:#eef2ff;--hv:#f3f5fa;
+ --ui:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',system-ui,sans-serif;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--sh2:0 10px 28px -12px rgba(16,24,40,.22);--c1:#5b8cff;--c2:#2f55d4}
+html[data-std="2"]{--c1:#34d399;--c2:#0f9d74}html[data-std="3"]{--c1:#fbbf24;--c2:#d97706}html[data-std="4"]{--c1:#a78bfa;--c2:#6d28d9}html[data-std="5"]{--c1:#fb7185;--c2:#be123c}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--card:#151c30;--ink:#e8ecf6;--mute:#9aa6bd;--line:#262f47;--soft:#1e2a52;--hv:#1c2540;--pine2:#8fa6ff;--sh:0 1px 2px rgba(0,0,0,.45);--sh2:0 12px 30px -12px rgba(0,0,0,.7)}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+input,select,textarea,button{font-family:var(--ui)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:12px clamp(14px,3vw,32px) 0;box-shadow:var(--sh);position:sticky;top:0;z-index:8}
+.seal{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;font:700 20px var(--ui);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 14px -8px var(--c2)}
+.top h1{font:700 clamp(17px,2.2vw,22px)/1.5 var(--ui);color:var(--ink)}
+.top p{color:var(--mute);opacity:1;font-size:13.5px}
+.top .sch{color:var(--mute);font-size:13px}
+.ux-home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-height:40px}
+.ux-home:hover{background:var(--hv)}
+html.embed .top{display:none}html.embed header{padding-top:6px}
+nav{gap:4px;margin-top:10px;padding-bottom:8px;scrollbar-width:thin}
+nav a{color:var(--mute);border-radius:10px;padding:8px 12px;font-weight:500;font-size:14px}
+nav a:hover{background:var(--hv);color:var(--ink)}
+nav a.on{background:var(--soft);color:var(--pine2);font-weight:700}
+nav a b{color:var(--c2);font-weight:700}
+nav a.on b{color:var(--pine2)}
+html[data-theme=dark] nav a.on{color:#a9bbff}
+main{max-width:1320px}
+h2{font:700 21px/1.55 var(--ui);color:var(--ink)}
+h3{color:var(--ink)}
+.lead{color:var(--mute)}
+.card{border-radius:16px;border-color:var(--line);box-shadow:var(--sh)}
+input,select,textarea{border-radius:10px;border-color:var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pine);box-shadow:0 0 0 4px rgba(52,84,209,.14)}
+.btn{background:var(--pine);border-radius:10px;font-weight:600;box-shadow:0 6px 14px -10px rgba(52,84,209,.9)}
+.btn:hover{filter:none;background:var(--pine2)}
+html[data-theme=dark] .btn:hover{background:#4561e0}
+.btn.g{background:linear-gradient(135deg,#f6d77e,#e0b04a);color:#1b2440;box-shadow:none}
+.btn.o{background:var(--card);color:var(--pine2);border:1px solid var(--line);box-shadow:none}
+.btn.o:hover{background:var(--hv)}
+.btn.c{background:var(--clay);box-shadow:none}
+.btn.s{border-radius:9px}
+.x{border-radius:9px}
+.tabs2 button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:500}
+.tabs2 button:hover{background:var(--hv);color:var(--ink)}
+.tabs2 button.on{background:var(--soft);border-color:transparent;color:var(--pine2);font-weight:700}
+html[data-theme=dark] .tabs2 button.on{color:#a9bbff}
+.note{background:var(--soft);border-inline-start-color:var(--c1);border-radius:10px}
+.warn{border-inline-start-color:var(--clay)}
+table.ed th{background:var(--hv);color:var(--ink)}
+table.ed th,table.ed td{border-color:var(--line)}
+table.ed td.c{color:var(--pine2)}
+.pv-wrap{background:var(--hv);border:1px solid var(--line);border-radius:16px}
+html[data-theme=dark] .pv-wrap{background:#0f1626}
+.hero{position:relative;overflow:hidden;color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);
+ background:radial-gradient(60% 120% at 100% 0,color-mix(in srgb,var(--c2) 15%,transparent),transparent 60%),radial-gradient(50% 100% at 0 100%,rgba(15,157,116,.08),transparent 60%),var(--card)}
+.hero h2{color:var(--ink);font-size:23px}
+.hero p{color:var(--mute);opacity:1}
+.hero .btn.o{color:var(--pine2)!important;border-color:var(--line)!important}
+.hero .btn.g{color:#1b2440!important}
+.dist .st{background:var(--hv)}
+.dist .r{color:var(--ink)}
+.lg{color:var(--mute)}
+.dash{gap:14px}
+.ind{border-radius:16px;border-color:var(--line);box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ind:hover{border-color:color-mix(in srgb,var(--c2) 45%,var(--line));box-shadow:var(--sh2);transform:translateY(-2px)}
+.ind .cd{color:var(--c2);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c1) 14%,var(--card));border-radius:999px;padding:0 10px;align-self:flex-start}
+.ind .v{font-family:var(--ui);color:var(--ink)}
+.ind .bar{background:var(--hv)}
+.ind .bar i{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.toast{background:#0b1220;border-radius:12px}
+html[data-theme=dark] .toast{background:#e8ecf6;color:#0b1220}
+#confirm>div{border-radius:12px}
+@media(max-width:700px){.ux-home span{display:none}header{position:relative}}
+@media print{header,html.embed header{display:none}}
+</style>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ប្រព័ន្ធកិច្ចការស្តង់ដារទី៥</title>
+<meta name="claude:search" content="A Khmer-language web app for primary-school quality assurance Standard 5 (school, family and community links). Staff keep the yearly plan and quarterly reports of parent and guardian meetings with automatic participant totals, blank attendance sheets, a yearly summary of meetings held against the plan, and a study-visit plan grouped by quarter. It works like a set of linked report templates in one offline page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#101a16);--card:light-dark(#fff,#18251f);--ink:light-dark(#1b2420,#e9efe9);--mute:light-dark(#5d6a63,#9fb0a6);--line:light-dark(#d9d3c4,#2d3d35);--pine:#1f4d3a;--pine2:light-dark(#1f4d3a,#5fa883);--gold:#c9a227;--clay:light-dark(#b5543c,#e08a70);--soft:light-dark(#eef4ef,#1d2d25);--kh:'Khmer OS Battambang','Battambang',sans-serif;--muol:'Khmer OS Muol Light','Moul',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--kh);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.dataset.std='5';try{var t=localStorage.getItem('ux-theme');if(t)d.dataset.theme=t}catch(e){}
+var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}if(emb&&/[?&]hub=1/.test(location.search))d.classList.add('embed');
+function ping(){try{if(emb)parent.postMessage({ux:'route',std:5,view:location.hash.slice(1)||'home'},'*')}catch(e){}}
+addEventListener('hashchange',ping);addEventListener('load',ping);
+addEventListener('message',function(e){if(e.data&&e.data.ux==='theme')d.dataset.theme=e.data.theme})})();</script>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;padding:14px clamp(14px,3vw,32px) 0}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seal{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font:20px var(--muol);flex:none;box-shadow:0 0 0 3px #ffffff33}
+.top h1{font:clamp(18px,2.6vw,26px)/1.3 var(--muol);margin:0;font-weight:400}
+.top p{margin:0;opacity:.8;font-size:14px}
+.top .sch{margin-inline-start:auto;text-align:end;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;color:#ffffffcc;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;font-size:14px;white-space:nowrap}
+nav a b{color:var(--gold);font-weight:700;margin-inline-end:6px}
+nav a.on{background:var(--bg);color:var(--ink)}nav a.on b{color:var(--clay)}
+nav a:focus-visible{outline:2px solid var(--gold)}
+</style>
+<header>
+  <div class="top">
+    <a class="ux-home" href="index.html" title="ទំព័រដើម ប្រព័ន្ធកិច្ចការស្តង់ដារ"><b>‹</b><span>ទំព័រដើម</span></a>
+    <div class="seal">៥</div>
+    <div><h1>ប្រព័ន្ធកិច្ចការស្តង់ដារទី៥</h1><p>ទំនាក់ទំនងសាលា គ្រួសារ និងសហគមន៍ · គណនារបាយការណ៍ដោយស្វ័យប្រវត្តិ</p></div>
+    <div class="sch" id="hdrSchool"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 60px}
+h2{font:22px/1.4 var(--muol);font-weight:400;margin:4px 0 4px;color:var(--pine2)}
+h3{font-size:17px;margin:18px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+label.f input,label.f select,label.f textarea{font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+textarea{width:100%;min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;background:var(--pine);color:#fff;cursor:pointer;font-weight:700}
+.btn.g{background:var(--gold);color:#1b2420}.btn.c{background:var(--clay)}.btn.o{background:transparent;color:var(--pine2);border:1.5px solid var(--pine2)}
+.btn.s{padding:4px 10px;min-height:34px;font-weight:400}
+.btn:hover{filter:brightness(1.08)}
+.x{border:0;background:none;color:var(--clay);cursor:pointer;font-size:18px;min-width:34px;min-height:34px;border-radius:8px}
+.x:hover{background:var(--soft)}
+.note{background:var(--soft);border-inline-start:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.warn{border-inline-start-color:var(--clay)}
+table.ed{border-collapse:collapse;width:100%;font-size:14px}
+table.ed th,table.ed td{border:1px solid var(--line);padding:3px 4px;text-align:center;vertical-align:middle}
+table.ed th{background:var(--soft);font-weight:700;font-size:13px;line-height:1.35}
+table.ed input,table.ed select{min-height:34px;padding:3px 5px;width:100%;border-radius:6px;text-align:center;font-size:15px}
+table.ed input.nm{text-align:start;min-width:150px}
+table.ed input[type=checkbox]{width:auto;min-height:0;transform:scale(1.25)}
+.rt.tiny{font-size:10.5px}.rt.tiny th,.rt.tiny td{padding:1px 2px}
+table.ed input.n{width:62px;-moz-appearance:textfield}
+table.ed input::-webkit-outer-spin-button,table.ed input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+table.ed select{min-width:76px}
+table.ed td.c{font-weight:700;color:var(--pine2);white-space:nowrap}
+table.ed input.bad{border-color:var(--clay);background:light-dark(#fbe7e1,#3b201a)}
+.gA,.gB,.gC{color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.gA{background:#1f7a4f}.gB{background:#3d8c6a}.gC{background:#8a9a3c}
+.gD,.gE{background:#e5b94b;color:#1b2420;border-radius:6px;padding:1px 8px;display:inline-block}
+.gF{background:var(--clay);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs2 button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;cursor:pointer;min-height:38px}
+.tabs2 button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pv-wrap{background:light-dark(#e9e4d8,#0b120f);border-radius:14px;padding:14px;overflow-x:auto}
+.pv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pv-bar span{color:var(--mute);font-size:13px;margin-inline-end:auto}
+</style>
+<main id="app"></main>
+
+<style>
+/* ---------- official report (preview + print) ---------- */
+.paper{background:#fff;color:#000;margin:0 auto;box-shadow:0 2px 14px #0003;padding:14mm 12mm;font:12.5px/1.65 var(--kh);width:210mm}
+.paper.land{width:297mm}
+.rp-k{text-align:center;font:15px/1.6 var(--muol)}
+.rp-k2{text-align:center;font:13px/1.6 var(--muol)}
+.orn{text-align:center;color:#000;letter-spacing:2px;font-size:12px;margin:-2px 0 4px}
+.rp-left{font:12.5px/1.7 var(--muol);margin-top:-6px}
+.rp-left div{font-family:var(--muol)}
+.rp-code{font-weight:700;margin:2px 0}
+.rp-t{text-align:center;font:14px/1.75 var(--muol)}
+.rp-t2{text-align:center;font-weight:700;font-size:13.5px}
+table.rt{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+table.rt th,table.rt td{border:1px solid #000;padding:2px 4px;text-align:center;vertical-align:middle;line-height:1.45}
+table.rt th{font-weight:700;background:#f1f1f1}
+table.rt td.l{text-align:start}
+table.rt tr.tot td{font-weight:700;background:#f7f7f7}
+.sig{display:flex;justify-content:space-between;margin-top:10px;page-break-inside:avoid;gap:20px}
+.sig .b{text-align:center;min-width:240px}
+.sig .b .r{font-family:var(--muol);font-size:12.5px}
+.sig .b .nm{font-family:var(--muol);margin-top:52px;font-size:12.5px}
+.sig .sp{flex:1}
+.lt p{text-indent:1.2cm;margin:6px 0;text-align:justify}
+.lt ol{list-style:none;padding:0;margin:6px 0 6px 1.2cm}
+.lt li{display:grid;grid-template-columns:2.4em 5em 9em minmax(0,1fr) minmax(0,12em);gap:4px}
+.lt li.h{display:block;font-weight:700;margin:6px 0 2px -0.6cm}
+.chk{font-family:Arial,sans-serif}
+.cnt{margin:4px 0}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;inset:0 auto auto 0}
+  header,main{display:none}
+  .paper{box-shadow:none;margin:0;page-break-after:always;width:auto}
+  .paper:last-child{page-break-after:auto}
+  table.rt th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="printArea"></div>
+
+<style>
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px}
+.ind:hover{border-color:var(--pine2)}
+.ind .cd{font-weight:700;color:var(--clay)}
+.ind .v{font:34px/1.1 var(--kh);font-weight:700;color:var(--pine2)}
+.ind .v small{font-size:15px;color:var(--mute);font-weight:400}
+.ind .t{font-size:14px}
+.ind .bar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:4px}
+.ind .bar i{display:block;height:100%;background:var(--gold)}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--pine);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero h2{color:var(--gold);font-size:24px}
+.hero p{margin:4px 0;opacity:.9}
+.dist{display:grid;gap:6px}
+.dist .r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.dist .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#ffffff22}
+.dist .st i{display:block;height:100%}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 4px 16px #0004;z-index:9;font-size:14px;max-width:92vw}
+@media(max-width:600px){.top .sch{margin:0;text-align:start}.paper{transform-origin:top left}}
+</style>
+
+<script>
+{
+const KEY='std5-qa-v1',KEY1='std1-qa-v1',KEY2='std2-qa-v1',KEY3='std3-qa-v1',KEY4='std4-qa-v1';
+const KD='០១២៣៤៥៦៧៨៩';
+const MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const SYM=[8,9,10,11,0,1,2,3,4,5,6,7];
+const WD=['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+const PREF=['លោក','លោកស្រី','កញ្ញា','ព្រះតេជគុណ','ព្រះគ្រូ','អាចារ្យ'];
+const GRADES=['A','B','C','D','E','F'];
+const inFrame=(()=>{if(/[?&]hub=1/.test(location.search))return false;try{return window.self!==window.top}catch(e){return true}})();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/[០-៩]/g,d=>KD.indexOf(d)).replace(',','.'));return isFinite(n)?n:0};
+const blank=v=>v===''||v==null;
+const kdAlways=v=>String(v).replace(/\d/g,d=>KD[d]);
+const kd=v=>S.settings.kdigits?kdAlways(v):String(v);
+const pct=(a,b)=>b?a*100/b:0;
+const fp=v=>kd((Math.round(v*100)/100).toFixed(2));
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const sexF=v=>/^(ស|ស្រី|f|female)$/i.test(String(v||'').trim());
+const sx=v=>sexF(v)?'ស្រី':'ប្រុស';
+const mName=m=>MONTHS[m];
+
+/* ================= report pieces ================= */
+function rHead(code,titles,land){
+  const st=S.settings;
+  return `<div class="paper${land?' land':''}"><div class="rp-k">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="rp-k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="orn">✤✤✤</div>
+  <div class="rp-left">${st.office?`<div>${esc(st.office)}</div>`:''}${st.cluster?`<div>${esc(st.cluster)}</div>`:''}<div>${esc(st.school)}</div></div>
+  ${code?`<div class="rp-code">${esc(kdAlways(code))}</div>`:''}${titles.map((t,i)=>`<div class="${i?'rp-t2':'rp-t'}">${esc(t)}</div>`).join('')}`;
+}
+function rFoot(role,name,left){
+  const st=S.settings;
+  const L=left||(st.approve?{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:st.director}:null);
+  const lh=L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>';
+  return `<div class="sig">${lh}<div class="b"><div>${esc(st.lunar)}</div><div>${esc(st.solar||solarLine(st.place))}</div><div class="r">${esc(role)}</div><div class="nm">${esc(name)}</div></div></div></div>`;
+}
+const repFoot=()=>rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter);
+const dirFoot=()=>rFoot('នាយកសាលា',S.settings.director,{a:'',r:'',n:''});
+const yr=()=>S.settings.year;
+const stopLine=(L,nameKey='name')=>L.length?`<div class="cnt">បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី ${kd(L.length)} ឈ្មោះ ${esc(L.at(-1)[nameKey])} ភេទ ${sx(L.at(-1).sex)} (សរុប ${kd(L.length)} នាក់ ស្រី ${kd(L.filter(s=>sexF(s.sex)).length)} នាក់)។</div>`:'';
+const fill=t=>esc(t).replaceAll('{year}',esc(yr())).replaceAll('{school}',esc(S.settings.school));
+const paras=t=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>`<p>${fill(x)}</p>`).join('');
+
+
+/* ================= preview / print / export ================= */
+function previewBox(label){return `<div class="pv-wrap"><div class="pv-bar"><span>${esc(label||'មើលរបាយការណ៍មុនបោះពុម្ព (A4)')}</span>
+<button class="btn s" data-act="print">🖨 បោះពុម្ព / PDF</button><button class="btn s g" data-act="xls">Excel</button><button class="btn s o" data-act="doc">Word</button><button class="btn s o" data-act="copy">ចម្លងតារាង</button></div><div id="pv"></div></div>`}
+let currentReports=()=>[];
+function doPrint(){const reps=currentReports();if(!reps.length)return;const pa=document.getElementById('printArea');pa.innerHTML=reps.join('');
+  const land=pa.querySelector('.paper.land');let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.append(st)}
+  st.textContent=`@media print{@page{size:A4 ${land?'landscape':'portrait'};margin:0}.paper{padding:12mm 12mm}}`;
+  if(inFrame)toast('ប្រសិនបើផ្ទាំងបោះពុម្ពមិនបើក — សូមទាញយកឯកសារ HTML ហើយបើកក្នុង Chrome');try{window.print()}catch(e){}}
+function download(name,mime,text){if(inFrame){toast('ទំព័រមើលនេះមិនអនុញ្ញាតឲ្យទាញយកទេ — សូមប្រើ «ចម្លងតារាង» ឬបើកឯកសារ HTML');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:mime}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function officeDoc(kind){const reps=currentReports().join('<br style="page-break-before:always">');
+  const css=`body{font-family:'Khmer OS Battambang';font-size:11pt}.rp-k,.rp-k2,.rp-t,.rp-left,.r,.nm{font-family:'Khmer OS Muol Light';text-align:center}.rp-left{text-align:left}table{border-collapse:collapse}td,th{border:.5pt solid #000;padding:2px 4px;text-align:center;font-family:'Khmer OS Battambang';font-size:10.5pt}.sig{text-align:right}`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:${kind}" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>${css}</style></head><body>${reps}</body></html>`;
+  const title=(document.querySelector('#app h2')?.textContent||'report').replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+  download(title+(kind==='excel'?'.xls':'.doc'),kind==='excel'?'application/vnd.ms-excel':'application/msword',html)}
+async function copyTables(){const d=document.createElement('div');d.innerHTML=currentReports().join('');
+  const out=[...d.querySelectorAll('table.rt')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(out);toast('បានចម្លងតារាង — បិទភ្ជាប់ (Ctrl+V) ក្នុង Excel')}catch(e){toast('មិនអាចចម្លងបាន')}}
+
+
+/* ================= UI helpers ================= */
+const inp=(path,cls='',type='text',extra='')=>`<input class="${cls}" data-b="${path}" type="${type}" value="${esc(getP(path)??'')}" ${type==='number'?'inputmode="decimal"':''} ${extra}>`;
+const fld=(lbl,path,type='text',extra='')=>`<label class="f">${lbl}${inp(path,'',type,extra)}</label>`;
+const sexSel=path=>`<select data-b="${path}"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(getP(path))?'selected':''}>ស្រី</option></select>`;
+const chk=(path,lbl='')=>`<label><input type="checkbox" data-b="${path}" ${getP(path)?'checked':''}> ${lbl}</label>`;
+const ta=(path,lbl,h=110)=>`<label class="f">${lbl}<textarea data-b="${path}" style="min-height:${h}px">${esc(getP(path)??'')}</textarea></label>`;
+const needClasses=()=>S.classes.length?'':`<div class="note warn">មិនទាន់មានបញ្ជីថ្នាក់។ សូមចូល <a href="#setup">ព័ត៌មានសាលា & ថ្នាក់</a> ឬ <a href="#data">ផ្ទុកទិន្នន័យគំរូ</a>។</div>`;
+const sub=(page,list)=>{const cur=S.ui.sub[page]||list[0][0];return {cur,html:`<div class="tabs2">${list.map(([k,l])=>`<button data-sub="${page}:${k}" class="${k===cur?'on':''}">${l}</button>`).join('')}</div>`}};
+const monSel=(key,list=SYM)=>`<label class="f">ខែ<select data-ui="${key}">${list.map(m=>`<option value="${m}" ${+S.ui[key]===m?'selected':''}>${mName(m)}</option>`).join('')}</select></label>`;
+const gradeChecks=path=>`<div class="row">${[1,2,3,4,5,6].map(g=>`<label><input type="checkbox" data-arr="${path}" value="${g}" ${getP(path).map(Number).includes(g)?'checked':''}> ទី${kdAlways(g)}</label>`).join('')}</div>`;
+const monthChecks=path=>`<div class="row">${SYM.map(m=>`<label><input type="checkbox" data-arr="${path}" value="${m}" ${getP(path).map(Number).includes(m)?'checked':''}> ${mName(m)}</label>`).join('')}</div>`;
+/* generic list editor: cols = [key,label,kind,opts] */
+function listEd(path,cols,tpl){const L=getP(path)||[];
+  return `<div class="scroll"><table class="ed"><thead><tr><th>ល.រ</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+  ${L.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(([k,l,kind,o])=>{const p=`${path}.${i}.${k}`;
+    if(kind==='sex')return `<td>${sexSel(p)}</td>`;if(kind==='num')return `<td>${inp(p,'n','number')}</td>`;
+    if(kind==='sel')return `<td><select data-b="${p}">${o.map(x=>`<option ${x===r[k]?'selected':''}>${x}</option>`).join('')}</select></td>`;
+    if(kind==='grade')return `<td><select data-b="${p}" data-n="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+r[k]===g?'selected':''}>ទី${kdAlways(g)}</option>`).join('')}</select></td>`;
+    if(kind==='calc')return `<td class="c" data-c="${o}${i}"></td>`;
+    if(kind==='date')return `<td>${inp(p,'','date')}</td>`;
+    if(kind==='chk')return `<td><input type="checkbox" data-b="${p}" ${r[k]?'checked':''}></td>`;
+    if(kind==='cls')return `<td><select data-b="${p}"><option value="">—</option>${clsOptions(r[k],o)}</select></td>`;
+    return `<td>${inp(p,kind==='wide'?'nm':'')}</td>`}).join('')}<td><button class="x" data-act="delrow" data-p="${path}" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" data-act="addrow" data-p="${path}" data-tpl='${esc(JSON.stringify(tpl))}'>+ បន្ថែមជួរ</button></div>`}
+
+
+
+function today(){const d=new Date();return {d:d.getDate(),m:d.getMonth(),y:d.getFullYear()}}
+function solarLine(place){const t=today();return `${place||'.......'} ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`}
+function sumRows(rows,keys){const t={};keys.forEach(k=>t[k]=rows.reduce((a,r)=>a+num(r[k]),0));return t}
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks.at(-1)]=v}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+const sortedClasses=()=>[...S.classes].sort((a,b)=>a.grade-b.grade||String(a.sec).localeCompare(String(b.sec),'km'));
+const clsName=c=>c?kd(c.grade)+' '+(c.sec||''):'';
+const byId=id=>S.classes.find(c=>c.id===id);
+function clsOptions(sel,list){return (list||sortedClasses()).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>ថ្នាក់ទី${esc(clsName(c))}</option>`).join('')}
+
+/* ================= Khmer number & date words ================= */
+const KW=['សូន្យ','មួយ','ពីរ','បី','បួន','ប្រាំ','ប្រាំមួយ','ប្រាំពីរ','ប្រាំបី','ប្រាំបួន'];
+const KT=['','ដប់','ម្ភៃ','សាមសិប','សែសិប','ហាសិប','ហុកសិប','ចិតសិប','ប៉ែតសិប','កៅសិប'];
+const w3=n=>{const h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;return (h?KW[h]+'រយ':'')+(t?KT[t]:'')+(o?KW[o]:'')};
+function kWords(n){n=Math.round(Math.abs(num(n)));if(!n)return 'សូន្យ';const b=Math.floor(n/1e9),m=Math.floor(n/1e6)%1000,k=Math.floor(n/1e3)%1000,r=n%1000;
+  return (b?w3(b)+'ប៊ីលាន':'')+(m?w3(m)+'លាន':'')+(k?w3(k)+'ពាន់':'')+(r?w3(r):'')}
+const rielWords=n=>`${kWords(n)}រៀលគត់`;
+const riel=n=>kd(Math.round(num(n)).toLocaleString('en-US'));
+function timeWords(hm){const m=/^(\d{1,2}):(\d{2})$/.exec(hm||'');if(!m)return '..........';const H=+m[1],M=+m[2],h12=H>12?H-12:H||12;
+  const per=H<12?'ព្រឹក':H<17?'រសៀល':'ល្ងាច';return `${kWords(h12)}${M?` និង${kWords(M)}នាទី`:''}${per}`}
+const isoD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?{y:+m[1],m:+m[2]-1,d:+m[3]}:null};
+const dKh=v=>{const t=isoD(v);return t?`ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`:'ថ្ងៃទី....... ខែ....... ឆ្នាំ.......'};
+const wday=v=>{const t=isoD(v);return t?WD[new Date(t.y,t.m,t.d).getDay()]:''};
+const dWords=v=>{const t=isoD(v);return t?`ឆ្នាំ${kWords(t.y)} ខែ${MONTHS[t.m]} ថ្ងៃទី${kWords(t.d)}`:'ឆ្នាំ........ ខែ........ ថ្ងៃទី........'};
+const y0=()=>num((String(S.settings.year).match(/[\d០-៩]{4}/)||[''])[0])||today().y;
+const monthYear=m=>m>=8?y0():y0()+1;
+
+const PRE5=[{"q": 1, "date": "2025-01-04", "lunar": "៦កើត ខែបុស្ស ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨", "topic": "ការកាត់បន្ថយ និងការលុបបំបាត់អំពើហិង្សាក្នុងគ្រួសារ និងសាលារៀន", "parts": [{"l": "គណៈគ្រប់គ្រងសាលា", "t": 3, "f": 0}, {"l": "គ.គ.ស", "t": 5, "f": 0}, {"l": "គ.គ.ថ", "t": 8, "f": 5}, {"l": "មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស", "t": 25, "f": 15}], "stated": [41, 20], "body": "បន្ទាប់ពីបានពិភាក្សាផ្លាស់ប្ដូរបទពិសោធន៍គ្នាទៅវិញទៅមក យ៉ាងយកចិត្តទុកដាក់រួចមក អង្គប្រជុំបានរកឃើញចំណុចល្អៗដែលអាចកាត់បន្ថយ និងលុបបំបាត់អំពើហិង្សាក្នុងគ្រួសារ និងសាលារៀនដូចជា៖\n- មាតាបិតាអ្នកណាព្យាបាលគ្រប់សិស្សគ្រប់រូប និងលោកគ្រូអ្នកគ្រូទាំងអស់ត្រូវមានសីលប្រាំក្នុងខ្លួន រួមទាំងព្រហ្មវិហារធម៌ទាំង៤ ជាប់ជាប្រចាំ\n- រាល់ទង្វើទាំងឡាយណារបស់មាតាបិតា អ្នកអាណាព្យាបាល និងលោកគ្រូអ្នកគ្រូត្រូវតែជាគំរូល្អដល់កូនៗ ឬក៏សិស្សគ្រប់រូប\n- លះបង់ការលេងល្បែងស៊ីសងគ្រប់ប្រភេទ និងការសេពគ្រឿងស្រវឹងដែលជាប្រភពនៃអំពើហិង្សារ\n- គ្រប់អ្នកពាក់ព័ន្ធទាំងអស់ត្រូវតែតាមដាន និងជំរុញកូនៗគ្រប់រូបឲ្យមកសាលារៀនទៀងទាត់ មិនតែប៉ុណ្ណោះរាល់សកម្មភាពសិក្សាទាំងនៅសាលា និងនៅផ្ទះត្រូវមានការសម្របសម្រួល ពីលោកគ្រូ អ្នកគ្រូ និងមាតាបិតា អ្នកណាព្យាបាលសិស្សគ្រប់រូប។\nមួយវិញទៀត {chair} ប្រធានអង្គប្រជុំ បានរំលឹកដល់អ្នកចូលរួមទាំងអស់ ត្រូវចងចាំថា អនាគតកូនចៅយើង គឺផ្តើមចេញពីពួកយើងទាំងអស់ នាំគ្នាបណ្តុះបណ្តាល និងយកចិត្តទុកដាក់ខ្ពស់ចំពោះសិស្សានុសិស្សទាំងអស់កុំឲ្យពួកដើរប្រាសចាកគន្លង ពីតួនាទីជា កូនល្អ សិស្សល្អ និងពលរដ្ឋល្អ។\nជាចុងបញ្ចប់ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះ ភាពជាគំរូខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។"}, {"q": 2, "date": "2025-04-28", "lunar": "២កើត ខែពិសាខ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៨", "topic": "ជំរុញការសិក្សារៀនសូត្រ និងលើកកម្ពស់អាហាររូបត្ថម្ភ", "parts": [{"l": "គណៈគ្រប់គ្រងសាលា", "t": 3, "f": 0}, {"l": "គ.គ.ស", "t": 4, "f": 0}, {"l": "គ.គ.ថ", "t": 9, "f": 5}, {"l": "មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស", "t": 26, "f": 18}], "stated": [42, 24], "body": "បន្ទាប់ពីបានពិភាក្សាផ្លាស់ប្ដូរបទពិសោធន៍គ្នាទៅវិញទៅមក យ៉ាងយកចិត្តទុកដាក់រួចមក អង្គប្រជុំបានរកឃើញចំណុចល្អៗដែលអាចជំរុញការសិក្សារៀនសូត្រ និងលើកកម្ពស់អាហាររូបត្ថម្ភដូចជា៖\n- មាតាបិតាអ្នកណាព្យាបាលគ្រប់សិស្សគ្រប់រូប និងលោកគ្រូអ្នកគ្រូទាំងអស់ត្រូវបង្កើតបរិយាកាសសិក្សាល្អ មានទំនាក់ទំនងល្អជាមួយសិស្ស ចេះបំផុសស្មារតីវិជ្ជាប្រកបដោយលក្ខណៈវិជ្ជាជីវៈ\n- រាល់ទង្វើទាំងឡាយណារបស់មាតាបិតា អ្នកអាណាព្យាបាល និងលោកគ្រូអ្នកគ្រូត្រូវតែផ្ដល់ការលើកទឹកចិត្ត ដល់សិស្សានុសិស្ស និងប្រើបច្ចេកវិទ្យានិងកម្មវិធីសំរាប់ការរៀន\n- គ្រប់អ្នកពាក់ព័ន្ធទាំងអស់ត្រូវតែតាមដាន និងជំរុញកូនៗគ្រប់រូបឲ្យមកសាលារៀនទៀងទាត់ មិនតែប៉ុណ្ណោះរាល់សកម្មភាពសិក្សាទាំងនៅសាលា និងនៅផ្ទះត្រូវមានការសម្របសម្រួល ពីលោកគ្រូ អ្នកគ្រូ និងមាតាបិតា អ្នកណាព្យាបាលសិស្សគ្រប់រូប។\n- មាតាបិតា អ្នកអាណាព្យាបាលសិស្សត្រូវជួយរៀបចំហារពេលព្រឹក និងទឹកឆ្អិនឲ្យកូនយកទៅបរិភោគនៅសាលា ដែលមានសារៈសំខាន់ដល់សុខភាព។\n- លោកគ្រូ អ្នកគ្រូបង្រៀនសិស្សអំពីអាហារូបត្ថម្ភ និងអនាម័យ ដោយបញ្ចូលទៅក្នុងកម្មវិធីសិក្សា។\n- ចូលរួមជាមួយឪពុកម្តាយ និងសហគមន៍ ក្នុងការយល់ដឹងអំពីអាហារូបត្ថម្ភល្អ។\n- ដាំបន្លែនៅសាលា ដើម្បីប្រើប្រាស់ក្នុងអាហារសិស្ស និងជាគំរូសិក្សា។\nមួយវិញទៀត {chair} ប្រធានអង្គប្រជុំ បានរំលឹកដល់អ្នកចូលរួមទាំងអស់ ត្រូវខិតខំជម្រុញកូនចៅយើង ឲ្យប្រឹងប្រែងសិក្សារៀនសូត្រ និងលើកកម្ពស់អាហារូបត្ថម្ភដល់សិស្សឲ្យបានគ្រប់គ្នា។\nជាចុងបញ្ចប់ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះ ប្រធានបទខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។"}, {"q": 3, "date": "2025-07-05", "lunar": "៥កើត ខែអាសាឍ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩", "topic": "គ្រឿងញៀន", "parts": [{"l": "គណៈគ្រប់គ្រងសាលា", "t": 3, "f": 0}, {"l": "គ.គ.ស", "t": 5, "f": 0}, {"l": "គ.គ.ថ", "t": 10, "f": 5}, {"l": "មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស", "t": 25, "f": 17}], "stated": [43, 25], "body": "{chair} នាយកសាលា និងជាប្រធានអង្គប្រជុំបានលើកឡើងថា គ្រឿងញៀនជាបញ្ហាធំបំផុតមួយដែលបំផ្លាញអនាគតយុវជនជាពិសេសសិស្សានុសិស្ស។ វាបង្កអន្តរាយដល់សុខភាពធ្ងន់ធ្ងរ និងជាហេតុធើ្វឲ្យសង្គមទាំងមូលមានបញ្ហាអសន្តិសុខ (ចោរកម្មផ្សេងៗ) ។ ដូច្នេះ ការទប់ស្កាត់គ្រឿងញៀនមិនអោយរាលដាលទៅដល់សិស្សានុសិស្ស គឺជាកិច្ចការសំខាន់ ដែលគ្រប់ភាគីត្រូវសហការគ្នាដោះស្រាយឲ្យបាន់ទាន់ពេលវេលា។\nបន្ទាប់មកអង្គប្រជុំបានពិភាក្សាផ្លាស់ប្ដូរបទពិសោធន៍គ្នាទៅវិញទៅមក យ៉ាងយកចិត្តទុកដាក់ក៏បានរកឃើញចំណុចល្អៗដែលអាចទប់ស្កាត់ការរីករាលដាលគ្រឿងញៀនចូលក្នុងសាលា ៖\n- មាតាបិតាអ្នកណាព្យាបាលគ្រប់សិស្សគ្រប់រូប និងលោកគ្រូអ្នកគ្រូទាំងអស់ត្រូវអប់រំអំពីគ្រោះថ្នាក់នៃគ្រឿងញៀន ដោយបង្រៀន ឬទូន្មានសិស្សឱ្យដឹងពីផលប៉ះពាល់អវិជ្ជមានរបស់វា។\n- សាលារៀនត្រូវតែមានកម្មវិធីផ្សព្វផ្សាយ បណ្តុះបណ្តាលសីលធម៌ ការបង្កើតក្រុមកុមារស្ម័គ្រចិត្តក្នុងការប្រយុទ្ធប្រឆាំងគ្រឿងញៀន និងបង្កើនការចូលរួមរបស់អាណាព្យាបាល។\n- មាតាបិតា អ្នកអាណាព្យាបាល លោកគ្រូ អ្នកគ្រូ អាជ្ញាធរមូលដ្ឋាន និងសហគមន៍ ក៏ត្រូវតែសហការជាមួយគ្នា ដើម្បីតាមដាន និងជួយពង្រឹងការពារសិស្សានុសិស្ស ព្រមទាំងធ្វើការផ្សព្វផ្សាយព័ត៌មានឲ្យបានទូលំទូលាយដល់សិស្សគ្រប់រូប។\n- មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស មានកតព្វកិច្ចដ៏សំខាន់ក្នុងការបង្កើតបរិយាកាសស្រស់ស្រាយ និងការថែរក្សាសីលធម៌របស់កូនៗ។\nមួយវិញទៀត {chair} ប្រធានអង្គប្រជុំ បានបន្ថែមថា ការទប់ស្កាត់គ្រឿងញៀនគឺជាកិច្ចការរួមរបស់គ្រប់ភាគីពាក់ព័ន្ធ និងសង្គមទាំងមូល។ ប្រសិនបើយើងទាំងអស់គ្នាចូលរួមយ៉ាងសកម្ម នោះអនាគតសិស្សានុសិស្សយើងនឹងរុងរឿង សង្គមជាតិនឹងមានសន្តិភាព។\nជាចុងបញ្ចប់ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះ ប្រធានបទខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។"}, {"q": 4, "date": "2025-08-08", "lunar": "១៤កើត ខែស្រាពណ៍ ឆ្នាំម្សាញ់ សប្តស័ក ព.ស ២៥៦៩", "topic": "ចរាចរណ៍", "parts": [{"l": "គណៈគ្រប់គ្រងសាលា", "t": 3, "f": 0}, {"l": "គ.គ.ស", "t": 3, "f": 0}, {"l": "គ.គ.ថ", "t": 9, "f": 6}, {"l": "មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស", "t": 20, "f": 14}], "stated": [35, 20], "body": "{chair} នាយកសាលា និងជាប្រធានអង្គប្រជុំបានលើកឡើងថា ការធ្វើដំណើររបស់សិស្សានុសិស្សបញ្ហាធំបំផុតមួយដែលអាចកើតឡើងជាយថាហេតុ និងបង្កឲ្យមានគ្រោះថ្នាក់ស្រាល និងធ្ងន់ធ្ងរដល់សិស្សានុសិស្ស ។ ដូច្នេះ ការទប់ស្កាត់កុំឲ្យមានគ្រោះថ្នាក់ចរាចរណ៍ មានដល់សិស្សានុសិស្ស ជាកិច្ចការដ៏សំខាន់ ដែលគ្រប់ភាគីត្រូវសហការគ្នាដោះស្រាយ។\nបន្ទាប់មកអង្គប្រជុំបានពិភាក្សាផ្លាស់ប្ដូរបទពិសោធន៍គ្នាទៅវិញទៅមក យ៉ាងយកចិត្តទុកដាក់ក៏បានរកឃើញចំណុចល្អៗ ដើម្បីទប់ស្កាត់គ្រោះថ្នាក់ចរាចរណ៍ដល់សិស្សានុសិស្ស អាចអនុវត្តវិធានការដូចខាងក្រោម៖ ៖\n# ការអប់រំផ្លូវច្បាប់ចរាចរណ៍ក្នុងសាលា\n- គណៈគ្រប់គ្រងសាលា លោកគ្រូ អ្នកគ្រូ និងអាជ្ញាធរ ត្រូវរៀបចំផែនការអប់រំស្តីពី ច្បាប់ចរាចរណ៍ក្នុងសាលាឲ្យបានញឹកញាប់។\n- សាលា (លោកគ្រូ អ្នកគ្រូ) បញ្ចូលមេរៀនអំពីច្បាប់ចរាចរណ៍ក្នុងវិញ្ញាសារប្រឡង ឬរៀបចំសកម្មភាពអប់រំច្បាប់ចរាចរណ៍នៅក្នុងថ្នាក់រៀននីមួយៗ។\n# ការអប់រំតាមគ្រួសារ\n- ឪពុកម្តាយគួរបង្រៀនកូនអោយដឹងពីការគ្រោះថ្នាក់នៅពេលឆ្លងផ្លូវ ឬបើកបរ ណែនាំកូនៗអំពីរបៀបធ្វើដំណើរដែលមានសុវត្ថិភាព។\n# រួមចំណែកពីអាជ្ញាធរមូលដ្ឋាន\n- អាជ្ញាធរមូលដ្ឋានរត្រូវរៀបចំយុទ្ធនាការបណ្តុះបណ្តាល ឬផ្សព្វផ្សាយសារអប់រំចរាចរណ៍តាមវិធីផ្សេងៗ ដើម្បីពង្រឹងការយល់ដឹង។\n- ត្រូវរៀបចំឲ្យមានអ្នកសម្រួលចរាចរណ៍(ប៉ូលិល ឬសន្តិសុខភូមិ) នៅពេលសិស្សានុសិស្សធ្វើដំណើរទៅសាលា និងពេលចេញពីសាលា(ឆ្លងផ្លូវ)។\nមួយវិញទៀត {chair} ប្រធានអង្គប្រជុំ បានបន្ថែមថា ការទប់ស្កាត់គ្រោះថ្នាក់ចរាចរណ៍ចំពោះសិស្សមិនអាចធ្វើបានដោយសាលាប៉ុណ្ណោះទេ ប៉ុន្តែត្រូវការការចូលរួមពីគ្រួសារ សហគមន៍ អាជ្ញាធរ ទាំងមូល ដើម្បីបង្កើតបរិយាកាសសិក្សាដែលមានសុវត្ថិភាព មិនមានគ្រោះថ្នាក់ណាមួយកើតឡើងបាន។\nជាចុងបញ្ចប់ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះ ប្រធានបទខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។"}];
+const T=t=>String(t||'').replace(/ដល់ទី៦\)/g,'ដល់ទី៦').replace(/២០៥៦([៨៩])/g,'២៥៦$1').replace('ឆស័ស','ឆស័ក');
+const fx=(t,o={})=>{const st=S.settings,st_=stuTot();let r=esc(T(t)).replaceAll('{year}',esc(st.year)).replaceAll('{school}',esc(st.school)).replaceAll('{director}',esc(st.director?((st.dirP||'លោក')+' '+st.director):'លោកនាយកសាលា'))
+  .replaceAll('{students}',kd(st_.t)).replaceAll('{studentsF}',kd(st_.f));for(const k in o)r=r.replaceAll('{'+k+'}',o[k]);return r};
+const rawFx=t=>T(t).replaceAll('{year}',S.settings.year).replaceAll('{school}',S.settings.school);
+const parasX=(t,o)=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>`<p>${fx(x,o)}</p>`).join('');
+const stuTot=()=>S.classes.reduce((a,c)=>({t:a.t+num(c.total),f:a.f+num(c.female)}),{t:0,f:0});
+const KL='កខគឃងចឆជឈញដឋឌឍណតថទធន';
+const meta=(o,role)=>({code:o.code||'',lunar:'',date:'',signRole:role||'នាយកសាលា',signName:'',appr:false,apprRole:'បានឃើញ និងឯកភាព\nនាយកសាលា',apprName:'',...o});
+/* ================= shared report pieces ================= */
+const sgn=(o,def)=>{const r=o.signRole||def||'នាយកសាលា',st=S.settings;return {r,n:o.signName||(/នាយកសាលា/.test(r)?st.director:/ធ្វើ/.test(r)?st.reporter:/បណ្ណារក្ស/.test(r)?(S.lib||{}).librarian:'')}};
+function dFoot(o,def){const st=S.settings,s=sgn(o,def);
+  const ap=o.appr?String(o.apprRole||'').split('\n'):null,L=ap?{a:ap.length>1?ap[0]:'',r:ap.at(-1),n:o.apprName||(/នាយកសាលា/.test(ap.at(-1))?st.director:/គ\.គ\.ស/.test(ap.at(-1))?st.sscChair:'')}:null;
+  const lh=L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>';
+  const sol=o.date?`${st.place||''} ${dKh(o.date)}`:(st.solar||solarLine(st.place));
+  return `<div class="sig">${lh}<div class="b"><div>${esc(o.lunar||st.lunar)}</div><div>${esc(sol)}</div><div class="r">${esc(s.r)}</div><div class="nm">${esc(s.n)}</div></div></div></div>`}
+const metaEd=(p,def)=>{const o=getP(p);return `<div class="grid">${fld('លេខកូដសូចនាករ','' +p+'.code')}${fld('កាលបរិច្ឆេទ (សុរិយគតិ)',p+'.date','date')}${fld('ថ្ងៃខែចន្ទគតិ (ទុកទទេ = តាមព័ត៌មានសាលា)',p+'.lunar')}${fld('តួនាទីអ្នកចុះហត្ថលេខា',p+'.signRole')}<label class="f">ឈ្មោះអ្នកចុះហត្ថលេខា${inp(p+'.signName','','text',`placeholder="${esc(sgn(o,def).n||'')}"`)}</label></div>
+  <div class="row" style="margin-top:8px">${chk(p+'.appr','មានហត្ថលេខាខាងឆ្វេង (បានឃើញ និងឯកភាព)')}</div>${o.appr?`<div class="grid" style="margin-top:6px"><label class="f">តួនាទីខាងឆ្វេង (២ បន្ទាត់)<textarea data-b="${p}.apprRole" style="min-height:62px">${esc(o.apprRole)}</textarea></label>${fld('ឈ្មោះខាងឆ្វេង',p+'.apprName')}</div>`:''}`};
+const tick='✓';
+const letterNo=()=>`<div style="margin-top:-4px">លេខ៖ ......... អ.រ.ក/.......</div>`;
+
+/* ================= state ================= */
+const GROUPS=['គណៈគ្រប់គ្រងសាលា','គ.គ.ស','គ.គ.ថ','មាតាបិតា អ្នកអាណាព្យាបាលសិស្ស'];
+const PLAN_ROWS=[{q:1,topic:'ណែនាំការកាត់បន្ថយ និងការលុបបំបាត់អំពើហិង្សា ក្នុងគ្រួសារ និងសាលារៀន',who:'មាតា បិតា អ្នកអាណាព្យាបាលសិស្ស',resp:'នាយកសាលា; គ.គ.ស; គ.គ.ថ'},
+  {q:2,topic:'ជំរុញការសិក្សារៀនសូត្រ និងលើកកម្ពស់អាហាររូបត្ថម្ភ',who:'មាតា បិតា អ្នកអាណាព្យាបាលសិស្ស',resp:'នាយកសាលា; គ.គ.ស; គ.គ.ថ; គណៈកម្មការសុខភាពសិក្សា'},
+  {q:3,topic:'គ្រឿងញៀន',who:'មាតា បិតា អ្នកអាណាព្យាបាលសិស្ស',resp:'នាយកសាលា; គ.គ.ស; គ.គ.ថ; គណៈកម្មការសុខភាពសិក្សា; អាជ្ញាធរមានសមត្ថកិច្ច'},
+  {q:4,topic:'ច្បាប់ចរាចរណ៍',who:'មាតា បិតា អ្នកអាណាព្យាបាលសិស្ស',resp:'នាយកសាលា; គ.គ.ស; គ.គ.ថ; អាជ្ញាធរមានសមត្ថកិច្ច'}];
+const DEF_BODY='បន្ទាប់ពីបានពិភាក្សាផ្លាស់ប្ដូរបទពិសោធន៍គ្នាទៅវិញទៅមក យ៉ាងយកចិត្តទុកដាក់រួចមក អង្គប្រជុំបានរកឃើញចំណុចល្អៗដូចជា៖\n- ...\n- ...\nមួយវិញទៀត {chair} ប្រធានអង្គប្រជុំ បានរំលឹកដល់អ្នកចូលរួមទាំងអស់ ...\nជាចុងបញ្ចប់ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះ ប្រធានបទខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។';
+function fresh(){const t=today(),yy=t.m>=10?t.y:t.y-1;
+  return {settings:{school:'សាលាបឋមសិក្សាព្រៃអារ',place:'ព្រៃអារ',cluster:'',office:'',code:'',year:kdAlways(yy)+'-'+kdAlways(yy+1),lunar:'ថ្ងៃ.............. ខែ............ ឆ្នាំ.............. ព.ស ២៥៧០',solar:'',director:'',dirP:'លោក',deputy:'',reporter:'',reporterRole:'អ្នកធ្វើរបាយការណ៍',sscChair:'',kdigits:true,approve:false},
+    classes:[],
+    pm:{plan:meta({code:'៥.១.១',title:'ផែនការស្តីពីការ ជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស',rows:JSON.parse(JSON.stringify(PLAN_ROWS))},'អ្នកធ្វើតារាង'),meets:[]},
+    trip:meta({code:'៥.៣.៣',title:'ផែនការទស្សនៈកិច្ចសិក្សា ឆ្នាំសិក្សា {year}',months:[0,1,2,3,4,5,6,7],rows:[]},'អ្នកធ្វើតារាង'),
+    ui:{sub:{}}}}
+let S;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=deepMerge(fresh(),j);return}}catch(e){}
+  S=fresh();for(const k of [KEY4,KEY3,KEY2,KEY1]){try{const j=JSON.parse(localStorage.getItem(k)||'null');if(j&&j.settings){Object.assign(S.settings,j.settings);S.classes=j.classes||[];S._from=k;break}}catch(e){}}}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+
+/* ================= 5.1.1 parent meetings ================= */
+const planRow=q=>S.pm.plan.rows.find(r=>+r.q===+q);
+const newMeet=q=>({id:uid(),q,date:'',lunar:'',topic:'',chairP:S.settings.dirP||'លោក',chair:'',chairRole:'នាយកសាលា',parts:GROUPS.map(l=>({l,t:'',f:''})),body:DEF_BODY,reporter:'',showDate:false,appr:false});
+const mTopic=o=>o.topic||planRow(o.q)?.topic||'..........';
+const mChair=o=>`${o.chairP||''} ${o.chair||S.settings.director||'..........'}`.trim();
+const mTot=o=>{const P=o.parts.filter(x=>x.l);return {t:P.reduce((a,x)=>a+num(x.t),0),f:P.reduce((a,x)=>a+num(x.f),0)}};
+const qSorted=()=>[...S.pm.meets].sort((a,b)=>+a.q-+b.q||(a.date||'').localeCompare(b.date||''));
+function lunarPart(o){const l=String(o.lunar||'').trim();if(/^ថ្ងៃ/.test(l))return l;return `${o.date?'ថ្ងៃ'+wday(o.date):'ថ្ងៃ..........'} ${l||'.......... ព.ស ..........'}`}
+function bodyHtml(t,o){let h='';String(t||'').split('\n').filter(x=>x.trim()).forEach(x=>{const s=x.trim();
+  if(s.startsWith('# '))h+=`<p style="text-indent:0;margin-left:1.2cm;font-weight:700">${fx(s.slice(2),o)}</p>`;
+  else if(s.startsWith('-- '))h+=`<p style="text-indent:0;padding-left:2.6cm;position:relative"><span style="position:absolute;left:2.1cm">◦</span>${fx(s.slice(3),o)}</p>`;
+  else if(s.startsWith('- '))h+=`<p style="text-indent:0;padding-left:1.8cm;position:relative"><span style="position:absolute;left:1.3cm">-</span>${fx(s.slice(2),o)}</p>`;
+  else h+=`<p>${fx(s,o)}</p>`});return h}
+function mFoot(o){const st=S.settings,L=o.appr?{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:st.director}:null;
+  return `<div class="sig">${L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>'}<div class="b">${o.showDate?`<div>${esc(lunarPart(o))}</div><div>${esc(st.place)} ${dKh(o.date)}</div>`:''}<div class="r">អ្នកធ្វើរបាយការណ៍</div><div class="nm">${esc(o.reporter||st.reporter)}</div></div></div></div>`}
+function repMeet(o){const st=S.settings,T_=mTot(o),ph={chair:esc(mChair(o)),topic:esc(mTopic(o))};
+  return rHead('៥.១.១',['របាយការណ៍ស្ដីពី',`ការជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស ប្រចាំត្រីមាសទី${kdAlways(o.q)}`,`ឆ្នាំសិក្សា ${st.year}`])+
+  `<div class="lt"><p>${esc(lunarPart(o))} ត្រូវនឹង${o.date?dKh(o.date):'ថ្ងៃទី....... ខែ....... ឆ្នាំ.......'}។ ${esc(st.school)} បានបើកការប្រជុំស្របតាមផែនការប្រចាំឆ្នាំសិក្សា ${esc(st.year)} ក្រោមប្រធានបទ ${esc(mTopic(o))}។ ការប្រជុំនេះស្ថិតក្រោមការដឹកនាំរបស់${esc(mChair(o))} ${esc(o.chairRole)} ជាប្រធានអង្គប្រជុំ។</p>
+  <p>សមាសភាពចូលរួមមាន៖</p>${o.parts.filter(x=>x.l).map(x=>`<p style="text-indent:0;padding-left:1.8cm;position:relative"><span style="position:absolute;left:1.3cm">-</span>${esc(x.l)} ចំនួន ${kd(num(x.t))}នាក់ ស្រី ${kd(num(x.f))}នាក់</p>`).join('')}
+  <p style="text-indent:0;padding-left:1.8cm;font-weight:700">សរុបអ្នកចូលរួមចំនួន ${kd(T_.t)}នាក់ ស្រី ${kd(T_.f)}នាក់</p>${bodyHtml(o.body,ph)}</div>`+mFoot(o)}
+function repPmPlan(){const P=S.pm.plan,R=[...P.rows].sort((a,b)=>+a.q-+b.q);return rHead(P.code,[rawFx(P.title),`ឆ្នាំសិក្សា ${S.settings.year}`])+
+  `<table class="rt"><thead><tr><th>ល.រ</th><th>ត្រីមាស</th><th>ប្រធានបទ</th><th>អ្នកចូលរួម</th><th>អ្នកទទួលខុសត្រូវ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>ទី ${kdAlways(r.q)}</td><td class="l">${esc(r.topic)}</td><td class="l">${esc(r.who)}</td><td class="l">${String(r.resp||'').split(/[;\n]/).filter(x=>x.trim()).map(x=>'- '+esc(x.trim())).join('<br>')}</td></tr>`).join('')}</tbody></table>`+dFoot(P,'អ្នកធ្វើតារាង')}
+function pmStat(){const M=S.pm.meets,P=S.pm.plan.rows,done=P.filter(r=>M.some(m=>+m.q===+r.q&&m.date)).length,par=M.reduce((a,m)=>a+num((m.parts.find(x=>/មាតាបិតា|អាណាព្យាបាល/.test(x.l))||{}).t),0),tot=M.reduce((a,m)=>a+mTot(m).t,0);
+  return {n:M.length,done,plan:P.length,p:pct(done,P.length),par,tot,avg:M.length?tot/M.length:0}}
+function repPmYear(){const M=qSorted(),G=[...new Set(M.flatMap(m=>m.parts.filter(x=>x.l).map(x=>x.l)))].length?[...new Set(M.flatMap(m=>m.parts.filter(x=>x.l).map(x=>x.l)))]:GROUPS,s=pmStat();
+  const cell=(m,g)=>m.parts.find(x=>x.l===g)||{t:0,f:0},sumG=g=>M.reduce((a,m)=>({t:a.t+num(cell(m,g).t),f:a.f+num(cell(m,g).f)}),{t:0,f:0}),TT=M.reduce((a,m)=>({t:a.t+mTot(m).t,f:a.f+mTot(m).f}),{t:0,f:0});
+  return rHead('៥.១.១',['របាយការណ៍សរុបស្តីពី ការជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស',`ឆ្នាំសិក្សា ${S.settings.year}`],true)+
+  `<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ត្រីមាស</th><th rowspan="2">កាលបរិច្ឆេទ</th><th rowspan="2">ប្រធានបទ</th>${G.map(g=>`<th colspan="2">${esc(g)}</th>`).join('')}<th colspan="2">សរុប</th></tr><tr>${G.map(()=>'<th>សរុប</th><th>ស្រី</th>').join('')}<th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${M.map((m,i)=>`<tr><td>${kd(i+1)}</td><td>ទី${kdAlways(m.q)}</td><td>${m.date?kd(m.date.split('-').reverse().join('/')):''}</td><td class="l">${esc(mTopic(m))}</td>${G.map(g=>`<td>${kd(num(cell(m,g).t))}</td><td>${kd(num(cell(m,g).f))}</td>`).join('')}<td><b>${kd(mTot(m).t)}</b></td><td><b>${kd(mTot(m).f)}</b></td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប</td>${G.map(g=>`<td>${kd(sumG(g).t)}</td><td>${kd(sumG(g).f)}</td>`).join('')}<td>${kd(TT.t)}</td><td>${kd(TT.f)}</td></tr>
+  <tr class="tot"><td colspan="4">មធ្យមក្នុងមួយលើក</td>${G.map(g=>`<td>${M.length?fp(sumG(g).t/M.length):''}</td><td>${M.length?fp(sumG(g).f/M.length):''}</td>`).join('')}<td>${M.length?fp(TT.t/M.length):''}</td><td>${M.length?fp(TT.f/M.length):''}</td></tr></tbody></table>
+  <div class="cnt">ការប្រជុំបានអនុវត្តតាមផែនការ ${kd(s.done)} / ${kd(s.plan)} ត្រីមាស ស្មើនឹង ${fp(s.p)}%។</div>`+dFoot({signRole:'អ្នកធ្វើរបាយការណ៍'},'')}
+function repPmAtt(o){const n=Math.max(mTot(o).t,20);return rHead('៥.១.១',['បញ្ជីវត្តមានអ្នកចូលរួមប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស',`ប្រចាំត្រីមាសទី${kdAlways(o.q)} ${o.date?'ថ្ងៃ'+wday(o.date)+' '+dKh(o.date):''}`,`ប្រធានបទ ៖ ${mTopic(o)}`])+
+  `<table class="rt"><thead><tr><th>ល.រ</th><th style="width:55mm">គោត្តនាម + នាម</th><th>ភេទ</th><th>តួនាទី / អាណាព្យាបាលសិស្សថ្នាក់ទី</th><th style="width:32mm">ហត្ថលេខា</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr style="height:8.5mm"><td>${kd(i+1)}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>`+mFoot({...o,showDate:false,reporter:o.reporter})}
+
+/* ================= 5.3.3 study visits ================= */
+const tripMonths=()=>SYM.filter(m=>S.trip.months.map(Number).includes(m));
+function repTrip(){const P=S.trip,M=tripMonths(),grp=[];M.forEach(m=>{const q=Math.floor(m/3)+1;if(grp.length&&grp.at(-1).q===q)grp.at(-1).n++;else grp.push({q,n:1})});
+  const R=P.rows.filter(r=>r.place);
+  return rHead(P.code,[rawFx(P.title)],M.length>6)+`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ទីកន្លែង</th>${grp.map(g=>`<th colspan="${g.n}">ត្រីមាស${kdAlways(g.q)}</th>`).join('')}<th rowspan="2">អ្នកទទួលខុសត្រូវ</th></tr><tr>${M.map(m=>`<th>${mName(m)}</th>`).join('')}</tr></thead><tbody>
+  ${R.map((r,i)=>{const t=isoD(r.date);return `<tr><td>${kd(i+1)}</td><td class="l">${esc(r.place)}</td>${M.map(m=>`<td>${t&&t.m===m?'ទី '+kd(String(t.d).padStart(2,'0')):''}</td>`).join('')}<td>${esc(r.resp)}</td></tr>`}).join('')||`<tr><td colspan="${M.length+3}">—</td></tr>`}</tbody></table>`+dFoot(P,'អ្នកធ្វើតារាង')}
+
+/* ================= views ================= */
+const V={};
+const NAV=[['home','','ផ្ទាំងដើម'],['setup','','ព័ត៌មានសាលា'],['pm','៥.១.១','ប្រជុំមាតាបិតាសិស្ស'],['trip','៥.៣.៣','ទស្សនៈកិច្ចសិក្សា'],['data','','ទិន្នន័យ']];
+let view='home';
+function nav(){document.getElementById('nav').innerHTML=NAV.map(([k,c,t])=>`<a href="#${k}" class="${k===view?'on':''}">${c?`<b>${c}</b>`:''}${t}</a>`).join('');
+  document.getElementById('hdrSchool').innerHTML=`${esc(S.settings.school)}<br>ឆ្នាំសិក្សា ${esc(S.settings.year)}`}
+function render(){const v=V[view]||V.home;currentReports=()=>[];document.getElementById('app').innerHTML=v.html();nav();refresh()}
+function refresh(){const v=V[view]||V.home;v.calc&&v.calc();const r=currentReports();const pv=document.getElementById('pv');if(pv)pv.innerHTML=r.join('')}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'home';render();window.scrollTo(0,0)}
+const setC=(k,v)=>{const e=document.querySelector(`[data-c="${k}"]`);if(e)e.innerHTML=v};
+
+
+function ask(msg,fn){let box=document.getElementById('confirm');if(!box){box=document.createElement('div');box.id='confirm';app.append(box)}
+  box.innerHTML=`<div class="note warn" style="position:sticky;bottom:10px">${esc(msg)} <button class="btn s c" id="yes">បាទ/ចាស បន្ត</button> <button class="btn s o" id="no">បោះបង់</button></div>`;
+  box.querySelector('#yes').onclick=()=>{box.innerHTML='';fn()};box.querySelector('#no').onclick=()=>box.innerHTML='';box.scrollIntoView({block:'nearest'})}
+
+
+const pbar=(v,s)=>`<span class="v" style="font-size:34px">${fp(v)}<small> %</small></span><span class="t" style="color:var(--mute)">${s}</span><span class="bar"><i style="width:${Math.min(100,v)}%"></i></span>`;
+V.home={html(){const s=pmStat(),M=qSorted(),mx=Math.max(1,...M.map(m=>mTot(m).t));
+  const cards=[['pm','៥.១.១','ប្រជុំមាតាបិតាតាមផែនការ',pbar(s.p,`${kd(s.done)} / ${kd(s.plan)} ត្រីមាស`)],['pm','៥.១.១','អ្នកចូលរួមមធ្យមក្នុងមួយលើក',`<span class="v" style="font-size:24px">${fp(s.avg)} នាក់</span>`],['pm','៥.១.១','មាតាបិតាចូលរួមសរុប',`<span class="v" style="font-size:24px">${kd(s.par)} នាក់</span>`],['trip','៥.៣.៣','ទស្សនៈកិច្ចសិក្សាគ្រោងទុក',`<span class="v" style="font-size:24px">${kd(S.trip.rows.filter(r=>r.place).length)} លើក</span>`]];
+  return `<section class="hero"><div><h2>ស្តង់ដារទី៥ · ទំនាក់ទំនងសាលា គ្រួសារ និងសហគមន៍</h2><p>${esc(S.settings.school)} · ឆ្នាំសិក្សា ${esc(S.settings.year)}</p>
+  <p style="margin-top:12px">ផែនការ និងរបាយការណ៍ជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្សប្រចាំត្រីមាស បញ្ជីវត្តមាន របាយការណ៍សរុបប្រចាំឆ្នាំ និងផែនការទស្សនៈកិច្ចសិក្សា។ ចំនួនអ្នកចូលរួម និងថ្ងៃក្នុងសប្តាហ៍គណនាដោយស្វ័យប្រវត្តិ។</p>
+  ${S.pm.meets.length?'':`<p style="margin-top:14px"><a class="btn g" href="#pm" style="text-decoration:none;display:inline-block">ចាប់ផ្ដើម ៖ ផែនការប្រជុំ</a> <a class="btn o" href="#data" style="text-decoration:none;display:inline-block;color:#fff;border-color:#fff">មើលទិន្នន័យគំរូ</a></p>`}</div>
+  <div><div style="font-weight:700;margin-bottom:6px">អ្នកចូលរួមតាមត្រីមាស</div><div class="dist">${M.map(m=>{const t=mTot(m);return `<div class="r"><span>ត្រីមាស${kdAlways(m.q)}</span><div class="st"><i style="width:${pct(t.f,mx)}%;background:#e5b94b"></i><i style="width:${pct(t.t-t.f,mx)}%;background:#4f9a72"></i></div></div>`}).join('')||'<p style="opacity:.8">ក្រាហ្វនឹងបង្ហាញបន្ទាប់ពីបញ្ចូលការប្រជុំ។</p>'}</div><div class="lg"><span style="--c:#e5b94b">ស្រី</span><span style="--c:#4f9a72">ប្រុស</span></div></div></section>
+  <div class="dash">${cards.map(([h,c,t,v])=>`<a class="ind" href="#${h}"><span class="cd">${c}</span><span class="t">${t}</span>${v}</a>`).join('')}</div>`}};
+V.setup={html(){return `<h2>ព័ត៌មានសាលា</h2><p class="lead">${S._from?'បាននាំចូលព័ត៌មានសាលាពីកម្មវិធីស្តង់ដារមុនដោយស្វ័យប្រវត្តិ។ ':''}ប្រើក្នុងក្បាល និងហត្ថលេខារបាយការណ៍។</p>
+  <div class="card"><div class="grid">${fld('ឈ្មោះសាលា','settings.school')}${fld('ទីកន្លែង (សម្រាប់កាលបរិច្ឆេទ)','settings.place')}${fld('កម្រងសាលារៀន','settings.cluster')}${fld('ការិយាល័យ/មន្ទីរ (ជាជម្រើស)','settings.office')}${fld('ឆ្នាំសិក្សា','settings.year')}
+  <label class="f">គោរមងារនាយក<select data-b="settings.dirP">${['លោក','លោកស្រី','អ្នកស្រី','កញ្ញា'].map(x=>`<option ${x===S.settings.dirP?'selected':''}>${x}</option>`).join('')}</select></label>${fld('ឈ្មោះនាយកសាលា','settings.director')}${fld('ឈ្មោះអ្នកធ្វើរបាយការណ៍ / តារាង','settings.reporter')}${fld('កាលបរិច្ឆេទចន្ទគតិ (លំនាំដើម)','settings.lunar')}
+  <label class="f">កាលបរិច្ឆេទសុរិយគតិ (ទុកទទេ = ថ្ងៃនេះ)${inp('settings.solar','','text',`placeholder="${esc(solarLine(S.settings.place))}"`)}</label></div><div class="row" style="margin-top:12px">${chk('settings.kdigits','បង្ហាញលេខខ្មែរក្នុងរបាយការណ៍')}</div></div>`}};
+V.pm={html(){const t=sub('pm',[['plan','ផែនការប្រចាំឆ្នាំ'],['rep','របាយការណ៍ប្រចាំត្រីមាស'],['att','បញ្ជីវត្តមាន (ទម្រង់ទទេ)'],['yr','របាយការណ៍សរុបប្រចាំឆ្នាំ']]);let h=`<h2>៥.១.១ ការជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស</h2>${t.html}<div class="card">`;
+  if(t.cur==='plan'){h+=`${fld('ចំណងជើង','pm.plan.title')}<div style="margin-top:10px">${metaEd('pm.plan','អ្នកធ្វើតារាង')}</div><h3>ប្រធានបទតាមត្រីមាស</h3>${listEd('pm.plan.rows',[['q','ត្រីមាស','num'],['topic','ប្រធានបទ','wide'],['who','អ្នកចូលរួម','wide'],['resp','អ្នកទទួលខុសត្រូវ (បំបែកដោយ ;)','wide']],{q:S.pm.plan.rows.length+1,topic:'',who:'មាតា បិតា អ្នកអាណាព្យាបាលសិស្ស',resp:'នាយកសាលា'})}<div class="note">អ្នកទទួលខុសត្រូវច្រើននាក់ ៖ សរសេរបំបែកដោយសញ្ញា «;» (ឧ. នាយកសាលា; គ.គ.ស; គ.គ.ថ)។</div>`;return h+'</div>'+previewBox()}
+  if(t.cur==='yr'){h+=`<div class="note" id="pmS"></div>`;return h+'</div>'+previewBox()}
+  const L=qSorted(),cur=S.pm.meets.find(m=>m.id===S.ui.mid)||L[0];if(cur)S.ui.mid=cur.id;
+  h+=`<div class="row">${L.length?`<label class="f">ការប្រជុំ<select data-ui="mid">${L.map(m=>`<option value="${m.id}" ${m===cur?'selected':''}>ត្រីមាសទី${kdAlways(m.q)} · ${esc(mTopic(m)).slice(0,40)} ${m.date?'· '+m.date:''}</option>`).join('')}</select></label>`:''}<button class="btn s" data-act="madd">+ ការប្រជុំថ្មី</button>${cur?'<button class="btn s c" data-act="mdel">លុប</button>':''}</div><div id="pmW"></div>`;
+  if(!cur)return h+'</div>';const p='pm.meets.'+S.pm.meets.indexOf(cur);
+  if(t.cur==='att'){h+=`<div class="note">ទម្រង់បញ្ជីវត្តមានទទេសម្រាប់ឲ្យអ្នកចូលរួមចុះហត្ថលេខា (ចំនួនជួរ = អ្នកចូលរួមសរុប ឬយ៉ាងតិច ២០)។</div>`;return h+'</div>'+previewBox()}
+  h+=`<div class="grid" style="margin-top:10px"><label class="f">ត្រីមាសទី<select data-b="${p}.q" data-n="1">${[1,2,3,4].map(q=>`<option value="${q}" ${+cur.q===q?'selected':''}>${kdAlways(q)}</option>`).join('')}</select></label>${fld('កាលបរិច្ឆេទ',p+'.date','date')}${fld('ថ្ងៃខែចន្ទគតិ (ឧ. ៦កើត ខែបុស្ស ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨)',p+'.lunar')}
+   <label class="f">ប្រធានបទ (ទុកទទេ = តាមផែនការ)${inp(p+'.topic','','text',`placeholder="${esc(planRow(cur.q)?.topic||'')}"`)}</label>${fld('គោរមងារប្រធាន',p+'.chairP')}<label class="f">ប្រធានអង្គប្រជុំ${inp(p+'.chair','','text',`placeholder="${esc(S.settings.director)}"`)}</label>${fld('តួនាទីប្រធាន',p+'.chairRole')}<label class="f">អ្នកធ្វើរបាយការណ៍${inp(p+'.reporter','','text',`placeholder="${esc(S.settings.reporter)}"`)}</label></div>
+   <div class="row" style="margin-top:8px">${chk(p+'.showDate','បង្ហាញថ្ងៃខែនៅហត្ថលេខា')}${chk(p+'.appr','បន្ថែម «បានឃើញ និងឯកភាព នាយកសាលា»')}</div>
+   <h3>សមាសភាពចូលរួម</h3>${listEd(p+'.parts',[['l','ក្រុម','wide'],['t','សរុប','num'],['f','ស្រី','num']],{l:'',t:'',f:''})}<div class="note" id="pmT"></div>
+   ${ta(p+'.body','ខ្លឹមសារ · មួយបន្ទាត់ = មួយកថាខណ្ឌ · «- » = ចំណុច · «-- » = ចំណុចរង · «# » = ចំណងជើងរង · {chair} = ឈ្មោះប្រធាន · {topic} = ប្រធានបទ',260)}`;
+  return h+'</div>'+previewBox()},
+  calc(){const t=S.ui.sub.pm||'plan';if(t==='plan'){currentReports=()=>[repPmPlan()];return}
+    if(t==='yr'){const s=pmStat(),e=document.getElementById('pmS');if(e)e.innerHTML=`បានប្រជុំ ${s.done}/${s.plan} ត្រីមាស = <b>${fp(s.p)}%</b> · អ្នកចូលរួមសរុប ${s.tot} នាក់ · មធ្យម ${fp(s.avg)} នាក់/លើក`;currentReports=()=>[repPmYear()];return}
+    const o=S.pm.meets.find(m=>m.id===S.ui.mid);if(!o){currentReports=()=>[];return}
+    const T_=mTot(o),bad=o.parts.filter(x=>num(x.f)>num(x.t)),dup=S.pm.meets.filter(m=>+m.q===+o.q).length>1,e=document.getElementById('pmT'),w=document.getElementById('pmW');
+    if(e)e.innerHTML=`សរុបអ្នកចូលរួម <b>${T_.t}</b> នាក់ ស្រី <b>${T_.f}</b> នាក់${bad.length?` · <span style="color:var(--clay)">ស្រីលើសសរុប ៖ ${bad.map(x=>esc(x.l)).join(', ')}</span>`:''}${o.date?` · ${esc(dKh(o.date))} ជាថ្ងៃ<b>${wday(o.date)}</b>`:''}`;
+    const L=String(o.lunar||'');if(w)w.innerHTML=(dup?`<div class="note warn">មានការប្រជុំច្រើនជាងមួយដែលកំណត់ «ត្រីមាសទី${kdAlways(o.q)}» — សូមពិនិត្យលេខត្រីមាស។</div>`:'')+(/^ថ្ងៃ(\S+)/.test(L)&&o.date&&!L.startsWith('ថ្ងៃ'+wday(o.date))?`<div class="note warn">ថ្ងៃក្នុងចន្ទគតិ មិនត្រូវនឹងកាលបរិច្ឆេទ (${esc(dKh(o.date))} ជាថ្ងៃ${wday(o.date)})។</div>`:'');
+    currentReports=()=>[t==='att'?repPmAtt(o):repMeet(o)]}};
+V.trip={html(){return `<h2>៥.៣.៣ ផែនការទស្សនៈកិច្ចសិក្សា</h2><div class="card">${fld('ចំណងជើង ({year} = ឆ្នាំសិក្សា)','trip.title')}<div style="margin-top:10px">${metaEd('trip','អ្នកធ្វើតារាង')}</div><h3>ខែដែលបង្ហាញក្នុងតារាង (ដាក់ជាក្រុមតាមត្រីមាស)</h3>${monthChecks('trip.months')}
+  <h3>ទីកន្លែងទស្សនៈកិច្ច</h3>${listEd('trip.rows',[['place','ទីកន្លែង','wide'],['date','កាលបរិច្ឆេទ','date'],['resp','អ្នកទទួលខុសត្រូវ'],['wd','ថ្ងៃ','calc','wd']],{place:'',date:'',resp:'នាយកសាលា'})}<div id="trW"></div></div>`+previewBox()},
+  calc(){const M=tripMonths();S.trip.rows.forEach((r,i)=>setC('wd'+i,r.date?wday(r.date):''));const out=S.trip.rows.filter(r=>{const t=isoD(r.date);return r.place&&t&&!M.includes(t.m)});const e=document.getElementById('trW');
+    if(e)e.innerHTML=out.length?`<div class="note warn">កាលបរិច្ឆេទមិនស្ថិតក្នុងខែដែលបានជ្រើស ៖ ${out.map(r=>esc(r.place)).join(', ')}</div>`:'';currentReports=()=>[repTrip()]}};
+V.data={html(){return `<h2>គ្រប់គ្រងទិន្នន័យ</h2><p class="lead">ទិន្នន័យរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ សូមរក្សាទុក Backup ជាប្រចាំ។</p>
+  <div class="dash"><div class="card"><h3 style="margin-top:0">រក្សាទុក / ស្ដារ</h3><div class="row"><button class="btn" data-act="backup">ទាញយក Backup (.json)</button><button class="btn o" data-act="copyjson">ចម្លង JSON</button></div><label class="f" style="margin-top:12px">ស្ដារពីឯកសារ Backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div>
+  <div class="card"><h3 style="margin-top:0">ទិន្នន័យគំរូ</h3><p style="margin:0 0 10px">ផ្ទុករបាយការណ៍ប្រជុំ ៤ ត្រីមាស និងផែនការតាមឯកសារស្តង់ដារទី៥ (ឆ្នាំសិក្សា ២០២៤-២០២៥)។</p><button class="btn g" data-act="sample">ផ្ទុកទិន្នន័យគំរូ</button></div>
+  <div class="card"><h3 style="margin-top:0">លុប</h3><button class="btn c" data-act="reset">លុបទិន្នន័យស្តង់ដារទី៥ ទាំងអស់</button></div></div><div id="confirm"></div>`}};
+
+function loadSample(){const keep={...S.settings},cl=S.classes;S=fresh();Object.assign(S.settings,keep,{year:'២០២៤-២០២៥'});S.classes=cl;
+  if(!S.settings.director){S.settings.director='ស៊ាន សុវណ្ណារិទ្ធ';S.settings.reporter='ធី វណ្ណៈ'}
+  Object.assign(S.pm.plan,{date:'2024-12-23',lunar:'ថ្ងៃចន្ទ ៨រោច ខែមិគសិរ ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨'});
+  S.pm.meets=PRE5.map(r=>({...newMeet(r.q),date:r.date,lunar:r.lunar,topic:r.topic,parts:r.parts.map(x=>({...x})),body:r.body}));S.ui.mid=S.pm.meets[0].id;
+  Object.assign(S.trip,{date:'2024-11-11',lunar:'ថ្ងៃចន្ទ ១១កើត ខែកត្តិក ឆ្នាំរោង ឆស័ក ព.ស ២៥៦៨',rows:[{place:'សាលាបឋមសិក្សា ដំរីយកទឹក',date:'2025-04-24',resp:'នាយកសាលា'}]})}
+
+const app=document.getElementById('app');
+app.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.arr){const p=el.dataset.arr,set=new Set(getP(p).map(Number));el.checked?set.add(+el.value):set.delete(+el.value);setP(p,[...set].sort((a,b)=>a-b));save();render();return}
+  const p=el.dataset.b;if(!p||el.type==='file')return;let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number')v=el.value===''?'':num(el.value);if(el.dataset.n)v=+v;
+  setP(p,v);save();if(el.dataset.full||/\.appr$/.test(p))render();else{refresh();if(p.startsWith('settings.'))nav()}});
+app.addEventListener('change',e=>{const el=e.target;if(el.dataset.ui){S.ui[el.dataset.ui]=el.value;save();render();return}
+  if(el.dataset.n&&el.tagName==='SELECT')render();
+  if(el.id==='restoreFile'&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{S=deepMerge(fresh(),JSON.parse(fr.result));save();toast('បានស្ដារទិន្នន័យ');location.hash='#home';render()}catch(x){toast('ឯកសារមិនត្រឹមត្រូវ')}};fr.readAsText(el.files[0])}});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.act;
+  if(d.sub){const[pg,k]=d.sub.split(':');S.ui.sub[pg]=k;save();render();return}
+  if(!a)return;
+  const A={print:doPrint,xls:()=>officeDoc('excel'),doc:()=>officeDoc('word'),copy:copyTables,
+    addrow:()=>{const L=getP(d.p)||(setP(d.p,[]),getP(d.p));const t=JSON.parse(d.tpl||'{}');L.push(t);render()},
+    delrow:()=>{getP(d.p).splice(+d.i,1);render()},
+    madd:()=>{const used=S.pm.meets.map(m=>+m.q),q=[1,2,3,4].find(x=>!used.includes(x))||4,m=newMeet(q);S.pm.meets.push(m);S.ui.mid=m.id;render()},
+    mdel:()=>ask('លុបការប្រជុំនេះ?',()=>{S.pm.meets=S.pm.meets.filter(m=>m.id!==S.ui.mid);S.ui.mid='';save();render()}),
+    backup:()=>download(`backup-standard5-${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(S,null,1)),
+    copyjson:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('បានចម្លង JSON')}catch(x){toast('មិនអាចចម្លងបាន')}},
+    sample:()=>ask('ជំនួសទិន្នន័យស្តង់ដារទី៥ ដោយទិន្នន័យគំរូ?',()=>{loadSample();save();location.hash='#home';render();toast('បានផ្ទុកទិន្នន័យគំរូ (ឆ្នាំសិក្សា ២០២៤-២០២៥ ដូចឯកសារ)')}),
+    reset:()=>ask('លុបទិន្នន័យស្តង់ដារទី៥ ទាំងអស់?',()=>{S=fresh();save();location.hash='#home';render()})};
+  if(A[a]){A[a]();save()}});
+window.addEventListener('hashchange',route);
+load();route();
+}
+</script>
+<style id="ux-theme">
+/* ===== UX theme: same design as the teacher-helper launcher (SchoolFree) ===== */
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#0b1220;--mute:#5b6578;--line:#e5e8f0;--pine:#3454d1;--pine2:#2a45b8;--gold:#e0b04a;--clay:#c94a5c;--soft:#eef2ff;--hv:#f3f5fa;
+ --ui:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',system-ui,sans-serif;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--sh2:0 10px 28px -12px rgba(16,24,40,.22);--c1:#5b8cff;--c2:#2f55d4}
+html[data-std="2"]{--c1:#34d399;--c2:#0f9d74}html[data-std="3"]{--c1:#fbbf24;--c2:#d97706}html[data-std="4"]{--c1:#a78bfa;--c2:#6d28d9}html[data-std="5"]{--c1:#fb7185;--c2:#be123c}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--card:#151c30;--ink:#e8ecf6;--mute:#9aa6bd;--line:#262f47;--soft:#1e2a52;--hv:#1c2540;--pine2:#8fa6ff;--sh:0 1px 2px rgba(0,0,0,.45);--sh2:0 12px 30px -12px rgba(0,0,0,.7)}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+input,select,textarea,button{font-family:var(--ui)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:12px clamp(14px,3vw,32px) 0;box-shadow:var(--sh);position:sticky;top:0;z-index:8}
+.seal{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;font:700 20px var(--ui);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 14px -8px var(--c2)}
+.top h1{font:700 clamp(17px,2.2vw,22px)/1.5 var(--ui);color:var(--ink)}
+.top p{color:var(--mute);opacity:1;font-size:13.5px}
+.top .sch{color:var(--mute);font-size:13px}
+.ux-home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-height:40px}
+.ux-home:hover{background:var(--hv)}
+html.embed .top{display:none}html.embed header{padding-top:6px}
+nav{gap:4px;margin-top:10px;padding-bottom:8px;scrollbar-width:thin}
+nav a{color:var(--mute);border-radius:10px;padding:8px 12px;font-weight:500;font-size:14px}
+nav a:hover{background:var(--hv);color:var(--ink)}
+nav a.on{background:var(--soft);color:var(--pine2);font-weight:700}
+nav a b{color:var(--c2);font-weight:700}
+nav a.on b{color:var(--pine2)}
+html[data-theme=dark] nav a.on{color:#a9bbff}
+main{max-width:1320px}
+h2{font:700 21px/1.55 var(--ui);color:var(--ink)}
+h3{color:var(--ink)}
+.lead{color:var(--mute)}
+.card{border-radius:16px;border-color:var(--line);box-shadow:var(--sh)}
+input,select,textarea{border-radius:10px;border-color:var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pine);box-shadow:0 0 0 4px rgba(52,84,209,.14)}
+.btn{background:var(--pine);border-radius:10px;font-weight:600;box-shadow:0 6px 14px -10px rgba(52,84,209,.9)}
+.btn:hover{filter:none;background:var(--pine2)}
+html[data-theme=dark] .btn:hover{background:#4561e0}
+.btn.g{background:linear-gradient(135deg,#f6d77e,#e0b04a);color:#1b2440;box-shadow:none}
+.btn.o{background:var(--card);color:var(--pine2);border:1px solid var(--line);box-shadow:none}
+.btn.o:hover{background:var(--hv)}
+.btn.c{background:var(--clay);box-shadow:none}
+.btn.s{border-radius:9px}
+.x{border-radius:9px}
+.tabs2 button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:500}
+.tabs2 button:hover{background:var(--hv);color:var(--ink)}
+.tabs2 button.on{background:var(--soft);border-color:transparent;color:var(--pine2);font-weight:700}
+html[data-theme=dark] .tabs2 button.on{color:#a9bbff}
+.note{background:var(--soft);border-inline-start-color:var(--c1);border-radius:10px}
+.warn{border-inline-start-color:var(--clay)}
+table.ed th{background:var(--hv);color:var(--ink)}
+table.ed th,table.ed td{border-color:var(--line)}
+table.ed td.c{color:var(--pine2)}
+.pv-wrap{background:var(--hv);border:1px solid var(--line);border-radius:16px}
+html[data-theme=dark] .pv-wrap{background:#0f1626}
+.hero{position:relative;overflow:hidden;color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);
+ background:radial-gradient(60% 120% at 100% 0,color-mix(in srgb,var(--c2) 15%,transparent),transparent 60%),radial-gradient(50% 100% at 0 100%,rgba(15,157,116,.08),transparent 60%),var(--card)}
+.hero h2{color:var(--ink);font-size:23px}
+.hero p{color:var(--mute);opacity:1}
+.hero .btn.o{color:var(--pine2)!important;border-color:var(--line)!important}
+.hero .btn.g{color:#1b2440!important}
+.dist .st{background:var(--hv)}
+.dist .r{color:var(--ink)}
+.lg{color:var(--mute)}
+.dash{gap:14px}
+.ind{border-radius:16px;border-color:var(--line);box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ind:hover{border-color:color-mix(in srgb,var(--c2) 45%,var(--line));box-shadow:var(--sh2);transform:translateY(-2px)}
+.ind .cd{color:var(--c2);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c1) 14%,var(--card));border-radius:999px;padding:0 10px;align-self:flex-start}
+.ind .v{font-family:var(--ui);color:var(--ink)}
+.ind .bar{background:var(--hv)}
+.ind .bar i{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.toast{background:#0b1220;border-radius:12px}
+html[data-theme=dark] .toast{background:#e8ecf6;color:#0b1220}
+#confirm>div{border-radius:12px}
+@media(max-width:700px){.ux-home span{display:none}header{position:relative}}
+@media print{header,html.embed header{display:none}}
+</style>
+</body>
+</html>

@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ប្រព័ន្ធកិច្ចការស្តង់ដារទី២</title>
+<meta name="claude:search" content="A Khmer-language web app for primary-school quality assurance Standard 2 (teaching and learning). Staff record homework and project work, lesson plans, absences, textbooks and learning materials, parent meetings, reading and math competitions, slow-learner clubs and moral-education activities; the app totals and calculates percentages and prints official-style reports. It works like a set of linked Excel report templates in one offline page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#101a16);--card:light-dark(#fff,#18251f);--ink:light-dark(#1b2420,#e9efe9);--mute:light-dark(#5d6a63,#9fb0a6);--line:light-dark(#d9d3c4,#2d3d35);--pine:#1f4d3a;--pine2:light-dark(#1f4d3a,#5fa883);--gold:#c9a227;--clay:light-dark(#b5543c,#e08a70);--soft:light-dark(#eef4ef,#1d2d25);--kh:'Khmer OS Battambang','Battambang',sans-serif;--muol:'Khmer OS Muol Light','Moul',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--kh);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<script>(function(){var d=document.documentElement;d.dataset.std='2';try{var t=localStorage.getItem('ux-theme');if(t)d.dataset.theme=t}catch(e){}
+var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}if(emb&&/[?&]hub=1/.test(location.search))d.classList.add('embed');
+function ping(){try{if(emb)parent.postMessage({ux:'route',std:2,view:location.hash.slice(1)||'home'},'*')}catch(e){}}
+addEventListener('hashchange',ping);addEventListener('load',ping);
+addEventListener('message',function(e){if(e.data&&e.data.ux==='theme')d.dataset.theme=e.data.theme})})();</script>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;padding:14px clamp(14px,3vw,32px) 0}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seal{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;font:20px var(--muol);flex:none;box-shadow:0 0 0 3px #ffffff33}
+.top h1{font:clamp(18px,2.6vw,26px)/1.3 var(--muol);margin:0;font-weight:400}
+.top p{margin:0;opacity:.8;font-size:14px}
+.top .sch{margin-inline-start:auto;text-align:end;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;color:#ffffffcc;text-decoration:none;padding:9px 14px;border-radius:10px 10px 0 0;font-size:14px;white-space:nowrap}
+nav a b{color:var(--gold);font-weight:700;margin-inline-end:6px}
+nav a.on{background:var(--bg);color:var(--ink)}nav a.on b{color:var(--clay)}
+nav a:focus-visible{outline:2px solid var(--gold)}
+</style>
+<header>
+  <div class="top">
+    <a class="ux-home" href="index.html" title="ទំព័រដើម ប្រព័ន្ធកិច្ចការស្តង់ដារ"><b>‹</b><span>ទំព័រដើម</span></a>
+    <div class="seal">២</div>
+    <div><h1>ប្រព័ន្ធកិច្ចការស្តង់ដារទី២</h1><p>ការបង្រៀន និងរៀន · គណនារបាយការណ៍ដោយស្វ័យប្រវត្តិ</p></div>
+    <div class="sch" id="hdrSchool"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,32px) 60px}
+h2{font:22px/1.4 var(--muol);font-weight:400;margin:4px 0 4px;color:var(--pine2)}
+h3{font-size:17px;margin:18px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+label.f input,label.f select,label.f textarea{font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+textarea{width:100%;min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;background:var(--pine);color:#fff;cursor:pointer;font-weight:700}
+.btn.g{background:var(--gold);color:#1b2420}.btn.c{background:var(--clay)}.btn.o{background:transparent;color:var(--pine2);border:1.5px solid var(--pine2)}
+.btn.s{padding:4px 10px;min-height:34px;font-weight:400}
+.btn:hover{filter:brightness(1.08)}
+.x{border:0;background:none;color:var(--clay);cursor:pointer;font-size:18px;min-width:34px;min-height:34px;border-radius:8px}
+.x:hover{background:var(--soft)}
+.note{background:var(--soft);border-inline-start:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.warn{border-inline-start-color:var(--clay)}
+table.ed{border-collapse:collapse;width:100%;font-size:14px}
+table.ed th,table.ed td{border:1px solid var(--line);padding:3px 4px;text-align:center;vertical-align:middle}
+table.ed th{background:var(--soft);font-weight:700;font-size:13px;line-height:1.35}
+table.ed input,table.ed select{min-height:34px;padding:3px 5px;width:100%;border-radius:6px;text-align:center;font-size:15px}
+table.ed input.nm{text-align:start;min-width:150px}
+table.ed input[type=checkbox]{width:auto;min-height:0;transform:scale(1.25)}
+.rt.tiny{font-size:10.5px}.rt.tiny th,.rt.tiny td{padding:1px 2px}
+table.ed input.n{width:62px;-moz-appearance:textfield}
+table.ed input::-webkit-outer-spin-button,table.ed input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+table.ed select{min-width:76px}
+table.ed td.c{font-weight:700;color:var(--pine2);white-space:nowrap}
+table.ed input.bad{border-color:var(--clay);background:light-dark(#fbe7e1,#3b201a)}
+.gA,.gB,.gC{color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.gA{background:#1f7a4f}.gB{background:#3d8c6a}.gC{background:#8a9a3c}
+.gD,.gE{background:#e5b94b;color:#1b2420;border-radius:6px;padding:1px 8px;display:inline-block}
+.gF{background:var(--clay);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs2 button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;cursor:pointer;min-height:38px}
+.tabs2 button.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pv-wrap{background:light-dark(#e9e4d8,#0b120f);border-radius:14px;padding:14px;overflow-x:auto}
+.pv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pv-bar span{color:var(--mute);font-size:13px;margin-inline-end:auto}
+</style>
+<main id="app"></main>
+
+<style>
+/* ---------- official report (preview + print) ---------- */
+.paper{background:#fff;color:#000;margin:0 auto;box-shadow:0 2px 14px #0003;padding:14mm 12mm;font:12.5px/1.65 var(--kh);width:210mm}
+.paper.land{width:297mm}
+.rp-k{text-align:center;font:15px/1.6 var(--muol)}
+.rp-k2{text-align:center;font:13px/1.6 var(--muol)}
+.orn{text-align:center;color:#000;letter-spacing:2px;font-size:12px;margin:-2px 0 4px}
+.rp-left{font:12.5px/1.7 var(--muol);margin-top:-6px}
+.rp-left div{font-family:var(--muol)}
+.rp-code{font-weight:700;margin:2px 0}
+.rp-t{text-align:center;font:14px/1.75 var(--muol)}
+.rp-t2{text-align:center;font-weight:700;font-size:13.5px}
+table.rt{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px}
+table.rt th,table.rt td{border:1px solid #000;padding:2px 4px;text-align:center;vertical-align:middle;line-height:1.45}
+table.rt th{font-weight:700;background:#f1f1f1}
+table.rt td.l{text-align:start}
+table.rt tr.tot td{font-weight:700;background:#f7f7f7}
+.sig{display:flex;justify-content:space-between;margin-top:10px;page-break-inside:avoid;gap:20px}
+.sig .b{text-align:center;min-width:240px}
+.sig .b .r{font-family:var(--muol);font-size:12.5px}
+.sig .b .nm{font-family:var(--muol);margin-top:52px;font-size:12.5px}
+.sig .sp{flex:1}
+.lt p{text-indent:1.2cm;margin:6px 0;text-align:justify}
+.lt ol{list-style:none;padding:0;margin:6px 0 6px 1.2cm}
+.lt li{display:grid;grid-template-columns:2.4em 5em 9em minmax(0,1fr) minmax(0,12em);gap:4px}
+.lt li.h{display:block;font-weight:700;margin:6px 0 2px -0.6cm}
+.chk{font-family:Arial,sans-serif}
+.cnt{margin:4px 0}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;inset:0 auto auto 0}
+  header,main{display:none}
+  .paper{box-shadow:none;margin:0;page-break-after:always;width:auto}
+  .paper:last-child{page-break-after:auto}
+  table.rt th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="printArea"></div>
+
+<style>
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px}
+.ind:hover{border-color:var(--pine2)}
+.ind .cd{font-weight:700;color:var(--clay)}
+.ind .v{font:34px/1.1 var(--kh);font-weight:700;color:var(--pine2)}
+.ind .v small{font-size:15px;color:var(--mute);font-weight:400}
+.ind .t{font-size:14px}
+.ind .bar{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:4px}
+.ind .bar i{display:block;height:100%;background:var(--gold)}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--pine);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero h2{color:var(--gold);font-size:24px}
+.hero p{margin:4px 0;opacity:.9}
+.dist{display:grid;gap:6px}
+.dist .r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.dist .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#ffffff22}
+.dist .st i{display:block;height:100%}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 4px 16px #0004;z-index:9;font-size:14px;max-width:92vw}
+@media(max-width:600px){.top .sch{margin:0;text-align:start}.paper{transform-origin:top left}}
+</style>
+
+<script>
+{
+/* ================= core ================= */
+const KEY='std2-qa-v1',KEY1='std1-qa-v1';
+const KD='០១២៣៤៥៦៧៨៩';
+const MONTHS=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const SYM=[10,11,0,1,2,3,4,5,6,7]; /* school-year months: វិច្ឆិកា → សីហា */
+const GRADES=['A','B','C','D','E','F'];
+const GCOL={A:'#1f7a4f',B:'#4f9a72',C:'#9fb04a',D:'#e5b94b',E:'#e08a4b',F:'#b5543c'};
+const PREF=['លោក','លោកស្រី','កញ្ញា','កុមារា','កុមារី'];
+const SUBJ=['ភាសាខ្មែរ','គណិតវិទ្យា','សិក្សាសង្គម','វិទ្យាសាស្ត្រ','ភាសាអង់គ្លេស'];
+const inFrame=(()=>{if(/[?&]hub=1/.test(location.search))return false;try{return window.self!==window.top}catch(e){return true}})();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return 0;const n=Number(String(v).replace(/[០-៩]/g,d=>KD.indexOf(d)).replace(',','.'));return isFinite(n)?n:0};
+const blank=v=>v===''||v==null;
+const kdAlways=v=>String(v).replace(/\d/g,d=>KD[d]);
+const kd=v=>S.settings.kdigits?kdAlways(v):String(v);
+const pct=(a,b)=>b?a*100/b:0;
+const fp=v=>kd((Math.round(v*100)/100).toFixed(2));
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const sexF=v=>/^(ស|ស្រី|f|female)$/i.test(String(v||'').trim());
+const sx=v=>sexF(v)?'ស្រី':'ប្រុស';
+const mName=m=>MONTHS[m];
+function today(){const d=new Date();return {d:d.getDate(),m:d.getMonth(),y:d.getFullYear()}}
+function solarLine(place){const t=today();return `${place||'.......'} ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`}
+
+const DEFBT={1:[210,100,50],2:[210,100,50],3:[270,100,50],4:[300,100,50],5:[330,100,50],6:[360,100,50]};
+const COMP_INTRO='យោង ៖ ផែនការប្រចាំឆ្នាំសិក្សា {year} របស់{school}។\nបុគ្គលិកអប់រំ នៃ{school} ដូចមានរាយនាមខាងក្រោម ត្រូវបានចាត់តាំងឱ្យបំពេញភារកិច្ចជាអនុគណៈកម្មការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យាប្រចាំឆ្នាំសិក្សា {year} ៖';
+const COMP_CLOSE='គណៈកម្មការតេស្តប្រកួតប្រជែងទាំងអស់ ត្រូវអនុវត្តតាមតួនាទី និងភារកិច្ចរបស់ខ្លួន ដោយស្មារតីទទួលខុសត្រូវខ្ពស់ ចាប់ពីថ្ងៃចុះហត្ថលេខានេះតទៅ។';
+const CLUB_INTRO='បុគ្គលិកអប់រំ នៃ{school} ពីថ្នាក់ទី១ ដល់ថ្នាក់ទី៣ ដូចមានរាយនាមខាងក្រោម ត្រូវបានចាត់តាំងឱ្យរៀបចំបង្កើតក្លឹបសិក្សា ដើម្បីជួយសិស្សរៀនយឺត ក្នុងឆ្នាំសិក្សា {year}។';
+const CLUB_CLOSE='លិខិតបង្គាប់ការនេះមានប្រសិទ្ធភាពចាប់ពីថ្ងៃចុះហត្ថលេខានេះតទៅ។';
+const MED_TEXT='លោកនាយក នាយករង និងលោកគ្រូអ្នកគ្រូនៃ{school} បានដឹកនាំសិស្សានុសិស្សទៅធ្វើសមាធិ ដោយមានព្រះសង្ឃជាអ្នកណែនាំ។\nព្រះសង្ឃបានបង្រៀនពីរបៀបធ្វើសមាធិ ដូចជា ការសម្រួលឥរិយាបថ ការរក្សាភាពស្ងប់ស្ងាត់ និងកំណត់ដឹងនូវខ្យល់ចេញចូល និងការផ្សាយមេត្តាធម៌ដល់សព្វសត្វ។\nការដឹកនាំធ្វើសមាធិនេះ មានគោលបំណងអប់រំផ្លូវចិត្តឲ្យមានរបៀបរៀបរយ តាំងនៅក្នុងសេចក្តីស្ងប់ ជាប្រយោជន៍ឲ្យសិស្សានុសិស្សស្គាល់ពីអ្វីដែលត្រូវអនុវត្ត។\nក្រោយពីការធ្វើសមាធិ អ្នកចូលរួមទាំងអស់មានការយល់ដឹង និងសប្បាយរីករាយជ្រះថ្លាគ្រប់ៗគ្នា។';
+const DHAMMA=['អដ្ឋង្គិកមគ្គ ទាំង៨ ប្រការ','គុណមាតាបិតា','គុណគ្រូ','ការសេពគប់មិត្ត','អត្ថន័យសីល៥','អត្ថន័យពិធីបុណ្យចូលឆ្នាំខ្មែរ','សីលធម៌ សុជីវធម៌ ចរិយាធម៌','កូនល្អ សិស្សល្អ មិត្តល្អ','ផលបុណ្យ ផលបាប','រំលឹកឡើងវិញនូវប្រធានបទមុនៗ'];
+
+function fresh(){
+  const t=today(),y0=t.m>=10?t.y:t.y-1;
+  return {
+    settings:{school:'សាលាបឋមសិក្សាព្រៃអារ',place:'ព្រៃអារ',cluster:'',office:'',code:'',year:kdAlways(y0)+'-'+kdAlways(y0+1),
+      lunar:'ថ្ងៃ.............. ខែ............ ឆ្នាំ.............. ព.ស ២៥៧០',solar:'',director:'',deputy:'',reporter:'',reporterRole:'អ្នកធ្វើរបាយការណ៍',sscChair:'',
+      kdigits:true,approve:false,cut:[90,80,70,60,50]},
+    classes:[],staff:[],
+    proj:{months:[11,0,1,2,3,4,5,6],grades:[4,5,6],data:{}},
+    hw:{month:t.m,data:{}},
+    lp:{},ls:[],
+    abs:{limit:4,list:{},man:{}},
+    book1:{},kit:{},tech:{},dev:{},
+    meet:{months:[11,0,1,2,4,5,6,7],data:{},g1:'១ ដល់ ៣',g2:'៤ ដល់ ៦'},
+    tb:{data:{}},
+    btest:{max:JSON.parse(JSON.stringify(DEFBT)),data:{},slowPct:50},
+    comp:{grades:[3,4,5,6],months:[...SYM],res:{},letter:{code:'២.៨.១',no:'លេខ៖ .........',intro:COMP_INTRO,close:COMP_CLOSE,members:[]}},
+    club:{n:{},rosters:[],slowGrades:[4,5,6],slow:{},letter:{code:'២.៨.២',no:'លេខ៖ .........',intro:CLUB_INTRO,close:CLUB_CLOSE,members:[]}},
+    med:{date:'',monks:'',elders:{t:'',f:''},teachers:{t:'',f:''},grades:[3,4,5,6],stu:{},text:MED_TEXT},
+    dham:[],dhSpeaker:'',
+    ui:{sub:{},cls:'',mon:t.m},
+    ...fresh2()
+  };
+}
+let S;
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+function load(){
+  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=deepMerge(fresh(),j);return}}catch(e){}
+  S=fresh();
+  try{const j1=JSON.parse(localStorage.getItem(KEY1)||'null');if(j1){Object.assign(S.settings,j1.settings||{});S.classes=j1.classes||[];S._from1=true}}catch(e){}
+}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks.at(-1)]=v}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+
+/* ================= classes & staff ================= */
+const sortedClasses=()=>[...S.classes].sort((a,b)=>a.grade-b.grade||String(a.sec).localeCompare(String(b.sec),'km'));
+const clsName=c=>c?kd(c.grade)+' '+(c.sec||''):'';
+const byId=id=>S.classes.find(c=>c.id===id);
+const gradesPresent=()=>[...new Set(sortedClasses().map(c=>+c.grade))];
+const clsOf=g=>sortedClasses().filter(c=>+c.grade===+g);
+const clsIn=gs=>sortedClasses().filter(c=>gs.map(Number).includes(+c.grade));
+function clsOptions(sel,list){return (list||sortedClasses()).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>ថ្នាក់ទី${esc(clsName(c))}${c.teacher?' — '+esc(c.teacher):''}</option>`).join('')}
+function sumRows(rows,keys){const t={};keys.forEach(k=>t[k]=rows.reduce((a,r)=>a+num(r[k]),0));return t}
+function genStaff(){
+  const st=S.settings,L=[];
+  if(st.director)L.push({id:uid(),p:'លោក',n:st.director,sex:'ប្រុស',pos:'នាយកសាលា'});
+  if(st.deputy)L.push({id:uid(),p:'លោក',n:st.deputy,sex:'ប្រុស',pos:'នាយករងសាលា'});
+  sortedClasses().forEach(c=>{if(c.teacher&&!L.some(x=>x.n===c.teacher))L.push({id:uid(),p:sexF(c.tsex)?'លោកស្រី':'លោក',n:c.teacher,sex:c.tsex||'ប្រុស',pos:`គ្រូបន្ទុកថ្នាក់ទី${kdAlways(c.grade)} ${c.sec||''}`})});
+  if(st.reporter&&!L.some(x=>x.n===st.reporter))L.push({id:uid(),p:'លោក',n:st.reporter,sex:'ប្រុស',pos:'លេខាធិការ'});
+  return L;
+}
+
+/* ================= grading (same rule as Standard 1) ================= */
+function letter(p){const c=S.settings.cut;for(let i=0;i<5;i++)if(p>=num(c[i])-1e-9)return GRADES[i];return 'F'}
+function btEval(s,g){const M=S.btest.max[g]||DEFBT[g];if(s.abs||[s.r,s.w,s.m].every(blank))return {abs:true};
+  const kp=pct(num(s.r)+num(s.w),num(M[0])+num(M[1])),mp=pct(num(s.m),num(M[2]));
+  const lim=num(S.btest.slowPct);return {kp,mp,kg:letter(kp),mg:letter(mp),slow:kp<lim||mp<lim}}
+function btClass(id){const c=byId(id),L=S.btest.data[id]||[],o={t:L.length,f:0,abs:0,slow:0,slowF:0,kh:{},ma:{}};GRADES.forEach(g=>{o.kh[g]=[0,0];o.ma[g]=[0,0]});
+  L.forEach(s=>{const F=sexF(s.sex);if(F)o.f++;const e=btEval(s,c.grade);if(e.abs){o.abs++;return}o.kh[e.kg][0]++;o.ma[e.mg][0]++;if(F){o.kh[e.kg][1]++;o.ma[e.mg][1]++}if(e.slow){o.slow++;if(F)o.slowF++}});return o}
+
+/* ================= calculations ================= */
+const projTotal=id=>S.proj.months.reduce((a,m)=>a+num((S.proj.data[id]||{})[m]),0);
+function hwRows(m){return sortedClasses().map(c=>{const d=(S.hw.data[m]||{})[c.id]||{};return {c,ka:num(d.ka),kc:num(d.kc),ma:num(d.ma),mc:num(d.mc)}})}
+function absClass(id){const c=byId(id),L=S.abs.list[id]||[],lim=num(S.abs.limit);
+  if(!L.length){const m=S.abs.man[id]||{};return {t:num(c.total),f:num(c.female),o:num(m.o),oF:num(m.oF),auto:false}}
+  const ov=L.filter(s=>num(s.n)>lim);return {t:num(c.total),f:num(c.female),o:ov.length,oF:ov.filter(s=>sexF(s.sex)).length,auto:true}}
+/* slow learners: start of month = typed value, or carried from the previous month's "next month" */
+function slowCell(mi,g){const m=SYM[mi],d=((S.club.slow[m]||{})[g])||{};let st=num(d.st),sf=num(d.sf),carried=false;
+  if(blank(d.st)&&mi>0){const p=slowCell(mi-1,g);if(p.has){st=p.nt;sf=p.nf;carried=true}}
+  const it=num(d.it),iF=num(d.iF);return {st,sf,it,iF,nt:st-it,nf:sf-iF,carried,has:!blank(d.st)||carried||!blank(d.it)}}
+function medTotals(){const m=S.med,rows=[{l:'ព្រះសង្ឃ',t:num(m.monks),f:0,unit:'អង្គ',nof:true},{l:'លោកតា លោកយាយ',t:num(m.elders.t),f:num(m.elders.f)},{l:'លោកគ្រូ អ្នកគ្រូ',t:num(m.teachers.t),f:num(m.teachers.f)}];
+  m.grades.forEach(g=>{const d=m.stu[g]||{};rows.push({l:`សិស្សថ្នាក់ទី${kdAlways(g)}`,t:num(d.t),f:num(d.f)})});
+  const people=rows.filter(r=>!r.nof);return {rows,T:sumRows(people,['t','f'])}}
+
+/* ================= report pieces ================= */
+function rHead(code,titles,land){
+  const st=S.settings;
+  return `<div class="paper${land?' land':''}"><div class="rp-k">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="rp-k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div class="orn">✤✤✤</div>
+  <div class="rp-left">${st.office?`<div>${esc(st.office)}</div>`:''}${st.cluster?`<div>${esc(st.cluster)}</div>`:''}<div>${esc(st.school)}</div></div>
+  ${code?`<div class="rp-code">${esc(kdAlways(code))}</div>`:''}${titles.map((t,i)=>`<div class="${i?'rp-t2':'rp-t'}">${esc(t)}</div>`).join('')}`;
+}
+function rFoot(role,name,left){
+  const st=S.settings;
+  const L=left||(st.approve?{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:st.director}:null);
+  const lh=L?`<div class="b"><div>${esc(L.a)}</div><div class="r">${esc(L.r)}</div><div class="nm">${esc(L.n)}</div></div>`:'<div class="sp"></div>';
+  return `<div class="sig">${lh}<div class="b"><div>${esc(st.lunar)}</div><div>${esc(st.solar||solarLine(st.place))}</div><div class="r">${esc(role)}</div><div class="nm">${esc(name)}</div></div></div></div>`;
+}
+const repFoot=()=>rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter);
+const dirFoot=()=>rFoot('នាយកសាលា',S.settings.director,{a:'',r:'',n:''});
+const yr=()=>S.settings.year;
+const stopLine=(L,nameKey='name')=>L.length?`<div class="cnt">បញ្ឈប់បញ្ជីត្រឹមលេខរៀងទី ${kd(L.length)} ឈ្មោះ ${esc(L.at(-1)[nameKey])} ភេទ ${sx(L.at(-1).sex)} (សរុប ${kd(L.length)} នាក់ ស្រី ${kd(L.filter(s=>sexF(s.sex)).length)} នាក់)។</div>`:'';
+const fill=t=>esc(t).replaceAll('{year}',esc(yr())).replaceAll('{school}',esc(S.settings.school));
+const paras=t=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>`<p>${fill(x)}</p>`).join('');
+
+/* --- 2.1.4 --- */
+function rep214a(){const P=S.proj,cls=clsIn(P.grades);
+  let h=rHead('២.១.៤',[`ផែនការស្តីពី ការដាក់កិច្ចការជាគម្រោងដល់សិស្សថ្នាក់ទី${P.grades.map(kdAlways).join(' ')}`,`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="${P.months.length}">ចំនួនកិច្ចការជាគម្រោងប្រចាំខែ</th><th rowspan="2">សរុបប្រចាំឆ្នាំ</th></tr><tr>${P.months.map(m=>`<th>${mName(m)}</th>`).join('')}</tr></thead><tbody>
+  ${cls.map((c,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td>${kd(num(c.female))}</td>${P.months.map(m=>`<td>${kd(num((P.data[c.id]||{})[m]))} គម្រោង</td>`).join('')}<td>${kd(projTotal(c.id))} គម្រោង</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុប ${kd(cls.length)} ថ្នាក់</td><td>${kd(cls.reduce((a,c)=>a+num(c.total),0))}</td><td>${kd(cls.reduce((a,c)=>a+num(c.female),0))}</td>${P.months.map(m=>`<td>${kd(cls.reduce((a,c)=>a+num((P.data[c.id]||{})[m]),0))} គម្រោង</td>`).join('')}<td>${kd(cls.reduce((a,c)=>a+projTotal(c.id),0))} គម្រោង</td></tr></tbody></table>`;
+  return h+repFoot()}
+function rep214b(){const cls=clsIn(S.proj.grades);
+  let h=rHead('២.១.៤',[`របាយការណ៍សរុបស្តីពី ៖ ការដាក់កិច្ចការជាគម្រោងដល់សិស្សថ្នាក់ទី${S.proj.grades.map(kdAlways).join(' ')}`,`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>តួនាទី</th><th>សិស្សសរុប</th><th>ស្រី</th><th>ចំនួនកិច្ចការជាគម្រោង</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${cls.map((c,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(c.teacher)}</td><td>${sx(c.tsex)}</td><td>គ្រូប្រចាំថ្នាក់ទី ${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td>${kd(num(c.female))}</td><td>${kd(projTotal(c.id))} គម្រោង</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប</td><td>${kd(cls.reduce((a,c)=>a+num(c.total),0))}</td><td>${kd(cls.reduce((a,c)=>a+num(c.female),0))}</td><td>${kd(cls.reduce((a,c)=>a+projTotal(c.id),0))} គម្រោង</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.1.5 --- */
+function rep215(m){const R=hwRows(m),T=sumRows(R,['ka','kc','ma','mc']);
+  let h=rHead('២.១.៥',['របាយការណ៍ស្តីពី ៖ ចំនួនកិច្ចការផ្ទះដាក់ឲ្យសិស្សធ្វើ ភាសាខ្មែរ និងគណិតវិទ្យា បានកែពីគ្រូ',`ប្រចាំខែ ${mName(m)} ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="3">ផ្នែកភាសាខ្មែរ</th><th colspan="3">ផ្នែកគណិតវិទ្យា</th></tr><tr><th>បានដាក់</th><th>បានកែ</th><th>ភាគរយកែ</th><th>បានដាក់</th><th>បានកែ</th><th>ភាគរយកែ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.ka)}</td><td>${kd(r.kc)}</td><td>${fp(pct(r.kc,r.ka))}</td><td>${kd(r.ma)}</td><td>${kd(r.mc)}</td><td>${fp(pct(r.mc,r.ma))}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុប = ${kd(R.length)} ថ្នាក់</td><td>${kd(T.ka)}</td><td>${kd(T.kc)}</td><td>${fp(pct(T.kc,T.ka))}</td><td>${kd(T.ma)}</td><td>${kd(T.mc)}</td><td>${fp(pct(T.mc,T.ma))}</td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.2.2 --- */
+function rep222(){const cls=sortedClasses(),yes=cls.filter(c=>(S.lp[c.id]||{}).ok!==false);
+  let h=rHead('២.២.២',['របាយការណ៍បូកសរុប ស្តីពីការរៀបចំកិច្ចតែងការបង្រៀនរបស់លោកគ្រូ អ្នកគ្រូ',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្នាក់</th><th>មានកិច្ចតែងការបង្រៀន<br>បួនមុខវិជ្ជាឡើងទៅ</th><th>ហត្ថលេខា</th></tr></thead><tbody>
+  ${cls.map((c,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(c.teacher)}</td><td>${sx(c.tsex)}</td><td>${esc(clsName(c))}</td><td>${(S.lp[c.id]||{}).ok!==false?'មាន':'គ្មាន'}</td><td style="height:28px"></td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប ${kd(cls.length)} នាក់ · មាន ${kd(yes.length)} នាក់</td><td>${fp(pct(yes.length,cls.length))}%</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.2.6 --- */
+function rep226(){const gs=[...new Set(S.ls.map(r=>+r.g))].sort();
+  let h=rHead('២.២.៦',['ផែនការបង្រៀនបំណិនជីវិតមូលដ្ឋាន',`ថ្នាក់ទី${gs.map(kdAlways).join(' ')} ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ប្រធានបទ</th><th colspan="3">ម៉ោង</th></tr><tr><th>ទ្រឹស្តី</th><th>អនុវត្ត</th><th>សរុប</th></tr></thead><tbody>`;
+  let T={th:0,pr:0};gs.forEach(g=>{const R=S.ls.filter(r=>+r.g===g);h+=`<tr><td class="l" colspan="4"><b>ថ្នាក់ទី${kdAlways(g)}</b></td></tr>`;
+    R.forEach(r=>{T.th+=num(r.th);T.pr+=num(r.pr);h+=`<tr><td class="l">${esc(r.topic)}</td><td>${kd(num(r.th))} ម៉ោង</td><td>${kd(num(r.pr))} ម៉ោង</td><td>${kd(num(r.th)+num(r.pr))} ម៉ោង</td></tr>`})});
+  h+=`<tr class="tot"><td>សរុប</td><td>${kd(T.th)} ម៉ោង</td><td>${kd(T.pr)} ម៉ោង</td><td>${kd(T.th+T.pr)} ម៉ោង</td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.2.7 --- */
+function rep227list(id){const lim=num(S.abs.limit),all=!id;
+  const L=(all?sortedClasses().flatMap(c=>(S.abs.list[c.id]||[]).map(s=>({...s,c}))):(S.abs.list[id]||[]).map(s=>({...s,c:byId(id)}))).filter(s=>num(s.n)>lim);
+  let h=rHead('២.២.៧',[`បញ្ជីរាយនាមសិស្ស អវត្តមានលើសពី ${kdAlways(lim)}ដង ក្នុង ១ឆ្នាំ`,`${all?'':'ថ្នាក់ទី'+clsName(byId(id))+' · '}ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th>${all?'<th>ថ្នាក់ទី</th>':''}<th>ចំនួនដងអវត្តមានគ្មានច្បាប់</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td>${all?`<td>${esc(clsName(s.c))}</td>`:''}<td>${kd(num(s.n))}</td><td>${esc(s.note)}</td></tr>`).join('')||`<tr><td colspan="${all?6:5}">មិនមាន</td></tr>`}</tbody></table>${stopLine(L)}`;
+  return h+(all?repFoot():rFoot('គ្រូបន្ទុកថ្នាក់',byId(id)?.teacher||''))}
+function rep227(){const lim=num(S.abs.limit);
+  let h=rHead('២.២.៧',[`ភាគរយសិស្ស អវត្តមានលើសពី ${kdAlways(lim)}ដង ក្នុង ១ឆ្នាំ`,`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="2">ចំនួនសិស្ស</th><th colspan="4">ចំនួនសិស្សអវត្តមានគ្មានច្បាប់លើសពី ${kdAlways(lim)}ដង</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ភាគរយ</th><th>ស្រី</th><th>ភាគរយ</th></tr></thead><tbody>`;
+  const row=(l,r,cl)=>`<tr class="${cl||''}"><td>${l[0]}</td><td>${l[1]}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.o)}</td><td>${fp(pct(r.o,r.t))}</td><td>${kd(r.oF)}</td><td>${fp(pct(r.oF,r.f))}</td><td></td></tr>`;
+  let i=0,all=[];gradesPresent().forEach(g=>{const R=clsOf(g).map(c=>({c,...absClass(c.id)}));all.push(...R);R.forEach(r=>{i++;h+=row([kd(i),esc(clsName(r.c))],r)});if(R.length>1)h+=row(['សរុប',`ថ្នាក់ទី${kd(g)}`],sumRows(R,['t','f','o','oF']),'tot')});
+  h+=row(['សរុបរួម',''],sumRows(all,['t','f','o','oF']),'tot')+'</tbody></table>';
+  return h+repFoot()}
+/* --- 2.3.2 / 2.3.4 --- */
+function rep232(){const cls=clsOf(1),R=cls.map(c=>({c,t:num(c.total),b:num((S.book1[c.id]||{}).b)})),T=sumRows(R,['t','b']);
+  let h=rHead('២.៣.២',['របាយការណ៍សិស្សថ្នាក់ទី១ ទទួលបានសៀវភៅអំណានថ្នាក់ដំបូង ភាគ១ ពីក្រសួងអប់រំ យុវជន និងកីឡា',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ថ្នាក់ទី</th><th>ចំនួនសិស្ស</th><th>ចំនួនសៀវភៅ</th><th>គិតជាភាគរយ</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.b)}</td><td>${fp(Math.min(100,pct(r.b,r.t)))}</td><td>${r.b>r.t?`លើស ${kd(r.b-r.t)}`:r.b<r.t?`ខ្វះ ${kd(r.t-r.b)}`:''}</td></tr>`).join('')}
+  <tr class="tot"><td>សរុប</td><td>${kd(T.t)}</td><td>${kd(T.b)}</td><td>${fp(Math.min(100,pct(T.b,T.t)))}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+function rep234kit(){const cls=clsOf(1),R=cls.map(c=>{const k=kitCounts(c);return {c,t:num(c.total),f:num(c.female),r:k.r,m:k.m}}),T=sumRows(R,['t','f','r','m']);
+  let h=rHead('២.៣.៤',['របាយការណ៍សរុបស្តីពី ៖ ចំនួនសិស្សដែលបានទិញកញ្ចប់សម្ភារៈអំណាន និងគណិតវិទ្យាថ្នាក់ដំបូង',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">សរុប</th><th rowspan="2">ស្រី</th><th colspan="4">បានទិញកញ្ចប់សម្ភារៈ</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>កញ្ចប់អំណាន</th><th>ភាគរយ</th><th>កញ្ចប់គណិតវិទ្យា</th><th>ភាគរយ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.r)}</td><td>${fp(pct(r.r,r.t))}</td><td>${kd(r.m)}</td><td>${fp(pct(r.m,r.t))}</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុប ${kd(R.length)} ថ្នាក់</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td><td>${kd(T.r)}</td><td>${fp(pct(T.r,T.t))}</td><td>${kd(T.m)}</td><td>${fp(pct(T.m,T.t))}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+function rep234tech(){const R=sortedClasses().map(c=>{const d=S.tech[c.id]||{};return {c,tv:num(d.tv),pj:num(d.pj)}}).filter(r=>r.tv||r.pj),T=sumRows(R,['tv','pj']);
+  let h=rHead('២.៣.៤',['របាយការណ៍ស្តីពី ៖ បន្ទប់រៀនដែលបានបំពាក់ឧបករណ៍បច្ចេកវិទ្យាបម្រើឲ្យការរៀន និងបង្រៀន',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="2">ប្រភេទសម្ភារៈបច្ចេកវិទ្យា</th><th rowspan="2">ផ្សេងៗ</th></tr><tr><th>ស្មាត TV</th><th>ម៉ាស៊ីនបញ្ចាំងស្លាយ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(r.c))}</td><td>${r.tv?kd(r.tv):''}</td><td>${r.pj?kd(r.pj):''}</td><td></td></tr>`).join('')||'<tr><td colspan="5">មិនមាន</td></tr>'}
+  <tr class="tot"><td colspan="2">សរុប ${kd(R.length)} បន្ទប់ / ${kd(S.classes.length)} (${fp(pct(R.length,S.classes.length))}%)</td><td>${kd(T.tv)}</td><td>${kd(T.pj)}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+const DEV=[['lap','កុំព្យូទ័រយួរដៃ'],['desk','កុំព្យូទ័រលើតុ'],['tab','ថេប្លេត'],['ph','ស្មាតហ្វូន']];
+function rep234dev(){const R=S.staff.map(s=>({s,...Object.fromEntries(DEV.map(([k])=>[k,num((S.dev[s.id]||{})[k])]))})),T=sumRows(R,DEV.map(d=>d[0]));
+  const has=R.filter(r=>DEV.some(([k])=>r[k])).length;
+  let h=rHead('២.៣.៤',['របាយការណ៍ស្តីពី ៖ ចំនួនគ្រូបង្រៀនដែលមានកុំព្យូទ័រយួរដៃ ឬលើតុ ឬថេប្លេត ឬស្មាតហ្វូន',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">គោត្តនាម + នាម</th><th rowspan="2">ភេទ</th><th rowspan="2">តួនាទី</th><th colspan="4">ប្រភេទសម្ភារៈបច្ចេកវិទ្យា</th><th rowspan="2">ផ្សេងៗ</th></tr><tr>${DEV.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.s.n)}</td><td>${sx(r.s.sex)}</td><td>${esc(r.s.pos)}</td>${DEV.map(([k])=>`<td>${kd(r[k])}</td>`).join('')}<td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប ${kd(R.length)} នាក់ · មានឧបករណ៍ ${kd(has)} នាក់ (${fp(pct(has,R.length))}%)</td>${DEV.map(([k])=>`<td>${kd(T[k])}</td>`).join('')}<td></td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.4.2 --- */
+function rep242(){const M=S.meet;
+  let h=rHead('២.៤.២',['ផែនការប្រចាំឆ្នាំស្តីពី',`ការជួបប្រជុំមាតាបិតា អ្នកអាណាព្យាបាល ដើម្បីពិនិត្យតាមដានការរៀនសូត្ររបស់សិស្ស ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr>${M.months.map(m=>`<th colspan="2">${mName(m)}</th>`).join('')}</tr><tr>${M.months.map(()=>'<th>ថ្ងៃទី</th><th>កម្រិតថ្នាក់</th>').join('')}</tr></thead><tbody>
+  ${['d1','d2'].map((k,j)=>`<tr>${M.months.map(m=>`<td>${kd(((M.data[m]||{})[k])||'')}</td><td>${esc(j?M.g2:M.g1)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return h+repFoot()}
+/* --- 2.5.1 --- */
+function tbRow(c){const d=S.tb.data[c.id]||{};return {c,t:num(c.total),f:num(c.female),...Object.fromEntries(SUBJ.map((s,k)=>['b'+k,num(d['b'+k])]))}}
+function rep251(){const keys=['t','f',...SUBJ.map((s,k)=>'b'+k)];
+  let h=rHead('២.៥.១',['តារាងបែងចែកសៀវភៅសិក្សាគោលតាមថ្នាក់',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="2">ចំនួនសិស្ស</th><th colspan="${SUBJ.length}">ចំនួនសៀវភៅបានទទួល</th><th rowspan="2">ភាគរយ<br>គ្របដណ្តប់</th><th rowspan="2">ហត្ថលេខា<br>គ្រូទទួលបន្ទុកថ្នាក់</th></tr><tr><th>សរុប</th><th>ស្រី</th>${SUBJ.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+  const cov=r=>{const used=SUBJ.map((s,k)=>r['b'+k]).filter(v=>v>0);return used.length?pct(Math.min(...used),r.t):0};
+  const row=(a,b,r,cl)=>`<tr class="${cl||''}"><td>${a}</td><td>${b}</td>${keys.map(k=>`<td>${r[k]?kd(r[k]):''}</td>`).join('')}<td>${fp(Math.min(100,cov(r)))}</td><td style="height:24px"></td></tr>`;
+  let i=0,all=[];gradesPresent().forEach(g=>{const R=clsOf(g).map(tbRow);all.push(...R);R.forEach(r=>{i++;h+=row(kd(i),esc(clsName(r.c)),r)});h+=row('សរុប','',sumRows(R,keys),'tot')});
+  h+=row('សរុបរួម','',sumRows(all,keys),'tot')+'</tbody></table>';
+  return h+rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter,{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:S.settings.director})}
+/* --- beginning-of-year test --- */
+function repBT(id){const c=byId(id);if(!c)return '';const M=S.btest.max[c.grade],L=S.btest.data[id]||[],st=btClass(id);
+  let h=rHead('',[`លទ្ធផលតេស្តដើមឆ្នាំសិក្សា ${yr()}`,`ថ្នាក់ទី${clsName(c)}${c.teacher?'  គ្រូបន្ទុកថ្នាក់ ៖ '+c.teacher:''}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម និងនាម</th><th>ភេទ</th><th>អំណាន<br>/${kd(M[0])}</th><th>សំណេរ<br>/${kd(M[1])}</th><th>ភាសាខ្មែរ %</th><th>និទ្ទេស</th><th>គណិត<br>/${kd(M[2])}</th><th>គណិត %</th><th>និទ្ទេស</th><th>សម្គាល់</th></tr></thead><tbody>
+  ${L.map((s,i)=>{const e=btEval(s,c.grade);return `<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td>${e.abs?'<td colspan="8">អវត្តមាន</td>':`<td>${kd(num(s.r))}</td><td>${kd(num(s.w))}</td><td>${fp(e.kp)}</td><td><b>${e.kg}</b></td><td>${kd(num(s.m))}</td><td>${fp(e.mp)}</td><td><b>${e.mg}</b></td><td>${e.slow?'រៀនយឺត':''}</td>`}</tr>`}).join('')}</tbody></table>
+  <div class="cnt">សិស្ស ${kd(st.t)} នាក់ ស្រី ${kd(st.f)} នាក់ · អវត្តមាន ${kd(st.abs)} · សិស្សរៀនយឺត (ក្រោម ${kd(S.btest.slowPct)}%) ${kd(st.slow)} នាក់ ស្រី ${kd(st.slowF)} នាក់</div>`;
+  return h+rFoot('គ្រូបន្ទុកថ្នាក់',c.teacher||'')}
+function repBTsum(){const R=gradesPresent().map(g=>{const o={g,t:0,f:0,s:0,sf:0,has:false};clsOf(g).forEach(c=>{if((S.btest.data[c.id]||[]).length){o.has=true;const b=btClass(c.id);o.t+=b.t;o.f+=b.f;o.s+=b.slow;o.sf+=b.slowF}});return o}).filter(r=>r.has),T=sumRows(R,['t','f','s','sf']);
+  let h=rHead('',[`ស្ថិតិសិស្សរៀនយឺត តាមលទ្ធផលតេស្តដើមឆ្នាំ ${yr()}`,`(ភាគរយភាសាខ្មែរ ឬគណិតវិទ្យា ក្រោម ${kdAlways(S.btest.slowPct)}%)`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">កម្រិតថ្នាក់</th><th colspan="2">សិស្សធ្វើតេស្ត</th><th colspan="4">សិស្សរៀនយឺត</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ភាគរយ</th><th>ស្រី</th><th>ភាគរយ</th></tr></thead><tbody>
+  ${[...R.map(r=>[`ថ្នាក់ទី${kd(r.g)}`,r,'']),['សរុប',T,'tot']].map(([l,r,cl])=>`<tr class="${cl}"><td>${l}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.s)}</td><td>${fp(pct(r.s,r.t))}</td><td>${kd(r.sf)}</td><td>${fp(pct(r.sf,r.f))}</td></tr>`).join('')}</tbody></table>`;
+  return h+repFoot()}
+/* --- 2.8.1 --- */
+function repLetter(L,title='លិខិតបង្គាប់ការ'){
+  let h=rHead(L.code,[title]);
+  h=h.replace('<div class="rp-code">',`<div style="margin:-2px 0 2px">${esc(L.no)}</div><div class="rp-code">`);
+  let n=0;h+=`<div class="lt">${paras(L.intro)}<ol>${L.members.map(m=>m.h?(n=0,`<li class="h">${esc(m.h)}</li>`):`<li><span>${kdAlways(++n)}.</span><span>${esc(m.p)}</span><span>${esc(m.n)}</span><span>${esc(m.pos)}</span><span>${esc(m.role)}</span></li>`).join('')}</ol>${paras(L.close)}</div>`;
+  return h+dirFoot()}
+function rep281plan(){const C=S.comp;
+  let h=rHead('២.៨.១',['ផែនការស្តីពី ៖ ការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យាប្រចាំខែ',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ថ្នាក់ទី</th><th colspan="${SYM.length}">ចំនួនការប្រកួតអំណាន និងគណិតវិទ្យា</th><th rowspan="2">សរុប</th></tr><tr>${SYM.map(m=>`<th>${mName(m)}</th>`).join('')}</tr></thead><tbody>
+  ${C.grades.map((g,i)=>`<tr><td>${kd(i+1)}</td><td>ទី${kdAlways(g)}</td>${SYM.map(m=>`<td class="chk">${C.months.includes(m)?'✓':''}</td>`).join('')}<td>${kd(C.months.length)} ដង</td></tr>`).join('')}</tbody></table>
+  <div class="cnt">សរុបចំនួនដងប្រកួតអំណាន = ${kd(C.months.length)} ដង និងគណិតវិទ្យា = ${kd(C.months.length)} ដង។</div><div class="cnt">បញ្ជាក់ ៖ ផែនការនេះអាចមានការប្រែប្រួលក្នុងករណីចាំបាច់។</div>`;
+  return h+dirFoot()}
+function rep281res(m){const cls=clsIn(S.comp.grades),R=(S.comp.res[m]||{});
+  let h=rHead('២.៨.១',[`លទ្ធផលប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យា ប្រចាំខែ ${mName(m)}`,`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ថ្នាក់ទី</th><th colspan="2">ឈ្មោះសិស្សប្រកួត (តំណាងថ្នាក់)</th><th colspan="2">ឈ្មោះសិស្សទទួលជ័យលាភី (កម្រិតថ្នាក់)</th></tr><tr><th>អំណាន</th><th>គណិតវិទ្យា</th><th>អំណាន</th><th>គណិតវិទ្យា</th></tr></thead><tbody>`;
+  S.comp.grades.forEach(g=>{const G=clsOf(g),W=R['g'+g]||{};G.forEach((c,k)=>{const d=R[c.id]||{};h+=`<tr><td>${esc(clsName(c))}</td><td class="l">${esc(d.r)}</td><td class="l">${esc(d.m)}</td>${k?'':`<td class="l" rowspan="${G.length}">${esc(W.r)}</td><td class="l" rowspan="${G.length}">${esc(W.m)}</td>`}</tr>`})});
+  h+='</tbody></table>';
+  return h+repFoot()}
+function rep281att(m){const L=S.comp.letter.members.filter(x=>!x.h);
+  let h=rHead('២.៨.១',['បញ្ជីវត្តមាន',`ស្តីពីការធ្វើតេស្តប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យាប្រចាំខែ ${mName(m)} ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>តួនាទី</th><th>ហត្ថលេខា</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((x,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(x.n)}</td><td>${/ស្រី|កញ្ញា|កុមារី/.test(x.p)?'ស្រី':'ប្រុស'}</td><td class="l">${esc(x.role)}</td><td style="height:28px"></td><td></td></tr>`).join('')}</tbody></table>`;
+  return h+dirFoot()}
+/* --- 2.8.2 --- */
+function rep282n(){const rows=[[1,2,3],[4,5,6]];
+  let h=rHead('២.៨.២',['ចំនួនក្លឹបសិក្សាបានបង្កើត ដើម្បីជួយសិស្សរៀនយឺត',`ឆ្នាំសិក្សា ${yr()}`],true);
+  const gC=g=>clsOf(g).length,gN=g=>clsOf(g).reduce((a,c)=>a+num(S.club.n[c.id]),0);let TC=0,TN=0;
+  h+='<table class="rt"><tbody>'+rows.map(gs=>{const sc=gs.reduce((a,g)=>a+gC(g),0),sn=gs.reduce((a,g)=>a+gN(g),0);TC+=sc;TN+=sn;
+    return `<tr>${gs.map(g=>`<th>ចំនួនថ្នាក់ទី${kdAlways(g)}</th><th>ចំនួនក្លឹប</th>`).join('')}<th>សរុបថ្នាក់</th><th>សរុបក្លឹប</th></tr><tr>${gs.map(g=>`<td>${kd(gC(g))}</td><td>${kd(gN(g))}</td>`).join('')}<td>${kd(sc)}</td><td>${kd(sn)}</td></tr>`}).join('')+
+    `<tr class="tot"><td colspan="6">សរុបរួម</td><td>${kd(TC)}</td><td>${kd(TN)}</td></tr></tbody></table>`;
+  return h+repFoot()}
+function rep282roster(i){const R=S.club.rosters[i];if(!R)return '';const c=byId(R.cls),L=R.members||[];
+  let h=rHead('២.៨.២',[`បញ្ជីឈ្មោះក្លឹបទី${kdAlways(R.no||i+1)} ជួយសិស្សរៀនយឺតថ្នាក់ទី${c?clsName(c):''}`,`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្ងៃខែឆ្នាំកំណើត</th><th>តួនាទី</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((s,k)=>`<tr><td>${kd(k+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td><td>${esc(kd(s.dob||''))}</td><td>${esc(s.role)}</td><td>${esc(s.type)}</td></tr>`).join('')}</tbody></table>${stopLine(L)}`;
+  const head=L.find(s=>s.role==='ប្រធាន');
+  return h+rFoot('ប្រធានក្លឹប',head?head.name:'',{a:'បានពិនិត្យត្រឹមត្រូវ',r:'គ្រូប្រចាំថ្នាក់',n:c?.teacher||''})}
+function rep282slow(mi){const m=SYM[mi],gs=S.club.slowGrades,R=gs.map(g=>({g,...slowCell(mi,g)})),T=sumRows(R,['st','sf','it','iF','nt','nf']);
+  let h=rHead('២.៨.២',[`របាយការណ៍ស្តីពី ការជួយសិស្សរៀនយឺត ប្រចាំខែ ${mName(m)}`,`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">កម្រិតថ្នាក់</th><th colspan="2">សិស្សរៀនយឺតត្រូវជួយក្នុងខែ</th><th colspan="3">លទ្ធផលរំលស់បានក្នុងខែនេះ</th><th colspan="2">ត្រូវជួយក្នុងខែបន្ទាប់</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>ភាគរយ</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td>ថ្នាក់ទី${kdAlways(r.g)}</td><td>${kd(r.st)}</td><td>${kd(r.sf)}</td><td>${kd(r.it)}</td><td>${kd(r.iF)}</td><td>${fp(pct(r.it,r.st))}</td><td>${kd(r.nt)}</td><td>${kd(r.nf)}</td></tr>`).join('')}
+  <tr class="tot"><td>សរុប</td><td>${kd(T.st)}</td><td>${kd(T.sf)}</td><td>${kd(T.it)}</td><td>${kd(T.iF)}</td><td>${fp(pct(T.it,T.st))}</td><td>${kd(T.nt)}</td><td>${kd(T.nf)}</td></tr></tbody></table>`;
+  return h+rFoot('នាយកសាលា',S.settings.director,{a:'បានឃើញ និងឯកភាព',r:'ប្រធានគណៈកម្មការគ្រប់គ្រងសាលារៀន',n:S.settings.sscChair})}
+/* --- 2.9 --- */
+function rep291(){const m=S.med,{rows,T}=medTotals();
+  let h=rHead('២.៩.១',['របាយការណ៍ស្ដីពី ៖ ការធ្វើសមាធិ',`ឆ្នាំសិក្សា ${yr()}`]);
+  const t=String(m.text||'').split('\n').filter(x=>x.trim());
+  h+=`<div class="lt">${m.date?`<p>${esc(m.date)} ${fill(t[0]||'')}</p>`:paras(t[0]||'')}<p>ដោយមានសមាសភាពចូលរួមខាងក្រោម ៖</p>
+  <table class="rt" style="width:80%;margin-inline:auto"><thead><tr><th>ល.រ</th><th>អ្នកចូលរួម</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.l)}</td><td>${kd(r.t)} ${r.unit||'នាក់'}</td><td>${r.nof?'':kd(r.f)+' នាក់'}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">សរុបអ្នកចូលរួម (មិនរាប់ព្រះសង្ឃ)</td><td>${kd(T.t)} នាក់</td><td>${kd(T.f)} នាក់</td></tr></tbody></table>${t.slice(1).map(x=>`<p>${fill(x)}</p>`).join('')}</div>`;
+  return h+repFoot()}
+function rep292(){
+  let h=rHead('២.៩.២',['ផែនការនិមន្តព្រះសង្ឃសម្តែងធម៌ទេសនា អប់រំសិស្សានុសិស្ស',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកចូលរួមស្តាប់</th><th>ប្រធានបទ</th><th>អ្នកសម្តែងធម៌ទេសនា</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${S.dham.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(kd(r.d))}</td><td class="l">${esc(r.a)}</td><td class="l">${esc(r.t)}</td><td>${esc(r.s)}</td><td>${esc(r.o)}</td></tr>`).join('')}</tbody></table>`;
+  return h+repFoot()}
+
+/* ================= ADDITIONS (batch 2) ================= */
+const HRS={ls:'ការបង្រៀនបំណិនជីវិតមូលដ្ឋាន',art:'ការបង្រៀនមុខវិជ្ជាអប់រំសិល្បៈ',fl:'ការបង្រៀនភាសាបរទេស'};
+const TM=['ភាសាខ្មែរ','គណិតវិទ្យា','សិក្សាសង្គម','វិទ្យាសាស្ត្រ'];
+const CC_TASKS=['រៀបចំកង់','បោសសម្អាតថ្នាក់','ថែទាំបង្គន់','សម្អាតទីធ្លា','ថែទាំសួនច្បារ','សម្អាត ប.ល/ទី.ការ'];
+const MORAL=['ណែនាំរស់នៅស្អាត','ណែនាំឲ្យចេះសុភាព','ណែនាំឲ្យចេះមានរបៀប','ណែនាំឲ្យគោរពពេលវេលា','អប់រំឲ្យធ្វើសមាធិ'];
+const MORAL_NOTES='គ្រូប្រចាំថ្នាក់នីមួយៗបញ្ជ្រាបសមាសភាពទាំង៥ របស់ចរិយាធម៌ នៅគ្រប់ម៉ោងសិក្សា។\nនាយក នាយករង និងគ្រូទទួលខុសត្រូវសេវាចេញចូលប្រចាំថ្ងៃ តែងផ្តល់ដំបូន្មានដល់សិស្សនៅដងទង់ជាតិ។\nគ្រូតាមថ្នាក់បានតាមដានពិនិត្យសកម្មភាពថ្នាក់រៀងៗខ្លួន។';
+function fresh2(){return {
+  kitApply:{r:{grades:[1],done:{},reason:''},m:{grades:[1,2,3],done:{},reason:''}},
+  hrs:{months:8,grades:[4,5,6],data:{ls:{},art:{},fl:{}}},thu:[],
+  book2:{},kitList:{},tm:{},
+  compR:{},compM:{max:10},
+  cc:{grades:[4,5,6],tasks:[...CC_TASKS],plan:[],rep:{}},
+  visit:[],medPlan:[],moral:{rows:[],resp:'នាយក នាយករង គ្រូ និងសិស្ស',notes:MORAL_NOTES}}}
+
+/* helpers */
+const wkCount=r=>Object.values(r.wk||{}).filter(Boolean).length;
+const teacherTitle=c=>sexF(c.tsex)?'អ្នកគ្រូ':'លោកគ្រូ';
+function thursdays(){const y0=num((String(S.settings.year).match(/[\d០-៩]{4}/)||[''])[0])||today().y;
+  return SYM.slice(0,9).map(m=>{const y=m>=10?y0:y0+1,d=[];for(let x=1;x<=31;x++){const t=new Date(y,m,x);if(t.getMonth()!==m)break;if(t.getDay()===4)d.push(x)}
+    return {m:mName(m),w1:d[0]||'',w2:d[1]||'',w3:d[2]||'',w4:d[4]||d[3]||'',note:''}})}
+function kitCounts(c){const L=S.kitList[c.id]||[];if(L.length)return {r:L.filter(s=>s.r).length,m:L.filter(s=>s.m).length,auto:true};const d=S.kit[c.id]||{};return {r:num(d.r),m:num(d.m),auto:false}}
+const readOk=s=>Math.max(0,num(s.words)-num(s.wrong)-num(s.skip));
+function weekGridEd(path,ownResp){const L=getP(path)||[];
+  return `<div class="scroll"><table class="ed wk"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">សកម្មភាព</th>${SYM.map(m=>`<th colspan="4">${mName(m)}</th>`).join('')}${ownResp?'<th rowspan="2">អ្នកទទួលខុសត្រូវ</th>':''}<th rowspan="2">ដង</th><th rowspan="2"></th></tr><tr>${SYM.map(()=>[1,2,3,4].map(w=>`<th>${w}</th>`).join('')).join('')}</tr></thead><tbody>
+  ${L.map((r,i)=>`<tr><td>${i+1}</td><td style="min-width:200px">${inp(`${path}.${i}.t`,'nm')}<button class="btn s o" style="margin-top:3px" data-act="wkall" data-p="${path}.${i}">ធីក/ដោះ ទាំងអស់</button></td>${SYM.map(m=>[0,1,2,3].map(w=>`<td><input type="checkbox" data-b="${path}.${i}.wk.${m}_${w}" ${r.wk&&r.wk[m+'_'+w]?'checked':''}></td>`).join('')).join('')}${ownResp?`<td>${inp(`${path}.${i}.resp`)}</td>`:''}<td class="c" data-c="wk${i}"></td><td><button class="x" data-act="delrow" data-p="${path}" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" data-act="addrow" data-p="${path}" data-tpl='{"t":"","wk":{},"resp":""}'>+ បន្ថែមសកម្មភាព</button></div>`}
+function repWeek(code,titles,rows,resp,notes){
+  let h=rHead(code,titles,true);
+  h+=`<table class="rt tiny"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">សកម្មភាព</th>${SYM.map(m=>`<th colspan="4">${mName(m)}</th>`).join('')}<th rowspan="2">ចំនួន<br>ដង</th><th rowspan="2">អ្នកទទួល<br>ខុសត្រូវ</th></tr><tr>${SYM.map(()=>'<th>១</th><th>២</th><th>៣</th><th>៤</th>').join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.t)}</td>${SYM.map(m=>[0,1,2,3].map(w=>`<td class="chk">${r.wk&&r.wk[m+'_'+w]?'✓':''}</td>`).join('')).join('')}<td>${kd(wkCount(r))}</td>${resp?(i?'':`<td rowspan="${rows.length}">${esc(resp)}</td>`):`<td>${esc(r.resp)}</td>`}</tr>`).join('')}</tbody></table>${notes?`<div class="lt">${paras(notes)}</div>`:''}`;
+  return h+repFoot()}
+
+/* --- 2.1.1 / 2.1.2 --- */
+function rep21k(k){const A=S.kitApply[k],cls=clsIn(A.grades),nm=k==='r'?'អំណាន':'គណិតវិទ្យា',code=k==='r'?'២.១.១':'២.១.២';
+  const done=cls.filter(c=>A.done[c.id]!==false),p=pct(done.length,cls.length),gs=A.grades.map(Number).sort();
+  let h=rHead(code,['របាយការណ៍ស្តីពី',`គ្រូបង្រៀនថ្នាក់ទី${gs.map(kdAlways).join(' ')} អនុវត្តកញ្ចប់សម្ភារៈ${nm}ថ្នាក់ដំបូង`,`ឆ្នាំសិក្សា ${yr()}`]);
+  const part=gs.map(g=>{const G=clsOf(g);return `ថ្នាក់ទី${kd(g)} ចំនួន ${kd(G.length)}ថ្នាក់ មានសិស្សសរុបចំនួន ${kd(G.reduce((a,c)=>a+num(c.total),0))}នាក់ ក្នុងនោះស្រីចំនួន ${kd(G.reduce((a,c)=>a+num(c.female),0))}នាក់`});
+  h+=`<div class="lt"><p>${esc(S.settings.school)} មាន${part.join(', ')}។</p>
+  <table class="rt"><thead><tr><th>ល.រ</th><th>ថ្នាក់ទី</th><th>សិស្សសរុប</th><th>ស្រី</th><th>គ្រូបង្រៀន</th><th>អនុវត្តបញ្ចប់កញ្ចប់សម្ភារៈ${nm}</th></tr></thead><tbody>
+  ${cls.map((c,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(clsName(c))}</td><td>${kd(num(c.total))}</td><td>${kd(num(c.female))}</td><td class="l">${teacherTitle(c)} ${esc(c.teacher)}</td><td>${A.done[c.id]!==false?'បានបញ្ចប់':'មិនទាន់បញ្ចប់'}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="5">សរុប ${kd(cls.length)} ថ្នាក់ · បានបញ្ចប់ ${kd(done.length)} ថ្នាក់</td><td>${fp(p)}%</td></tr></tbody></table>
+  <p>ជាលទ្ធផល លោកគ្រូ អ្នកគ្រូថ្នាក់ទី${gs.map(kdAlways).join(' ')} ${done.length===cls.length?`បានអនុវត្តបញ្ចប់កញ្ចប់សម្ភារៈ${nm}ទាំងអស់គ្នា`:done.length?`បានអនុវត្តបញ្ចប់កញ្ចប់សម្ភារៈ${nm}ចំនួន ${kd(done.length)} ថ្នាក់ ក្នុងចំណោម ${kd(cls.length)} ថ្នាក់`:`ពុំទាន់បានអនុវត្តបញ្ចប់កញ្ចប់សម្ភារៈ${nm}នៅឡើយទេ`} ស្មើនឹង ${fp(p)}%។${A.reason?' '+fill(A.reason):''}</p></div>`;
+  return h+repFoot()}
+/* --- 2.2.5 --- */
+function rep225(k){const cls=clsIn(S.hrs.grades),mo=num(S.hrs.months),R=cls.map(c=>({c,h:num((S.hrs.data[k]||{})[c.id])})),T=sumRows(R,['h']);
+  let h=rHead('២.២.៥',[`របាយការណ៍បូកសរុបស្តីពី ${HRS[k]}`,`ពីថ្នាក់ទី${kdAlways(Math.min(...S.hrs.grades))} ដល់ទី${kdAlways(Math.max(...S.hrs.grades))} ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម - នាម</th><th>ភេទ</th><th>តួនាទី</th><th>ចំនួនម៉ោង/ខែ</th><th>ចំនួនម៉ោង/ឆ្នាំ<br>(${kd(mo)} ខែ)</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.c.teacher)}</td><td>${sx(r.c.tsex)}</td><td>គ្រូប្រចាំថ្នាក់ទី ${esc(clsName(r.c))}</td><td>${kd(r.h)}</td><td>${kd(r.h*mo)}</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប</td><td>${kd(T.h)}</td><td>${kd(T.h*mo)}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+function rep225t(){
+  let h=rHead('២.២.៥',['កាលវិភាគបង្រៀនថ្ងៃព្រហស្បតិ៍',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ខែ</th><th>សប្តាហ៍ទី១<br>បង្រៀនថ្ងៃទី</th><th>សប្តាហ៍ទី២<br>បង្រៀនថ្ងៃទី</th><th>សប្តាហ៍ទី៣<br>បង្រៀនថ្ងៃទី</th><th>សប្តាហ៍ទី៤ ឬទី៥<br>ប្រជុំបច្ចេកទេស</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${S.thu.map(r=>`<tr><td>${esc(r.m)}</td>${['w1','w2','w3','w4'].map(k=>`<td>${esc(kd(r[k]??''))}</td>`).join('')}<td>${esc(r.note)}</td></tr>`).join('')}</tbody></table>`;
+  return h+repFoot()}
+/* --- 2.3.2 extra / 2.3.3 --- */
+function rep232b(){const cls=clsOf(1),R=cls.map(c=>({c,t:num(c.total),b:num((S.book2[c.id]||{}).b)})),T=sumRows(R,['t','b']);
+  let h=rHead('២.៣.២',['របាយការណ៍សិស្សថ្នាក់ទី១ ដែលមាតាបិតា អ្នកអាណាព្យាបាលទិញសៀវភៅអំណានថ្នាក់ដំបូង ភាគ២ ឲ្យ',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ថ្នាក់ទី</th><th>ចំនួនសិស្ស</th><th>ចំនួនសៀវភៅ</th><th>គិតជាភាគរយ</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.b)}</td><td>${fp(Math.min(100,pct(r.b,r.t)))}</td><td>${r.b>r.t?`លើស ${kd(r.b-r.t)}`:r.b<r.t?`ខ្វះ ${kd(r.t-r.b)}`:''}</td></tr>`).join('')}
+  <tr class="tot"><td>សរុប</td><td>${kd(T.t)}</td><td>${kd(T.b)}</td><td>${fp(Math.min(100,pct(T.b,T.t)))}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+function repKitList(id){const c=byId(id);if(!c)return '';const L=S.kitList[id]||[],k=kitCounts(c);
+  let h=rHead('២.៣.២',['បញ្ជីឈ្មោះសិស្សថ្នាក់ទី១ មានកញ្ចប់សម្ភារៈអំណាន និងគណិតវិទ្យាថ្នាក់ដំបូង ដែលមាតាបិតាទិញឲ្យ',`ថ្នាក់ទី${clsName(c)} · ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>កញ្ចប់អំណាន</th><th>កញ្ចប់គណិតវិទ្យា</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td><td class="chk">${s.r?'✓':''}</td><td class="chk">${s.m?'✓':''}</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">សរុប ${kd(L.length)} នាក់</td><td>${kd(k.r)} (${fp(pct(k.r,L.length))}%)</td><td>${kd(k.m)} (${fp(pct(k.m,L.length))}%)</td><td></td></tr></tbody></table>${stopLine(L)}`;
+  return h+rFoot('គ្រូបន្ទុកថ្នាក់',c.teacher||'')}
+function tmRow(c){const d=S.tm[c.id]||{},o={c};TM.forEach((s,k)=>o['t'+k]=num(d['t'+k]));o.sum=TM.reduce((a,s,k)=>a+o['t'+k],0);return o}
+function rep233(id){
+  if(id){const c=byId(id),r=tmRow(c);
+    let h=rHead('២.៣.៣',['របាយការណ៍ស្តីពី គ្រូបង្រៀនម្នាក់ៗបានផលិតសម្ភារៈឧបទេស និងប្រើប្រាស់ ហើយបានរក្សាទុកសម្រាប់ប្រើប្រាស់នៅឆ្នាំសិក្សាបន្ទាប់',`ថ្នាក់ទី${clsName(c)} · ឆ្នាំសិក្សា ${yr()}`]);
+    h+=`<table class="rt"><thead><tr>${TM.map(s=>`<th>${s}</th>`).join('')}<th>សរុប</th></tr></thead><tbody><tr>${TM.map((s,k)=>`<td>${kd(r['t'+k])}</td>`).join('')}<td><b>${kd(r.sum)}</b></td></tr></tbody></table>`;
+    return h+rFoot('គ្រូប្រចាំថ្នាក់',c.teacher||'')}
+  const R=sortedClasses().map(tmRow),T=sumRows(R,[...TM.map((s,k)=>'t'+k),'sum']);
+  let h=rHead('២.៣.៣',['របាយការណ៍បូកសរុបចំនួនសម្ភារៈឧបទេសបានផលិត និងប្រើប្រាស់ ហើយបានរក្សាទុក','សម្រាប់ប្រើប្រាស់នៅឆ្នាំសិក្សាបន្ទាប់',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្នាក់ទី</th>${TM.map(s=>`<th>${s}</th>`).join('')}<th>សរុប</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.c.teacher)}</td><td>${sx(r.c.tsex)}</td><td>${esc(clsName(r.c))}</td>${TM.map((s,k)=>`<td>${kd(r['t'+k])}</td>`).join('')}<td>${kd(r.sum)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប</td>${TM.map((s,k)=>`<td>${kd(T['t'+k])}</td>`).join('')}<td>${kd(T.sum)}</td></tr></tbody></table>`;
+  return h+repFoot()}
+/* --- 2.8.1 competitor lists --- */
+function repCompR(g){const D=S.compR[g]||{},L=(D.list||[]).map(s=>({...s,ok:readOk(s)})),rank=[...L].sort((a,b)=>b.ok-a.ok);
+  let h=rHead('២.៨.១',['បញ្ជីរាយនាមសិស្សប្រកួតប្រជែងផ្នែកអំណាន',`ថ្នាក់ទី${kdAlways(g)} · ${D.date||'ថ្ងៃទី.......ខែ.......ឆ្នាំ.......'}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្នាក់ទី</th><th>ខុសពាក្យ</th><th>រំលងពាក្យ</th><th>ស្ទួនពាក្យ</th><th>អស់ម៉ោង</th><th>ចំនួនពាក្យ</th><th>ពាក្យត្រូវ</th><th>ចំណាត់ថ្នាក់</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td><td>${esc(clsName(byId(s.cls)))}</td><td>${kd(num(s.wrong))}</td><td>${kd(num(s.skip))}</td><td>${kd(num(s.rep))}</td><td>${esc(kd(s.time||''))}</td><td>${kd(num(s.words))}</td><td><b>${kd(s.ok)}</b></td><td>${kd(rank.findIndex(x=>x.ok===s.ok)+1)}</td></tr>`).join('')}</tbody></table>${stopLine(L)}`;
+  return h+rFoot('អនុរក្ស','')}
+function repCompM(g){const D=S.compM[g]||{},mx=num(S.compM.max)||10,L=D.list||[],sc=L.map(s=>num(s.score));
+  let h=rHead('២.៨.១',['បញ្ជីរាយនាមសិស្សប្រកួតប្រជែងផ្នែកគណិតវិទ្យា',`ថ្នាក់ទី${kdAlways(g)} · ${D.date||'ថ្ងៃទី.......ខែ.......ឆ្នាំ.......'}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>គោត្តនាម + នាម</th><th>ភេទ</th><th>ថ្នាក់ទី</th><th>ពិន្ទុសរុប /${kd(mx)}</th><th>និទ្ទេស</th><th>ចំណាត់ថ្នាក់</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(s.name)}</td><td>${sx(s.sex)}</td><td>${esc(clsName(byId(s.cls)))}</td><td>${kd(num(s.score))}</td><td><b>${blank(s.score)?'':letter(pct(num(s.score),mx))}</b></td><td>${kd(sc.filter(v=>v>num(s.score)).length+1)}</td><td>${esc(s.note)}</td></tr>`).join('')}</tbody></table>${stopLine(L)}`;
+  return h+rFoot('អនុរក្ស','')}
+/* --- 2.8.2 child council --- */
+function repCCplan(){return repWeek('២.៨.២',['ផែនការស្តីពី ការប្រជុំក្រុមប្រឹក្សាកុមារ',`ឆ្នាំសិក្សា ${yr()}`],S.cc.plan,'')}
+function repCCrep(){const cls=clsIn(S.cc.grades),T=S.cc.tasks;
+  let h=rHead('២.៨.២',['របាយការណ៍ក្រុមប្រឹក្សាកុមារ ចំនួនក្លឹបកុមារ និងសកម្មភាពជួយការងារសាលា',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ថ្នាក់ទី</th><th rowspan="2">ចំនួនសាខាកុមារ</th><th rowspan="2">ចំនួនសិស្ស</th><th rowspan="2">ចំនួនក្លឹប</th><th rowspan="2">មិត្តជួយមិត្ត</th><th colspan="${T.length}">សកម្មភាពជួយសាលារបស់អនុសាខានៃសាខានីមួយៗតាមថ្ងៃរៀន</th><th rowspan="2">អ្នកទទួលខុសត្រូវ</th></tr><tr>${T.map((t,i)=>`<th>អនុសាខា${kdAlways(i+1)}</th>`).join('')}</tr></thead><tbody>
+  ${cls.map(c=>{const d=S.cc.rep[c.id]||{};return `<tr><td>${esc(clsName(c))}</td><td>${kd(num(d.br||1))} សាខា</td><td>${kd(num(c.total))}</td><td>${kd(num(d.clubs??S.club.n[c.id]??''))}</td><td>${esc(kd(d.peer??''))}</td>${T.map(t=>`<td>${esc(t)}</td>`).join('')}<td>${esc(d.resp||'ប្រធានសាខា')}</td></tr>`}).join('')}
+  <tr class="tot"><td>សរុប</td><td>${kd(cls.reduce((a,c)=>a+num((S.cc.rep[c.id]||{}).br||1),0))} សាខា</td><td>${kd(cls.reduce((a,c)=>a+num(c.total),0))}</td><td>${kd(cls.reduce((a,c)=>a+num((S.cc.rep[c.id]||{}).clubs??S.club.n[c.id]),0))}</td><td>${kd(cls.reduce((a,c)=>a+num((S.cc.rep[c.id]||{}).peer),0))}</td><td colspan="${T.length+1}"></td></tr></tbody></table>`;
+  return h+rFoot('អ្នកធ្វើរបាយការណ៍',S.settings.reporter)}
+/* --- 2.8.3 study visits --- */
+function repVisit(id){const c=id&&byId(id),L=S.visit.filter(v=>id?v.cls===id:true);
+  let h=rHead('២.៨.៣',[c?'ផែនការស្ដីពីកម្មវិធីទស្សនកិច្ចសិក្សារបស់ថ្នាក់រៀន':'ផែនការរួមស្ដីពីកម្មវិធីទស្សនកិច្ចសិក្សារបស់សាលារៀន',`${c?'ថ្នាក់ទី'+clsName(c)+' · ':''}ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកចូលរួម</th><th>មធ្យោបាយធ្វើដំណើរ</th><th>ទីកន្លែងទស្សនកិច្ច</th>${c?'':'<th>ថ្នាក់</th>'}<th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${L.map((v,i)=>{const vc=byId(v.cls);return `<tr><td>${kd(i+1)}</td><td>${esc(v.m)}</td><td class="l">${esc(c?(v.who||`លោកគ្រូ និងសិស្សានុសិស្សថ្នាក់ទី${clsName(vc)}`):(v.who||'នាយក នាយករង លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស'))}</td><td>${esc(v.how)}</td><td>${esc(v.place)}</td>${c?'':`<td>${vc?esc(clsName(vc)):'ទាំងសាលា'}</td>`}<td>${esc(v.note)}</td></tr>`}).join('')||`<tr><td colspan="7">មិនមាន</td></tr>`}</tbody></table>`;
+  return h+rFoot('អ្នកធ្វើតារាង',S.settings.reporter,{a:'បានឃើញ និងឯកភាព',r:'នាយកសាលា',n:S.settings.director})}
+/* --- 2.9.1 plans --- */
+function repMedPlan(){
+  let h=rHead('២.៩.១',['ផែនការសកម្មភាពដឹកនាំសិស្សធ្វើសមាធិ (រយៈពេល ១០ នាទី)',`ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<table class="rt"><thead><tr><th>ល.រ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកចូលរួមធ្វើសមាធិ</th><th>អ្នកទទួលខុសត្រូវ</th><th>អ្នកសម្របសម្រួល</th><th>ផ្សេងៗ</th></tr></thead><tbody>
+  ${S.medPlan.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(kd(r.d))}</td><td>${esc(r.who)}</td><td>${esc(r.resp)}</td><td>${esc(r.fac)}</td><td>${esc(r.o)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="6">សរុប ${kd(S.medPlan.length)} ដង</td></tr></tbody></table>`;
+  return h+repFoot()}
+function repMoral(){return repWeek('២.៩.១',['ផែនការសកម្មភាព អប់រំចរិយាធម៌ (ស្អាត សុភាព របៀប ទៀងពេល និងសមាធិ)',`ឆ្នាំសិក្សា ${yr()}`],S.moral.rows,S.moral.resp,S.moral.notes)}
+
+
+/* ================= preview / print / export ================= */
+function previewBox(label){return `<div class="pv-wrap"><div class="pv-bar"><span>${esc(label||'មើលរបាយការណ៍មុនបោះពុម្ព (A4)')}</span>
+<button class="btn s" data-act="print">🖨 បោះពុម្ព / PDF</button><button class="btn s g" data-act="xls">Excel</button><button class="btn s o" data-act="doc">Word</button><button class="btn s o" data-act="copy">ចម្លងតារាង</button></div><div id="pv"></div></div>`}
+let currentReports=()=>[];
+function doPrint(){const reps=currentReports();if(!reps.length)return;const pa=document.getElementById('printArea');pa.innerHTML=reps.join('');
+  const land=pa.querySelector('.paper.land');let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.append(st)}
+  st.textContent=`@media print{@page{size:A4 ${land?'landscape':'portrait'};margin:0}.paper{padding:12mm 12mm}}`;
+  if(inFrame)toast('ប្រសិនបើផ្ទាំងបោះពុម្ពមិនបើក — សូមទាញយកឯកសារ HTML ហើយបើកក្នុង Chrome');try{window.print()}catch(e){}}
+function download(name,mime,text){if(inFrame){toast('ទំព័រមើលនេះមិនអនុញ្ញាតឲ្យទាញយកទេ — សូមប្រើ «ចម្លងតារាង» ឬបើកឯកសារ HTML');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:mime}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function officeDoc(kind){const reps=currentReports().join('<br style="page-break-before:always">');
+  const css=`body{font-family:'Khmer OS Battambang';font-size:11pt}.rp-k,.rp-k2,.rp-t,.rp-left,.r,.nm{font-family:'Khmer OS Muol Light';text-align:center}.rp-left{text-align:left}table{border-collapse:collapse}td,th{border:.5pt solid #000;padding:2px 4px;text-align:center;font-family:'Khmer OS Battambang';font-size:10.5pt}.sig{text-align:right}`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:${kind}" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>${css}</style></head><body>${reps}</body></html>`;
+  const title=(document.querySelector('#app h2')?.textContent||'report').replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+  download(title+(kind==='excel'?'.xls':'.doc'),kind==='excel'?'application/vnd.ms-excel':'application/msword',html)}
+async function copyTables(){const d=document.createElement('div');d.innerHTML=currentReports().join('');
+  const out=[...d.querySelectorAll('table.rt')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join('\t')).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(out);toast('បានចម្លងតារាង — បិទភ្ជាប់ (Ctrl+V) ក្នុង Excel')}catch(e){toast('មិនអាចចម្លងបាន')}}
+
+/* ================= UI helpers ================= */
+const inp=(path,cls='',type='text',extra='')=>`<input class="${cls}" data-b="${path}" type="${type}" value="${esc(getP(path)??'')}" ${type==='number'?'inputmode="decimal"':''} ${extra}>`;
+const fld=(lbl,path,type='text',extra='')=>`<label class="f">${lbl}${inp(path,'',type,extra)}</label>`;
+const sexSel=path=>`<select data-b="${path}"><option value="ប្រុស">ប្រុស</option><option value="ស្រី" ${sexF(getP(path))?'selected':''}>ស្រី</option></select>`;
+const chk=(path,lbl='')=>`<label><input type="checkbox" data-b="${path}" ${getP(path)?'checked':''}> ${lbl}</label>`;
+const ta=(path,lbl,h=110)=>`<label class="f">${lbl}<textarea data-b="${path}" style="min-height:${h}px">${esc(getP(path)??'')}</textarea></label>`;
+const needClasses=()=>S.classes.length?'':`<div class="note warn">មិនទាន់មានបញ្ជីថ្នាក់។ សូមចូល <a href="#setup">ព័ត៌មានសាលា & ថ្នាក់</a> ឬ <a href="#data">ផ្ទុកទិន្នន័យគំរូ</a>។</div>`;
+const sub=(page,list)=>{const cur=S.ui.sub[page]||list[0][0];return {cur,html:`<div class="tabs2">${list.map(([k,l])=>`<button data-sub="${page}:${k}" class="${k===cur?'on':''}">${l}</button>`).join('')}</div>`}};
+const monSel=(key,list=SYM)=>`<label class="f">ខែ<select data-ui="${key}">${list.map(m=>`<option value="${m}" ${+S.ui[key]===m?'selected':''}>${mName(m)}</option>`).join('')}</select></label>`;
+const gradeChecks=path=>`<div class="row">${[1,2,3,4,5,6].map(g=>`<label><input type="checkbox" data-arr="${path}" value="${g}" ${getP(path).map(Number).includes(g)?'checked':''}> ទី${kdAlways(g)}</label>`).join('')}</div>`;
+const monthChecks=path=>`<div class="row">${SYM.map(m=>`<label><input type="checkbox" data-arr="${path}" value="${m}" ${getP(path).map(Number).includes(m)?'checked':''}> ${mName(m)}</label>`).join('')}</div>`;
+/* generic list editor: cols = [key,label,kind,opts] */
+function listEd(path,cols,tpl){const L=getP(path)||[];
+  return `<div class="scroll"><table class="ed"><thead><tr><th>ល.រ</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+  ${L.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(([k,l,kind,o])=>{const p=`${path}.${i}.${k}`;
+    if(kind==='sex')return `<td>${sexSel(p)}</td>`;if(kind==='num')return `<td>${inp(p,'n','number')}</td>`;
+    if(kind==='sel')return `<td><select data-b="${p}">${o.map(x=>`<option ${x===r[k]?'selected':''}>${x}</option>`).join('')}</select></td>`;
+    if(kind==='grade')return `<td><select data-b="${p}" data-n="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+r[k]===g?'selected':''}>ទី${kdAlways(g)}</option>`).join('')}</select></td>`;
+    if(kind==='calc')return `<td class="c" data-c="${o}${i}"></td>`;
+    if(kind==='date')return `<td>${inp(p,'','date')}</td>`;
+    if(kind==='chk')return `<td><input type="checkbox" data-b="${p}" ${r[k]?'checked':''}></td>`;
+    if(kind==='cls')return `<td><select data-b="${p}"><option value="">—</option>${clsOptions(r[k],o)}</select></td>`;
+    return `<td>${inp(p,kind==='wide'?'nm':'')}</td>`}).join('')}<td><button class="x" data-act="delrow" data-p="${path}" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" data-act="addrow" data-p="${path}" data-tpl='${esc(JSON.stringify(tpl))}'>+ បន្ថែមជួរ</button></div>`}
+
+/* ================= views ================= */
+const V={};
+const NAV=[['home','','ផ្ទាំងដើម'],['setup','','ព័ត៌មានសាលា'],['s21','២.១','គម្រោង & កិច្ចការផ្ទះ'],['s22','២.២','កិច្ចតែងការ · បំណិនជីវិត · អវត្តមាន'],
+  ['s23','២.៣','សៀវភៅ & សម្ភារៈ'],['s24','២.៤-២.៥','ជួបមាតាបិតា · សៀវភៅគោល'],['btest','២.៨','តេស្តដើមឆ្នាំ'],['s281','២.៨.១','ប្រកួតអំណាន & គណិត'],['s282','២.៨.២','ក្លឹប & សិស្សរៀនយឺត'],['s283','២.៨.៣','ទស្សនកិច្ចសិក្សា'],['trn','','វគ្គ & សិក្ខាសាលា'],['s29','២.៩','សមាធិ & ធម៌ទេសនា'],['data','','ទិន្នន័យ']];
+let view='home';
+function nav(){document.getElementById('nav').innerHTML=NAV.map(([k,c,t])=>`<a href="#${k}" class="${k===view?'on':''}">${c?`<b>${c}</b>`:''}${t}</a>`).join('');
+  document.getElementById('hdrSchool').innerHTML=`${esc(S.settings.school)}<br>ឆ្នាំសិក្សា ${esc(S.settings.year)}`}
+function render(){const v=V[view]||V.home;currentReports=()=>[];document.getElementById('app').innerHTML=v.html();nav();refresh()}
+function refresh(){const v=V[view]||V.home;v.calc&&v.calc();const r=currentReports();const pv=document.getElementById('pv');if(pv)pv.innerHTML=r.join('')}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'home';render();window.scrollTo(0,0)}
+const setC=(k,v)=>{const e=document.querySelector(`[data-c="${k}"]`);if(e)e.innerHTML=v};
+
+/* ---- home ---- */
+V.home={html(){
+  const hm=S.hw.month,H=sumRows(hwRows(hm),['ka','kc','ma','mc']),cls=sortedClasses(),lp=cls.filter(c=>(S.lp[c.id]||{}).ok!==false).length;
+  const A=sumRows(cls.map(c=>absClass(c.id)),['t','o']),B1=sumRows(clsOf(1).map(c=>({t:num(c.total),b:num((S.book1[c.id]||{}).b)})),['t','b']);
+  const tech=cls.filter(c=>{const d=S.tech[c.id]||{};return num(d.tv)||num(d.pj)}).length,dev=S.staff.filter(s=>DEV.some(([k])=>num((S.dev[s.id]||{})[k]))).length;
+  const slowMi=SYM.findIndex(m=>m===today().m),sl=sumRows(S.club.slowGrades.map(g=>slowCell(Math.max(0,slowMi),g)),['st','it']);
+  const clubs=cls.reduce((a,c)=>a+num(S.club.n[c.id]),0);
+  const cards=[['s21','២.១.៤','កិច្ចការជាគម្រោងប្រចាំឆ្នាំ',null,`${kd(clsIn(S.proj.grades).reduce((a,c)=>a+projTotal(c.id),0))} គម្រោង`],
+    ['s21','២.១.៥',`កិច្ចការផ្ទះបានកែ (ខែ${mName(hm)})`,pct(H.kc+H.mc,H.ka+H.ma),`${kd(H.kc+H.mc)} / ${kd(H.ka+H.ma)}`],
+    ['s22','២.២.២','គ្រូមានកិច្ចតែងការ ≥៤ មុខវិជ្ជា',pct(lp,cls.length),`${kd(lp)} / ${kd(cls.length)} នាក់`],
+    ['s22','២.២.៧',`សិស្សអវត្តមានលើស ${kdAlways(S.abs.limit)} ដង`,pct(A.o,A.t),`${kd(A.o)} / ${kd(A.t)} នាក់`,true],
+    ['s23','២.៣.២','សិស្សថ្នាក់ទី១ មានសៀវភៅអំណាន',Math.min(100,pct(B1.b,B1.t)),`${kd(B1.b)} / ${kd(B1.t)}`],
+    ['s23','២.៣.៤','បន្ទប់រៀនមានឧបករណ៍បច្ចេកវិទ្យា',pct(tech,cls.length),`${kd(tech)} / ${kd(cls.length)} បន្ទប់`],
+    ['s23','២.៣.៤','គ្រូមានឧបករណ៍ឌីជីថល',pct(dev,S.staff.length),`${kd(dev)} / ${kd(S.staff.length)} នាក់`],
+    ['s282','២.៨.២','ក្លឹបសិក្សាជួយសិស្សរៀនយឺត',null,`${kd(clubs)} ក្លឹប · ខែនេះរំលស់ ${kd(sl.it)}/${kd(sl.st)}`]];
+  return `<section class="hero"><div><h2>ស្តង់ដារទី២ · ការបង្រៀន និងរៀន</h2>
+    <p>${esc(S.settings.school)} · ឆ្នាំសិក្សា ${esc(S.settings.year)} · ${kd(S.classes.length)} ថ្នាក់ · គ្រូ/បុគ្គលិក ${kd(S.staff.length)} នាក់</p>
+    <p style="margin-top:12px">ព័ត៌មានសាលា និងបញ្ជីថ្នាក់ចែករំលែកជាមួយកម្មវិធីស្តង់ដារទី១ (ពេលបើកលើកុំព្យូទ័រតែមួយ)។ បញ្ចូលទិន្នន័យម្ដង — ប្រព័ន្ធបូកសរុប គណនាភាគរយ និងរៀបចំរបាយការណ៍តាមសូចនាករ។</p>
+    ${S.classes.length?'':`<p style="margin-top:14px"><a class="btn g" href="#setup" style="text-decoration:none;display:inline-block">ចាប់ផ្ដើម ៖ បញ្ចូលថ្នាក់ & គ្រូ</a> <a class="btn o" href="#data" style="text-decoration:none;display:inline-block;color:#fff;border-color:#fff">មើលទិន្នន័យគំរូ</a></p>`}</div>
+    <div><div style="font-weight:700;margin-bottom:6px">សិស្សរៀនយឺតត្រូវជួយ តាមខែ (${S.club.slowGrades.map(kdAlways).join(' ')})</div><div class="dist">${SYM.map((m,mi)=>{const T=sumRows(S.club.slowGrades.map(g=>slowCell(mi,g)),['st','it']);const mx=Math.max(1,...SYM.map((x,j)=>sumRows(S.club.slowGrades.map(g=>slowCell(j,g)),['st']).st));
+      return `<div class="r"><span>${mName(m)}</span><div class="st" title="ត្រូវជួយ ${T.st} · រំលស់ ${T.it}"><i style="width:${pct(T.st-T.it,mx)}%;background:#e5b94b"></i><i style="width:${pct(T.it,mx)}%;background:#4f9a72"></i></div></div>`}).join('')}</div>
+    <div class="lg"><span style="--c:#4f9a72">រំលស់បានក្នុងខែ</span><span style="--c:#e5b94b">នៅត្រូវជួយ</span></div></div></section>
+  <div class="dash">${cards.map(([h,c,t,v,s,low])=>`<a class="ind" href="#${h}"><span class="cd">${c}</span><span class="t">${t}</span><span class="v">${v==null?s.split(' ')[0]:fp(v)}<small> ${v==null?s.split(' ').slice(1).join(' '):'%'}</small></span>${v==null?'':`<span class="t" style="color:var(--mute)">${s}</span><span class="bar"><i style="width:${Math.min(100,v)}%;${low?'background:var(--clay)':''}"></i></span>`}</a>`).join('')}</div>`;
+}};
+
+/* ---- setup ---- */
+V.setup={html(){return `<h2>ព័ត៌មានសាលា ថ្នាក់ និងបុគ្គលិក</h2><p class="lead">${S._from1?'បាននាំចូលព័ត៌មានសាលា និងបញ្ជីថ្នាក់ពីកម្មវិធីស្តង់ដារទី១ ដោយស្វ័យប្រវត្តិ។ ':''}ព័ត៌មាននេះប្រើក្នុងក្បាល ហត្ថលេខា និងការគណនាគ្រប់របាយការណ៍។</p>
+  <div class="card"><h3 style="margin-top:0">ព័ត៌មានសាលា</h3><div class="grid">
+  ${fld('ឈ្មោះសាលា','settings.school')}${fld('ទីកន្លែង (សម្រាប់កាលបរិច្ឆេទ)','settings.place')}${fld('កម្រងសាលារៀន','settings.cluster')}${fld('ការិយាល័យ/មន្ទីរ (ជាជម្រើស)','settings.office')}
+  ${fld('ឆ្នាំសិក្សា','settings.year')}${fld('ឈ្មោះនាយកសាលា','settings.director')}${fld('ឈ្មោះនាយករងសាលា','settings.deputy')}${fld('ប្រធានគណៈកម្មការគ្រប់គ្រងសាលារៀន','settings.sscChair')}
+  ${fld('ឈ្មោះអ្នកធ្វើរបាយការណ៍','settings.reporter')}${fld('តួនាទីអ្នកធ្វើរបាយការណ៍','settings.reporterRole')}${fld('កាលបរិច្ឆេទចន្ទគតិ','settings.lunar')}
+  <label class="f">កាលបរិច្ឆេទសុរិយគតិ (ទុកទទេ = ថ្ងៃនេះ)${inp('settings.solar','','text',`placeholder="${esc(solarLine(S.settings.place))}"`)}</label></div>
+  <div class="row" style="margin-top:12px">${chk('settings.kdigits','បង្ហាញលេខខ្មែរក្នុងរបាយការណ៍')}${chk('settings.approve','បន្ថែម «បានឃើញ និងឯកភាព នាយកសាលា»')}</div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">បញ្ជីថ្នាក់រៀន</h3><div class="row"><button class="btn s o" data-act="mk12">បង្កើត ១ក–៦ខ</button><button class="btn s" data-act="addcls">+ បន្ថែមថ្នាក់</button></div></div>
+  <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ល.រ</th><th>កម្រិតថ្នាក់</th><th>ផ្នែក</th><th>ឈ្មោះគ្រូបន្ទុកថ្នាក់</th><th>ភេទគ្រូ</th><th>សិស្សសរុប</th><th>ស្រី</th><th></th></tr></thead><tbody>
+  ${S.classes.map((c,i)=>`<tr><td>${i+1}</td><td><select data-b="classes.${i}.grade" data-n="1" data-full="1">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${+c.grade===g?'selected':''}>ថ្នាក់ទី${kdAlways(g)}</option>`).join('')}</select></td>
+  <td>${inp(`classes.${i}.sec`,'n')}</td><td>${inp(`classes.${i}.teacher`,'nm')}</td><td>${sexSel(`classes.${i}.tsex`)}</td><td>${inp(`classes.${i}.total`,'n','number')}</td><td>${inp(`classes.${i}.female`,'n','number')}</td><td><button class="x" data-act="delcls" data-i="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="8">មិនទាន់មានថ្នាក់</td></tr>'}
+  ${S.classes.length?`<tr><td colspan="5"><b>សរុប</b></td><td class="c" data-c="ct"></td><td class="c" data-c="cf"></td><td></td></tr>`:''}</tbody></table></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">បុគ្គលិកអប់រំ (សម្រាប់ ២.៣.៤ និងលិខិត)</h3><button class="btn s o" data-act="genstaff">បង្កើតពីនាយក & គ្រូបន្ទុកថ្នាក់</button></div>
+  ${listEd('staff',[['p','ងារ','sel',PREF],['n','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['pos','តួនាទី','wide'],['ph','លេខទូរស័ព្ទ']],{p:'លោក',n:'',sex:'ប្រុស',pos:'',ph:'',id:'@uid'})}</div>`},
+calc(){setC('ct',S.classes.reduce((a,c)=>a+num(c.total),0));setC('cf',S.classes.reduce((a,c)=>a+num(c.female),0))}};
+
+/* ---- 2.1 ---- */
+V.s21={html(){const t=sub('s21',[['a','២.១.៤ ផែនការកិច្ចការជាគម្រោង'],['b','២.១.៤ របាយការណ៍តាមគ្រូ'],['hw','២.១.៥ កិច្ចការផ្ទះបានកែ'],['k1','២.១.១ កញ្ចប់អំណាន'],['k2','២.១.២ កញ្ចប់គណិត']]);
+  let h=`<h2>២.១ កិច្ចការជាគម្រោង & កិច្ចការផ្ទះ</h2>${needClasses()}${t.html}`;if(EX[t.cur])return h+`<div class="card">${EX[t.cur].h()}</div>`+previewBox();
+  if(t.cur==='hw'){const m=+S.hw.month;h+=`<div class="card"><div class="row"><label class="f">ខែ<select data-b="hw.month" data-n="1" data-full="1">${MONTHS.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn s o" data-act="hwcopy">ចម្លងពីខែមុន</button><button class="btn s o" data-act="hwsame">កែ = ដាក់ (ទាំងអស់)</button></div>
+    <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th rowspan="2">ថ្នាក់</th><th colspan="3">ភាសាខ្មែរ</th><th colspan="3">គណិតវិទ្យា</th></tr><tr><th>បានដាក់</th><th>បានកែ</th><th>%</th><th>បានដាក់</th><th>បានកែ</th><th>%</th></tr></thead><tbody>
+    ${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td>${['ka','kc'].map(k=>`<td>${inp(`hw.data.${m}.${c.id}.${k}`,'n','number')}</td>`).join('')}<td class="c" data-c="hk${c.id}"></td>${['ma','mc'].map(k=>`<td>${inp(`hw.data.${m}.${c.id}.${k}`,'n','number')}</td>`).join('')}<td class="c" data-c="hm${c.id}"></td></tr>`).join('')}</tbody></table></div><div id="chk"></div></div>`}
+  else{const P=S.proj;h+=`<div class="card"><div class="row" style="gap:24px"><div><b>កម្រិតថ្នាក់</b>${gradeChecks('proj.grades')}</div><div><b>ខែដាក់គម្រោង</b>${monthChecks('proj.months')}</div></div>
+    <div class="row" style="margin-top:8px"><label class="f">ចំនួនគម្រោង/ខែ (បំពេញទាំងអស់)<input id="pfill" type="number" value="2" class="n" style="width:90px"></label><button class="btn s o" data-act="projfill">បំពេញ</button></div>
+    <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ថ្នាក់</th>${P.months.map(m=>`<th>${mName(m)}</th>`).join('')}<th>សរុប</th></tr></thead><tbody>
+    ${clsIn(P.grades).map(c=>`<tr><td>${esc(clsName(c))}</td>${P.months.map(m=>`<td>${inp(`proj.data.${c.id}.${m}`,'n','number')}</td>`).join('')}<td class="c" data-c="pt${c.id}"></td></tr>`).join('')}</tbody></table></div></div>`}
+  return h+previewBox()},
+calc(){const t=S.ui.sub.s21||'a';if(EX[t]){EX[t].c();return}
+  if(t==='hw'){const m=+S.hw.month,R=hwRows(m);R.forEach(r=>{setC('hk'+r.c.id,pct(r.kc,r.ka).toFixed(2));setC('hm'+r.c.id,pct(r.mc,r.ma).toFixed(2))});
+    const bad=R.filter(r=>r.kc>r.ka||r.mc>r.ma);const e=document.getElementById('chk');if(e)e.innerHTML=bad.length?`<div class="note warn">ថ្នាក់ ${bad.map(r=>clsName(r.c)).join(', ')} ៖ ចំនួនកែ លើសចំនួនដាក់។</div>`:'';
+    currentReports=()=>[rep215(m)]}
+  else{clsIn(S.proj.grades).forEach(c=>setC('pt'+c.id,projTotal(c.id)));currentReports=()=>[t==='b'?rep214b():rep214a()]}}};
+
+/* ---- 2.2 ---- */
+V.s22={html(){const t=sub('s22',[['lp','២.២.២ កិច្ចតែងការបង្រៀន'],['ls','២.២.៦ បំណិនជីវិតមូលដ្ឋាន'],['hrs','២.២.៥ ម៉ោងបង្រៀន'],['thu','២.២.៥ កាលវិភាគព្រហស្បតិ៍'],['ab','២.២.៧ អវត្តមានលើស ៤ ដង']]);
+  let h=`<h2>២.២ កិច្ចតែងការ · បំណិនជីវិត · អវត្តមាន</h2>${needClasses()}${t.html}`;if(EX[t.cur])return h+`<div class="card">${EX[t.cur].h()}</div>`+previewBox();
+  if(t.cur==='lp')h+=`<div class="card"><p class="lead" style="margin:0 0 8px">ធីក = គ្រូមានកិច្ចតែងការបង្រៀនបួនមុខវិជ្ជាឡើងទៅ។</p><div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូបន្ទុកថ្នាក់</th><th>ភេទ</th><th>មាន</th></tr></thead><tbody>
+    ${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td><td>${sx(c.tsex)}</td><td><input type="checkbox" data-b="lp.${c.id}.ok" data-def="1" ${(S.lp[c.id]||{}).ok!==false?'checked':''}></td></tr>`).join('')}</tbody></table></div></div>`;
+  else if(t.cur==='ls')h+=`<div class="card">${listEd('ls',[['g','ថ្នាក់','grade'],['topic','ប្រធានបទ','wide'],['th','ម៉ោងទ្រឹស្តី','num'],['pr','ម៉ោងអនុវត្ត','num'],['tt','សរុប','calc','lt']],{g:4,topic:'',th:2,pr:10})}</div>`;
+  else{const c=byId(S.ui.cls)||sortedClasses()[0];if(c)S.ui.cls=c.id;const p=c?`abs.list.${c.id}`:'';
+    h+=`<div class="card"><div class="row">${fld('អវត្តមានលើសពី (ដង)','abs.limit','number')}${c?`<label class="f">ថ្នាក់<select data-ui="cls">${clsOptions(c.id)}</select></label>`:''}<div class="tabs2" style="margin:0">${[['sum','ភាគរយសរុប'],['cls','បញ្ជីតាមថ្នាក់'],['all','បញ្ជីទាំងសាលា']].map(([k,l])=>`<button data-abv="${k}" class="${(S.ui.abv||'sum')===k?'on':''}">${l}</button>`).join('')}</div></div>
+    ${c?`<h3>ថ្នាក់ទី${esc(clsName(c))} — បញ្ជីសិស្សអវត្តមានគ្មានច្បាប់</h3>${(getP(p)||[]).length?'':`<div class="note">ទុកបញ្ជីទទេ ហើយបញ្ចូលតួលេខផ្ទាល់ ៖ <span class="row" style="display:inline-flex">${fld('ចំនួនសិស្សលើសកំណត់',`abs.man.${c.id}.o`,'number')}${fld('ស្រី',`abs.man.${c.id}.oF`,'number')}</span></div>`}
+    ${listEd(p,[['name','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['n','ចំនួនដងអវត្តមាន','num'],['note','ផ្សេងៗ'],['ov','លើសកំណត់?','calc','ov']],{name:'',sex:'ប្រុស',n:'',note:''})}`:''}</div>`}
+  return h+previewBox()},
+calc(){const t=S.ui.sub.s22||'lp';if(EX[t]){EX[t].c();return}
+  if(t==='lp')currentReports=()=>[rep222()];
+  else if(t==='ls'){S.ls.forEach((r,i)=>setC('lt'+i,num(r.th)+num(r.pr)));currentReports=()=>[rep226()]}
+  else{const id=S.ui.cls;(S.abs.list[id]||[]).forEach((s,i)=>setC('ov'+i,num(s.n)>num(S.abs.limit)?'<span class="gF">លើស</span>':''));const v=S.ui.abv||'sum';currentReports=()=>[v==='cls'?rep227list(id):v==='all'?rep227list(''):rep227()]}}};
+
+/* ---- 2.3 ---- */
+V.s23={html(){const t=sub('s23',[['b1','២.៣.២ សៀវភៅភាគ១'],['b2','២.៣.២ សៀវភៅភាគ២'],['kl','២.៣.២ បញ្ជីទិញកញ្ចប់'],['tm','២.៣.៣ សម្ភារៈឧបទេស'],['kit','២.៣.៤ កញ្ចប់សម្ភារៈ'],['tech','២.៣.៤ បន្ទប់មានឧបករណ៍'],['dev','២.៣.៤ គ្រូមានឧបករណ៍']]);
+  let h=`<h2>២.៣ សៀវភៅ សម្ភារៈ និងបច្ចេកវិទ្យា</h2>${needClasses()}${t.html}<div class="card">`;if(EX[t.cur])return h+EX[t.cur].h()+'</div>'+previewBox();
+  if(t.cur==='b1')h+=`<div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>ចំនួនសិស្ស</th><th>ចំនួនសៀវភៅ</th><th>%</th></tr></thead><tbody>${clsOf(1).map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${inp(`book1.${c.id}.b`,'n','number',`placeholder="${num(c.total)}"`)}</td><td class="c" data-c="b1${c.id}"></td></tr>`).join('')||'<tr><td colspan="4">គ្មានថ្នាក់ទី១</td></tr>'}</tbody></table></div>`;
+  else if(t.cur==='kit')h+=`<div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>សរុប</th><th>ស្រី</th><th>កញ្ចប់អំណាន</th><th>កញ្ចប់គណិតវិទ្យា</th></tr></thead><tbody>${clsOf(1).map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${num(c.female)}</td>${kitCounts(c).auto?`<td colspan="2">${kitCounts(c).r} / ${kitCounts(c).m} (ពីបញ្ជីឈ្មោះ)</td>`:`<td>${inp(`kit.${c.id}.r`,'n','number')}</td><td>${inp(`kit.${c.id}.m`,'n','number')}</td>`}</tr>`).join('')}</tbody></table></div>`;
+  else if(t.cur==='tech')h+=`<div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>ស្មាត TV</th><th>ម៉ាស៊ីនបញ្ចាំងស្លាយ</th></tr></thead><tbody>${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td>${inp(`tech.${c.id}.tv`,'n','number')}</td><td>${inp(`tech.${c.id}.pj`,'n','number')}</td></tr>`).join('')}</tbody></table></div>`;
+  else h+=S.staff.length?`<div class="scroll"><table class="ed"><thead><tr><th>ឈ្មោះ</th><th>តួនាទី</th>${DEV.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead><tbody>${S.staff.map(s=>`<tr><td style="text-align:start">${esc(s.n)}</td><td>${esc(s.pos)}</td>${DEV.map(([k])=>`<td>${inp(`dev.${s.id}.${k}`,'n','number')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="note warn">មិនទាន់មានបញ្ជីបុគ្គលិក — សូមបង្កើតនៅ <a href="#setup">ព័ត៌មានសាលា</a>។</div>`;
+  return h+'</div>'+previewBox()},
+calc(){const t=S.ui.sub.s23||'b1';if(EX[t]){EX[t].c();return}clsOf(1).forEach(c=>setC('b1'+c.id,pct(num((S.book1[c.id]||{}).b),num(c.total)).toFixed(2)));
+  currentReports=()=>[t==='kit'?rep234kit():t==='tech'?rep234tech():t==='dev'?rep234dev():rep232()]}};
+
+/* ---- 2.4 / 2.5 ---- */
+V.s24={html(){const t=sub('s24',[['pa','២.៤.១ កិច្ចព្រមព្រៀងមាតាបិតា'],['meet','២.៤.២ ផែនការជួបមាតាបិតា'],['mr','២.៤.២ របាយការណ៍ប្រជុំ'],['ms','២.៤.២ សរុបប្រជុំទាំងឆ្នាំ'],['tb','២.៥.១ សៀវភៅសិក្សាគោល']]);
+  let h=`<h2>២.៤ ជួបមាតាបិតា · ២.៥ សៀវភៅសិក្សាគោល</h2>${needClasses()}${t.html}<div class="card">`;if(EX[t.cur])return h+EX[t.cur].h()+'</div>'+previewBox();
+  if(t.cur==='meet'){const M=S.meet;h+=`<div><b>ខែប្រជុំ</b>${monthChecks('meet.months')}</div><div class="row" style="margin-top:8px">${fld('ក្រុមទី១','meet.g1')}${fld('ក្រុមទី២','meet.g2')}</div>
+    <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ក្រុម</th>${M.months.map(m=>`<th>${mName(m)}<br>ថ្ងៃទី</th>`).join('')}</tr></thead><tbody>${['d1','d2'].map((k,j)=>`<tr><td>${esc(j?M.g2:M.g1)}</td>${M.months.map(m=>`<td>${inp(`meet.data.${m}.${k}`,'n','number')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  else h+=`<div class="row"><button class="btn s o" data-act="tbfill">បំពេញ = ចំនួនសិស្ស (ខ្មែរ គណិត សង្គមគ្រប់ថ្នាក់ · វិទ្យា អង់គ្លេស ថ្នាក់ទី៤–៦)</button></div>
+    <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>សរុប</th><th>ស្រី</th>${SUBJ.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${num(c.female)}</td>${SUBJ.map((s,k)=>`<td>${inp(`tb.data.${c.id}.b${k}`,'n','number')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div id="chk"></div>`;
+  return h+'</div>'+previewBox()},
+calc(){const t=S.ui.sub.s24||'meet';if(EX[t]){EX[t].c();return}if(t==='meet')currentReports=()=>[rep242()];else{const bad=sortedClasses().filter(c=>SUBJ.some((s,k)=>num((S.tb.data[c.id]||{})['b'+k])>num(c.total)));const e=document.getElementById('chk');if(e)e.innerHTML=bad.length?`<div class="note">ថ្នាក់ ${bad.map(clsName).join(', ')} ៖ សៀវភៅលើសចំនួនសិស្ស។</div>`:'';currentReports=()=>[rep251()]}}};
+
+/* ---- beginning test ---- */
+V.btest={html(){const c=byId(S.ui.cls)||sortedClasses()[0];if(c)S.ui.cls=c.id;
+  let h=`<h2>តេស្តដើមឆ្នាំ — កំណត់សិស្សរៀនយឺត</h2><p class="lead">បញ្ចូលពិន្ទុសរុបផ្នែកអំណាន សំណេរ និងគណិត។ និទ្ទេសគណនាដូចស្តង់ដារទី១។ សិស្សដែលភាគរយភាសាខ្មែរ ឬគណិតវិទ្យា ក្រោមកម្រិតកំណត់ = សិស្សរៀនយឺត (ប្រើសម្រាប់ ២.៨.២)។</p>${needClasses()}`;
+  if(!c)return h;const M=S.btest.max[c.grade],p=`btest.data.${c.id}`;if(!S.btest.data[c.id])S.btest.data[c.id]=[];
+  h+=`<div class="card"><div class="row"><label class="f">ថ្នាក់<select data-ui="cls">${clsOptions(c.id)}</select></label>${fld('កម្រិតរៀនយឺត (ក្រោម %)','btest.slowPct','number')}
+  <span>ពិន្ទុអតិបរមា ថ្នាក់ទី${kdAlways(c.grade)} ៖</span>${fld('អំណាន',`btest.max.${c.grade}.0`,'number')}${fld('សំណេរ',`btest.max.${c.grade}.1`,'number')}${fld('គណិត',`btest.max.${c.grade}.2`,'number')}</div>
+  <div class="row" style="margin-top:8px"><button class="btn s o" data-act="pastebox">បិទភ្ជាប់ពី Excel</button><button class="btn s o" data-act="slowto">ផ្ញើចំនួនសិស្សរៀនយឺត → ២.៨.២ (ខែវិច្ឆិកា)</button></div>
+  <div id="pbox" hidden style="margin-top:10px"><div class="note">ជួរ ៖ <b>ឈ្មោះ · ភេទ · អំណាន · សំណេរ · គណិត</b> ឬចម្លងជួរទាំងមូលពីទម្រង់ «លទ្ធផលតេស្តដើមឆ្នាំ» (២១ ជំនាញរង — ប្រព័ន្ធបូកសរុបឲ្យ)។</div><textarea id="pasteTxt"></textarea><div class="row" style="margin-top:6px"><button class="btn s" data-act="dopastebt">បញ្ចូល</button></div></div>
+  <div style="margin-top:10px">${listEd(p,[['name','គោត្តនាម និងនាម','wide'],['sex','ភេទ','sex'],['r',`អំណាន /${M[0]}`,'num'],['w',`សំណេរ /${M[1]}`,'num'],['m',`គណិត /${M[2]}`,'num'],['kp','ខ្មែរ %','calc','kp'],['mp','គណិត %','calc','mp'],['sl','រៀនយឺត','calc','sl']],{name:'',sex:'ប្រុស',r:'',w:'',m:''})}</div><div id="stu-sum" class="note"></div></div>
+  <div class="tabs2"><button data-btv="cls" class="${(S.ui.btv||'cls')==='cls'?'on':''}">លទ្ធផលថ្នាក់</button><button data-btv="sum" class="${S.ui.btv==='sum'?'on':''}">ស្ថិតិសិស្សរៀនយឺតទាំងសាលា</button></div>`;
+  return h+previewBox()},
+calc(){const c=byId(S.ui.cls);if(!c)return;const tag=g=>`<span class="g${g}">${g}</span>`;
+  (S.btest.data[c.id]||[]).forEach((s,i)=>{const e=btEval(s,c.grade);setC('kp'+i,e.abs?'—':e.kp.toFixed(2)+' '+tag(e.kg));setC('mp'+i,e.abs?'—':e.mp.toFixed(2)+' '+tag(e.mg));setC('sl'+i,e.slow?'<span class="gF">យឺត</span>':'')});
+  const b=btClass(c.id);const ss=document.getElementById('stu-sum');if(ss)ss.innerHTML=`សិស្ស ${b.t} ស្រី ${b.f} · អវត្តមាន ${b.abs} · រៀនយឺត <b>${b.slow}</b> ស្រី ${b.slowF}`;
+  currentReports=()=>[S.ui.btv==='sum'?repBTsum():repBT(c.id)]}};
+
+/* ---- 2.8.1 ---- */
+V.s281={html(){const t=sub('s281',[['plan','ផែនការប្រកួត'],['let','លិខិតបង្គាប់ការ'],['res','លទ្ធផលប្រចាំខែ'],['crp','របាយការណ៍ប្រចាំខែ'],['cyr','សរុបប្រកួតទាំងឆ្នាំ'],['att','បញ្ជីវត្តមាន'],['cr','បញ្ជីប្រកួតអំណាន'],['cm','បញ្ជីប្រកួតគណិត']]);
+  let h=`<h2>២.៨.១ ការប្រកួតប្រជែងអំណាន និងគណិតវិទ្យា</h2>${needClasses()}${t.html}<div class="card">`;if(EX[t.cur])return h+EX[t.cur].h()+'</div>'+previewBox();
+  if(t.cur==='plan')h+=`<b>កម្រិតថ្នាក់ចូលរួម</b>${gradeChecks('comp.grades')}<b>ខែប្រកួត</b>${monthChecks('comp.months')}`;
+  else if(t.cur==='let')h+=letterEd('comp.letter',true);
+  else{const m=+(S.ui.cm??SYM[0]);h+=`<div class="row">${monSel('cm')}</div>`;
+    if(t.cur==='res')h+=`<div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>សិស្សប្រកួតអំណាន</th><th>សិស្សប្រកួតគណិត</th></tr></thead><tbody>${clsIn(S.comp.grades).map(c=>`<tr><td>${esc(clsName(c))}</td><td>${inp(`comp.res.${m}.${c.id}.r`,'nm')}</td><td>${inp(`comp.res.${m}.${c.id}.m`,'nm')}</td></tr>`).join('')}</tbody></table></div>
+    <h3>ជ័យលាភីតាមកម្រិតថ្នាក់</h3><div class="scroll"><table class="ed"><thead><tr><th>កម្រិត</th><th>ជ័យលាភីអំណាន</th><th>ជ័យលាភីគណិត</th></tr></thead><tbody>${S.comp.grades.map(g=>`<tr><td>ទី${kdAlways(g)}</td><td>${inp(`comp.res.${m}.g${g}.r`,'nm')}</td><td>${inp(`comp.res.${m}.g${g}.m`,'nm')}</td></tr>`).join('')}</tbody></table></div>`;
+    else h+=`<p class="lead" style="margin:8px 0 0">បញ្ជីវត្តមានយកពីសមាជិកក្នុងលិខិតបង្គាប់ការដោយស្វ័យប្រវត្តិ។</p>`}
+  return h+'</div>'+previewBox()},
+calc(){const t=S.ui.sub.s281||'plan',m=+(S.ui.cm??SYM[0]);if(EX[t]){EX[t].c();return}currentReports=()=>[t==='let'?repLetter(S.comp.letter):t==='res'?rep281res(m):t==='att'?rep281att(m):rep281plan()]}};
+function letterEd(path,groups){const L=getP(path);
+  return `<div class="grid">${fld('លេខសូចនាករ',path+'.code')}${fld('លេខលិខិត',path+'.no')}</div>${ta(path+'.intro','សេចក្តីផ្តើម ({year} {school} ជំនួសដោយស្វ័យប្រវត្តិ)')}
+  <div class="row" style="justify-content:space-between;margin-top:10px"><h3 style="margin:0">សមាជិក</h3><div class="row"><button class="btn s o" data-act="genmem" data-p="${path}">បង្កើតពីបុគ្គលិក</button>${groups?`<button class="btn s o" data-act="addhead" data-p="${path}.members">+ ចំណងជើងក្រុម</button>`:''}<button class="btn s" data-act="addrow" data-p="${path}.members" data-tpl='{"p":"លោក","n":"","pos":"","role":"សមាជិក"}'>+ សមាជិក</button></div></div>
+  <div class="scroll" style="margin-top:8px"><table class="ed"><thead><tr><th>ល.រ</th><th>ងារ</th><th>ឈ្មោះ</th><th>មុខតំណែង</th><th>តួនាទី</th><th></th></tr></thead><tbody>
+  ${L.members.map((m,i)=>`<tr>${m.h!=null?`<td>—</td><td colspan="4">${inp(`${path}.members.${i}.h`,'nm','text','style="font-weight:700"')}</td>`:`<td>${i+1}</td><td><select data-b="${path}.members.${i}.p">${PREF.map(p=>`<option ${p===m.p?'selected':''}>${p}</option>`).join('')}</select></td><td>${inp(`${path}.members.${i}.n`,'nm')}</td><td>${inp(`${path}.members.${i}.pos`,'nm')}</td><td>${inp(`${path}.members.${i}.role`,'nm')}</td>`}<td><button class="x" data-act="delrow" data-p="${path}.members" data-i="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>${ta(path+'.close','សេចក្តីបញ្ចប់',80)}`}
+
+/* ---- 2.8.2 ---- */
+V.s282={html(){const t=sub('s282',[['slow','របាយការណ៍សិស្សរៀនយឺតប្រចាំខែ'],['n','ចំនួនក្លឹប'],['ros','បញ្ជីឈ្មោះក្លឹប'],['let','លិខិតបង្កើតក្លឹប'],['ccp','ផែនការប្រជុំក្រុមប្រឹក្សាកុមារ'],['ccr','របាយការណ៍ក្រុមប្រឹក្សាកុមារ']]);
+  let h=`<h2>២.៨.២ ក្លឹបសិក្សា & ការជួយសិស្សរៀនយឺត</h2>${needClasses()}${t.html}<div class="card">`;if(EX[t.cur])return h+EX[t.cur].h()+'</div>'+previewBox();
+  if(t.cur==='slow'){const mi=Math.max(0,SYM.indexOf(+(S.ui.sm??SYM[0])));h+=`<div class="row">${monSel('sm')}<div><b>កម្រិតថ្នាក់</b>${gradeChecks('club.slowGrades')}</div></div>
+    <div class="note">«ត្រូវជួយក្នុងខែ» ទុកទទេ = យកចំនួន «ត្រូវជួយខែបន្ទាប់» ពីខែមុនដោយស្វ័យប្រវត្តិ។ ត្រូវជួយខែបន្ទាប់ = ត្រូវជួយក្នុងខែ − រំលស់បាន។</div>
+    <div class="scroll"><table class="ed"><thead><tr><th rowspan="2">កម្រិត</th><th colspan="2">ត្រូវជួយក្នុងខែ</th><th colspan="2">រំលស់បាន</th><th colspan="2">ខែបន្ទាប់</th><th rowspan="2">%</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+    ${S.club.slowGrades.map(g=>{const c=slowCell(mi,g),m=SYM[mi];return `<tr><td>ទី${kdAlways(g)}</td>${['st','sf'].map(k=>`<td>${inp(`club.slow.${m}.${g}.${k}`,'n','number',`placeholder="${c[k]}"`)}</td>`).join('')}${['it','iF'].map(k=>`<td>${inp(`club.slow.${m}.${g}.${k}`,'n','number')}</td>`).join('')}<td class="c" data-c="nt${g}"></td><td class="c" data-c="nf${g}"></td><td class="c" data-c="sp${g}"></td></tr>`}).join('')}</tbody></table></div><div id="chk"></div>`}
+  else if(t.cur==='n')h+=`<div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>ចំនួនក្លឹប</th></tr></thead><tbody>${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td>${inp(`club.n.${c.id}`,'n','number')}</td></tr>`).join('')}</tbody></table></div>`;
+  else if(t.cur==='ros'){const R=S.club.rosters,i=Math.min(+(S.ui.ri||0),Math.max(0,R.length-1));S.ui.ri=i;
+    h+=`<div class="row">${R.length?`<label class="f">ក្លឹប<select data-ui="ri">${R.map((r,k)=>`<option value="${k}" ${k===i?'selected':''}>ក្លឹបទី${kdAlways(r.no||k+1)} — ថ្នាក់ទី${esc(clsName(byId(r.cls)))}</option>`).join('')}</select></label>`:''}<button class="btn s" data-act="addclub">+ ក្លឹបថ្មី</button>${R.length?'<button class="btn s c" data-act="delclub">លុបក្លឹបនេះ</button><button class="btn s o" data-act="clubslow">បន្ថែមសិស្សរៀនយឺតពីតេស្តដើមឆ្នាំ</button>':''}</div>`;
+    if(R[i])h+=`<div class="row" style="margin-top:8px"><label class="f">ថ្នាក់<select data-b="club.rosters.${i}.cls" data-full="1">${clsOptions(R[i].cls)}</select></label>${fld('លេខក្លឹប',`club.rosters.${i}.no`,'number')}</div><div style="margin-top:8px">${listEd(`club.rosters.${i}.members`,[['name','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['dob','ថ្ងៃខែឆ្នាំកំណើត'],['role','តួនាទី','sel',['ប្រធាន','អនុប្រធានទី១','អនុប្រធានទី២','សមាជិក']],['type','ផ្សេងៗ','sel',['សិស្សពូកែ','សិស្សរៀនយឺត','']]],{name:'',sex:'ប្រុស',dob:'',role:'សមាជិក',type:'សិស្សរៀនយឺត'})}</div>`}
+  else h+=letterEd('club.letter',false);
+  return h+'</div>'+previewBox()},
+calc(){const t=S.ui.sub.s282||'slow';if(EX[t]){EX[t].c();return}
+  if(t==='slow'){const mi=Math.max(0,SYM.indexOf(+(S.ui.sm??SYM[0])));const bad=[];S.club.slowGrades.forEach(g=>{const c=slowCell(mi,g);setC('nt'+g,c.nt);setC('nf'+g,c.nf);setC('sp'+g,pct(c.it,c.st).toFixed(2));if(c.nt<0||c.nf<0||c.sf>c.st)bad.push(g)});
+    const e=document.getElementById('chk');if(e)e.innerHTML=bad.length?`<div class="note warn">ថ្នាក់ទី${bad.join(', ')} ៖ ចំនួនរំលស់លើសចំនួនត្រូវជួយ ឬស្រីលើសសរុប។</div>`:'';currentReports=()=>[rep282slow(mi)]}
+  else if(t==='n')currentReports=()=>[rep282n()];else if(t==='ros')currentReports=()=>[rep282roster(+(S.ui.ri||0))];else currentReports=()=>[repLetter(S.club.letter)]}};
+
+/* ---- 2.9 ---- */
+V.s29={html(){const t=sub('s29',[['med','២.៩.១ ការធ្វើសមាធិ'],['mp','២.៩.១ ផែនការសមាធិ'],['mo','២.៩.១ ផែនការអប់រំចរិយាធម៌'],['dh','២.៩.២ ផែនការធម៌ទេសនា'],['dr','២.៩.២ របាយការណ៍ធម៌ទេសនា'],['ds','២.៩.២ សរុបធម៌ទេសនា']]);
+  let h=`<h2>២.៩ សមាធិ & ធម៌ទេសនា</h2>${t.html}<div class="card">`;if(EX[t.cur])return h+EX[t.cur].h()+'</div>'+previewBox();
+  if(t.cur==='med'){const m=S.med;h+=`<div class="grid">${fld('កាលបរិច្ឆេទ (ឧ. ថ្ងៃចន្ទ ... ត្រូវនឹងថ្ងៃទី...)','med.date')}${fld('ព្រះសង្ឃ (អង្គ)','med.monks','number')}${fld('លោកតា លោកយាយ សរុប','med.elders.t','number')}${fld('— ស្រី','med.elders.f','number')}${fld('លោកគ្រូ អ្នកគ្រូ សរុប','med.teachers.t','number')}${fld('— ស្រី','med.teachers.f','number')}</div>
+    <h3>សិស្សចូលរួម</h3>${gradeChecks('med.grades')}<div class="row" style="margin-top:6px">${m.grades.map(g=>`<div class="card" style="padding:8px;margin:0"><b>ថ្នាក់ទី${kdAlways(g)}</b><div class="row">${fld('សរុប',`med.stu.${g}.t`,'number')}${fld('ស្រី',`med.stu.${g}.f`,'number')}</div></div>`).join('')}</div>
+    <div id="medT" class="note"></div>${ta('med.text','អត្ថបទរបាយការណ៍ (បន្ទាត់ទី១ = សេចក្តីផ្តើម · បន្ទាត់បន្ទាប់ = កថាខណ្ឌក្រោយតារាង)',150)}`}
+  else h+=`<div class="row"><button class="btn s o" data-act="dhgen">បង្កើតផែនការ ១០ ខែ (ប្រធានបទគំរូ)</button></div><div style="margin-top:8px">${listEd('dham',[['d','កាលបរិច្ឆេទ'],['a','អ្នកចូលរួមស្តាប់','wide'],['t','ប្រធានបទ','wide'],['s','អ្នកសម្តែង'],['o','ផ្សេងៗ']],{d:'',a:'លោកគ្រូ-អ្នកគ្រូ សិស្សានុសិស្សថ្នាក់ទី៣ ដល់ថ្នាក់ទី៦',t:'',s:'ព្រះសង្ឃ',o:''})}</div>`;
+  return h+'</div>'+previewBox()},
+calc(){if(EX[S.ui.sub.s29]){EX[S.ui.sub.s29].c();return}if((S.ui.sub.s29||'med')==='med'){const{T}=medTotals();const e=document.getElementById('medT');if(e)e.innerHTML=`សរុបអ្នកចូលរួម (មិនរាប់ព្រះសង្ឃ) <b>${T.t}</b> នាក់ ស្រី <b>${T.f}</b> នាក់`;currentReports=()=>[rep291()]}else currentReports=()=>[rep292()]}};
+
+/* ---- data ---- */
+V.data={html(){return `<h2>គ្រប់គ្រងទិន្នន័យ</h2><p class="lead">ទិន្នន័យរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ សូមរក្សាទុក Backup ជាប្រចាំ។</p>
+  <div class="dash"><div class="card"><h3 style="margin-top:0">រក្សាទុក / ស្ដារ</h3><div class="row"><button class="btn" data-act="backup">ទាញយក Backup (.json)</button><button class="btn o" data-act="copyjson">ចម្លង JSON</button></div>
+  <label class="f" style="margin-top:12px">ស្ដារពីឯកសារ Backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div>
+  <div class="card"><h3 style="margin-top:0">នាំចូលពីស្តង់ដារទី១</h3><p style="margin:0 0 10px">យកព័ត៌មានសាលា និងបញ្ជីថ្នាក់ចុងក្រោយពីកម្មវិធីស្តង់ដារទី១ (កុំព្យូទ័រ និងកម្មវិធីរុករកដដែល)។</p><button class="btn o" data-act="from1">នាំចូល</button></div>
+  <div class="card"><h3 style="margin-top:0">ទិន្នន័យគំរូ</h3><p style="margin:0 0 10px">ផ្ទុកទិន្នន័យគំរូតាមឯកសារស្តង់ដារទី២ ដែលអ្នកផ្ញើ (ឈ្មោះសិស្សជាឈ្មោះសម្មតិ)។</p><button class="btn g" data-act="sample">ផ្ទុកទិន្នន័យគំរូ</button></div>
+  <div class="card"><h3 style="margin-top:0">លុប</h3><button class="btn c" data-act="reset">លុបទិន្នន័យស្តង់ដារទី២ ទាំងអស់</button></div></div><div id="confirm"></div>`}};
+
+/* ================= extra editors (keyed by sub-tab) ================= */
+const clsSelectUi=(key,list,allLabel)=>{if(!allLabel&&!list.some(c=>c.id===S.ui[key]))S.ui[key]=list[0]?.id||'';
+  return `<label class="f">ថ្នាក់<select data-ui="${key}">${allLabel?`<option value="">${allLabel}</option>`:''}${clsOptions(S.ui[key],list)}</select></label>`};
+const EX={
+ k1:{h:()=>kitEd('r'),c:()=>{currentReports=()=>[rep21k('r')]}},
+ k2:{h:()=>kitEd('m'),c:()=>{currentReports=()=>[rep21k('m')]}},
+ hrs:{h:()=>{const k=S.ui.hk||'ls';return `<div class="tabs2">${Object.entries(HRS).map(([x,l])=>`<button data-hk="${x}" class="${x===k?'on':''}">${l.replace('ការបង្រៀន','').replace('មុខវិជ្ជា','')}</button>`).join('')}</div>
+   <div class="row">${fld('ចំនួនខែបង្រៀនក្នុងឆ្នាំ','hrs.months','number')}<div><b>កម្រិតថ្នាក់</b>${gradeChecks('hrs.grades')}</div><button class="btn s o" data-act="hrsfill">បំពេញ ៣ ម៉ោង/ខែ</button></div>
+   <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូប្រចាំថ្នាក់</th><th>ម៉ោង/ខែ</th><th>ម៉ោង/ឆ្នាំ</th></tr></thead><tbody>${clsIn(S.hrs.grades).map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td><td>${inp(`hrs.data.${k}.${c.id}`,'n','number')}</td><td class="c" data-c="hy${c.id}"></td></tr>`).join('')}</tbody></table></div>`},
+   c:()=>{const k=S.ui.hk||'ls';clsIn(S.hrs.grades).forEach(c=>setC('hy'+c.id,num((S.hrs.data[k]||{})[c.id])*num(S.hrs.months)));currentReports=()=>[rep225(k)]}},
+ thu:{h:()=>`<div class="row"><button class="btn s o" data-act="thugen">គណនាថ្ងៃព្រហស្បតិ៍ពីឆ្នាំសិក្សា (${esc(S.settings.year)})</button></div><div style="margin-top:8px">${listEd('thu',[['m','ខែ'],['w1','សប្តាហ៍ទី១'],['w2','សប្តាហ៍ទី២'],['w3','សប្តាហ៍ទី៣'],['w4','សប្តាហ៍ទី៤/៥ (ប្រជុំបច្ចេកទេស)'],['note','ផ្សេងៗ','wide']],{m:'',w1:'',w2:'',w3:'',w4:'',note:''})}</div>`,c:()=>{currentReports=()=>[rep225t()]}},
+ b2:{h:()=>`<div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>ចំនួនសិស្ស</th><th>សៀវភៅភាគ២ ដែលមាតាបិតាទិញ</th><th>%</th></tr></thead><tbody>${clsOf(1).map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${inp(`book2.${c.id}.b`,'n','number')}</td><td class="c" data-c="b2${c.id}"></td></tr>`).join('')||'<tr><td colspan="4">គ្មានថ្នាក់ទី១</td></tr>'}</tbody></table></div>`,
+   c:()=>{clsOf(1).forEach(c=>setC('b2'+c.id,pct(num((S.book2[c.id]||{}).b),num(c.total)).toFixed(2)));currentReports=()=>[rep232b()]}},
+ kl:{h:()=>{const L=clsOf(1);let h=`<div class="row">${clsSelectUi('klc',L)}</div>`;const c=byId(S.ui.klc);if(!c)return h+'<div class="note warn">គ្មានថ្នាក់ទី១</div>';S.kitList[c.id]=S.kitList[c.id]||[];
+   return h+`<div class="note">ពេលមានបញ្ជីឈ្មោះ ចំនួនកញ្ចប់ក្នុង «២.៣.៤ កញ្ចប់សម្ភារៈ» គណនាពីបញ្ជីនេះដោយស្វ័យប្រវត្តិ។</div><div class="row"><button class="btn s o" data-act="klfrom">ទាញឈ្មោះពីតេស្តដើមឆ្នាំ</button><button class="btn s o" data-act="klall">ធីកកញ្ចប់ទាំងពីរ គ្រប់សិស្ស</button><button class="btn s o" data-act="pastebox">បិទភ្ជាប់ឈ្មោះពី Excel</button></div>
+   <div id="pbox" hidden style="margin-top:8px"><div class="note">ជួរ ៖ <b>ឈ្មោះ · ភេទ</b> (មួយជួរមួយនាក់)</div><textarea id="pasteTxt"></textarea><button class="btn s" data-act="dopastekl">បញ្ចូល</button></div>
+   <div style="margin-top:8px">${listEd(`kitList.${c.id}`,[['name','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['r','កញ្ចប់អំណាន','chk'],['m','កញ្ចប់គណិត','chk']],{name:'',sex:'ប្រុស',r:false,m:false})}</div><div id="klsum" class="note"></div>`},
+   c:()=>{const c=byId(S.ui.klc);if(!c)return;const k=kitCounts(c),n=(S.kitList[c.id]||[]).length;const e=document.getElementById('klsum');if(e)e.innerHTML=`សិស្ស ${n} នាក់ · កញ្ចប់អំណាន <b>${k.r}</b> (${pct(k.r,n).toFixed(2)}%) · កញ្ចប់គណិត <b>${k.m}</b> (${pct(k.m,n).toFixed(2)}%)`;currentReports=()=>[repKitList(c.id)]}},
+ tm:{h:()=>`<div class="row">${clsSelectUi('tmc',sortedClasses(),'របាយការណ៍បូកសរុបទាំងសាលា')}</div><div class="scroll" style="margin-top:8px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូ</th>${TM.map(s=>`<th>${s}</th>`).join('')}<th>សរុប</th></tr></thead><tbody>${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td>${TM.map((s,k)=>`<td>${inp(`tm.${c.id}.t${k}`,'n','number')}</td>`).join('')}<td class="c" data-c="tm${c.id}"></td></tr>`).join('')}<tr><td colspan="2"><b>សរុប</b></td>${TM.map((s,k)=>`<td class="c" data-c="tmc${k}"></td>`).join('')}<td class="c" data-c="tmall"></td></tr></tbody></table></div>`,
+   c:()=>{const R=sortedClasses().map(tmRow);R.forEach(r=>setC('tm'+r.c.id,r.sum));TM.forEach((s,k)=>setC('tmc'+k,R.reduce((a,r)=>a+r['t'+k],0)));setC('tmall',R.reduce((a,r)=>a+r.sum,0));currentReports=()=>[rep233(S.ui.tmc||'')]}},
+ cr:{h:()=>compListEd('r'),c:()=>{const g=+S.ui.crg||S.comp.grades[0];((S.compR[g]||{}).list||[]).forEach((s,i)=>setC('ok'+i,readOk(s)));currentReports=()=>[repCompR(g)]}},
+ cm:{h:()=>compListEd('m'),c:()=>{const g=+S.ui.crg||S.comp.grades[0],mx=num(S.compM.max)||10;((S.compM[g]||{}).list||[]).forEach((s,i)=>setC('gr'+i,blank(s.score)?'':`<span class="g${letter(pct(num(s.score),mx))}">${letter(pct(num(s.score),mx))}</span>`));currentReports=()=>[repCompM(g)]}},
+ ccp:{h:()=>`<div class="row"><button class="btn s o" data-act="ccgen">បង្កើតផែនការគំរូ (ជ្រើសរើស + ប្រជុំប្រចាំខែ)</button></div><div style="margin-top:8px">${weekGridEd('cc.plan',true)}</div>`,c:()=>{S.cc.plan.forEach((r,i)=>setC('wk'+i,wkCount(r)));currentReports=()=>[repCCplan()]}},
+ ccr:{h:()=>`<div><b>កម្រិតថ្នាក់</b>${gradeChecks('cc.grades')}</div><h3>សកម្មភាពអនុសាខា (ប្រើគ្រប់ថ្នាក់)</h3><div class="grid">${S.cc.tasks.map((t,i)=>fld('អនុសាខា'+kdAlways(i+1),`cc.tasks.${i}`)).join('')}</div>
+   <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>សិស្ស</th><th>ចំនួនសាខា</th><th>ចំនួនក្លឹប</th><th>មិត្តជួយមិត្ត</th><th>អ្នកទទួលខុសត្រូវ</th></tr></thead><tbody>${clsIn(S.cc.grades).map(c=>`<tr><td>${esc(clsName(c))}</td><td>${num(c.total)}</td><td>${inp(`cc.rep.${c.id}.br`,'n','number','placeholder="1"')}</td><td>${inp(`cc.rep.${c.id}.clubs`,'n','number',`placeholder="${num(S.club.n[c.id])}"`)}</td><td>${inp(`cc.rep.${c.id}.peer`,'n','number')}</td><td>${inp(`cc.rep.${c.id}.resp`,'','text','placeholder="ប្រធានសាខា"')}</td></tr>`).join('')}</tbody></table></div>`,c:()=>{currentReports=()=>[repCCrep()]}},
+ mp:{h:()=>`<div class="row"><button class="btn s o" data-act="mpgen">បង្កើតផែនការ ៩ ខែ (ធ្នូ–សីហា)</button></div><div style="margin-top:8px">${listEd('medPlan',[['d','កាលបរិច្ឆេទ'],['who','អ្នកចូលរួម','wide'],['resp','អ្នកទទួលខុសត្រូវ','wide'],['fac','អ្នកសម្របសម្រួល','wide'],['o','ផ្សេងៗ']],{d:'',who:'ថ្នាក់ទី ៣ ដល់ថ្នាក់ទី ៦',resp:'នាយក លោកគ្រូ អ្នកគ្រូ',fac:'ព្រះសង្ឃ តាជី យាយជី',o:''})}</div>`,c:()=>{currentReports=()=>[repMedPlan()]}},
+ mo:{h:()=>`<div class="row"><button class="btn s o" data-act="mogen">បង្កើតសកម្មភាព ៥ (ស្អាត សុភាព របៀប ទៀងពេល សមាធិ)</button>${fld('អ្នកទទួលខុសត្រូវ','moral.resp')}</div><div style="margin-top:8px">${weekGridEd('moral.rows',false)}</div>${ta('moral.notes','កំណត់សម្គាល់ក្រោមតារាង',90)}`,c:()=>{S.moral.rows.forEach((r,i)=>setC('wk'+i,wkCount(r)));currentReports=()=>[repMoral()]}}
+};
+function kitEd(k){const A=S.kitApply[k],cls=clsIn(A.grades);
+  return `<div><b>កម្រិតថ្នាក់</b>${gradeChecks(`kitApply.${k}.grades`)}</div><p class="lead" style="margin:6px 0">ធីក = គ្រូបានអនុវត្តបញ្ចប់កញ្ចប់សម្ភារៈ${k==='r'?'អំណាន':'គណិតវិទ្យា'}។ អត្ថបទរបាយការណ៍រៀបចំដោយស្វ័យប្រវត្តិពីបញ្ជីថ្នាក់។</p>
+  <div class="scroll"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូ</th><th>សិស្ស</th><th>ស្រី</th><th>បានបញ្ចប់</th></tr></thead><tbody>${cls.map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${teacherTitle(c)} ${esc(c.teacher)}</td><td>${num(c.total)}</td><td>${num(c.female)}</td><td><input type="checkbox" data-b="kitApply.${k}.done.${c.id}" ${A.done[c.id]!==false?'checked':''}></td></tr>`).join('')}</tbody></table></div>
+  ${ta(`kitApply.${k}.reason`,'មូលហេតុ / កំណត់សម្គាល់ (បន្ថែមក្រោយលទ្ធផល)',70)}`}
+function compListEd(kind){const gs=S.comp.grades;if(!gs.includes(+S.ui.crg))S.ui.crg=gs[0];const g=+S.ui.crg,box=kind==='r'?S.compR:S.compM;box[g]=box[g]||{date:'',list:[]};const p=`${kind==='r'?'compR':'compM'}.${g}`;
+  const cls=clsOf(g);return `<div class="row"><label class="f">កម្រិតថ្នាក់<select data-ui="crg">${gs.map(x=>`<option value="${x}" ${x===g?'selected':''}>ថ្នាក់ទី${kdAlways(x)}</option>`).join('')}</select></label>${fld('កាលបរិច្ឆេទប្រកួត',p+'.date')}${kind==='m'?fld('ពិន្ទុអតិបរមា','compM.max','number'):''}<button class="btn s o" data-act="compfrom" data-k="${kind}">ទាញតំណាងថ្នាក់ពីលទ្ធផលប្រចាំខែ</button></div>
+  <div style="margin-top:8px">${kind==='r'?listEd(p+'.list',[['name','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['cls','ថ្នាក់','cls',cls],['wrong','ខុសពាក្យ','num'],['skip','រំលងពាក្យ','num'],['rep','ស្ទួនពាក្យ','num'],['time','អស់ម៉ោង'],['words','ចំនួនពាក្យ','num'],['ok','ពាក្យត្រូវ','calc','ok']],{name:'',sex:'ប្រុស',cls:cls[0]?.id||'',wrong:0,skip:0,rep:0,time:'១ នាទី',words:''})
+  :listEd(p+'.list',[['name','គោត្តនាម + នាម','wide'],['sex','ភេទ','sex'],['cls','ថ្នាក់','cls',cls],['score','ពិន្ទុ','num'],['gr','និទ្ទេស','calc','gr'],['note','ផ្សេងៗ']],{name:'',sex:'ប្រុស',cls:cls[0]?.id||'',score:'',note:''})}</div>`}
+
+/* study visits page */
+V.s283={html(){const vc=S.ui.vc||'';return `<h2>២.៨.៣ ផែនការទស្សនកិច្ចសិក្សា</h2><p class="lead">បញ្ចូលដំណើរទស្សនកិច្ចម្តង — ផែនការរួមរបស់សាលា និងផែនការតាមថ្នាក់នីមួយៗ រៀបចំដោយស្វ័យប្រវត្តិ។</p>${needClasses()}
+  <div class="card"><div class="row"><button class="btn s o" data-act="visitgen">បង្កើតគំរូ (មួយថ្នាក់មួយខែ ថ្នាក់ទី៤–៦)</button></div><div style="margin-top:8px">${listEd('visit',[['m','កាលបរិច្ឆេទ/ខែ'],['cls','ថ្នាក់','cls',sortedClasses()],['who','អ្នកចូលរួម (ទុកទទេ = ស្វ័យប្រវត្តិ)','wide'],['how','មធ្យោបាយ','sel',['ម៉ូតូ កង់','ថ្មើរជើង','កង់','ឡាន','ម៉ូតូ']],['place','ទីកន្លែងទស្សនកិច្ច','wide'],['note','ផ្សេងៗ']],{m:'',cls:'',who:'',how:'ម៉ូតូ កង់',place:'',note:''})}</div></div>
+  <div class="row" style="margin-bottom:10px">${clsSelectUi('vc',sortedClasses().filter(c=>S.visit.some(v=>v.cls===c.id)),'ផែនការរួមរបស់សាលា')}</div>${previewBox()}`},
+ calc(){currentReports=()=>[repVisit(S.ui.vc||'')]}};
+
+function loadSample2(){
+  const cls=sortedClasses();
+  S.kitApply.m.reason='មូលហេតុដោយក្រសួងអប់រំ យុវជន និងកីឡា ពុំទាន់បានបើកវគ្គបណ្តុះបណ្តាលសមត្ថភាពផ្នែកកញ្ចប់សម្ភារៈគណិតវិទ្យា ដល់លោកគ្រូ អ្នកគ្រូនៅឡើយទេ។';
+  clsIn([1,2,3]).forEach(c=>S.kitApply.m.done[c.id]=false);
+  clsIn([4,5,6]).forEach(c=>['ls','art','fl'].forEach(k=>S.hrs.data[k][c.id]=3));
+  S.thu=thursdays();
+  clsOf(1).forEach(c=>{S.book2[c.id]={b:num(c.total)};S.kitList[c.id]=Array.from({length:num(c.total)},(_,i)=>({name:`សិស្សទី ${kdAlways(i+1)}`,sex:i<num(c.female)?'ស្រី':'ប្រុស',r:i%5!==0,m:i%4!==0}))});
+  const tmv=[[861,3,3,1],[38,7,6,5],[126,130,46,45],[115,50,15,3],[220,145,48,40],[253,83,69,18],[200,100,50,50],[150,80,55,55],[8,15,8,4],[30,18,15,20],[42,13,21,20],[60,40,19,20]];
+  cls.forEach((c,i)=>{const v=tmv[i%tmv.length];S.tm[c.id]={t0:v[0],t1:v[1],t2:v[2],t3:v[3]}});
+  [3,6].forEach(g=>{const G=clsOf(g),base=g===3?60:120;S.compR[g]={date:'ថ្ងៃទី ២៣ ខែមេសា',list:G.flatMap((c,k)=>[0,1,2].map(j=>({name:`សិស្សប្រកួត ${kdAlways(k*3+j+1)}`,sex:j%2?'ស្រី':'ប្រុស',cls:c.id,wrong:j,skip:j?1:0,rep:j,time:j?'១ នាទី':'៥៥ វិនាទី',words:base-j*3})))}});
+  [4,5].forEach(g=>{S.compM[g]={date:'',list:clsOf(g).flatMap((c,k)=>[0,1].map(j=>({name:`សិស្សគណិត ${kdAlways(k*2+j+1)}`,sex:j?'ស្រី':'ប្រុស',cls:c.id,score:10-k-j*1.5,note:''})))}});
+  S.cc.plan=ccDefault();S.medPlan=medDefault();S.moral.rows=MORAL.map(t=>({t,wk:allWeeks()}));
+  clsIn([4,5,6]).forEach(c=>S.cc.rep[c.id]={br:1,clubs:1,peer:'',resp:'ប្រធានសាខា'});
+  S.visit=visitDefault();
+}
+const allWeeks=()=>Object.fromEntries(SYM.flatMap(m=>[0,1,2,3].map(w=>[m+'_'+w,true])));
+const ccDefault=()=>SYM.map((m,i)=>({t:i?'ប្រជុំប្រចាំខែ និងទិសដៅខែបន្ទាប់':'ប្រជុំបោះឆ្នោតជ្រើសរើសក្រុមប្រឹក្សាកុមារ',wk:{[m+'_'+(i?3:1)]:true},resp:i?'ប្រធានក្រុមប្រឹក្សាកុមារ':'នាយកសាលា'}));
+const medDefault=()=>['២៣ ធ្នូ','២៤ មករា','១៧ កុម្ភៈ','២១ មីនា','២៥ មេសា','១៩ ឧសភា','០៦ មិថុនា','១៨ កក្កដា','០៤ សីហា'].map(d=>({d,who:'ថ្នាក់ទី ៣ ដល់ថ្នាក់ទី ៦',resp:'នាយក លោកគ្រូ អ្នកគ្រូ',fac:'ព្រះសង្ឃ តាជី យាយជី',o:''}));
+const visitDefault=()=>{const P=[['កុម្ភៈ','ម៉ូតូ កង់','សួនបន្លែ'],['មីនា','ថ្មើរជើង','វត្តអារាម'],['មេសា','ម៉ូតូ កង់','កសិដ្ឋានចិញ្ចឹមទា'],['ឧសភា','ម៉ូតូ កង់','កសិដ្ឋានចិញ្ចឹមត្រី'],['មិថុនា','ឡាន','សារមន្ទីរស្រុក'],['កក្កដា','ឡាន','ប្រាសាទ / តំបន់ប្រវត្តិសាស្ត្រ']];
+  return clsIn([4,5,6]).map((c,i)=>{const p=P[i%P.length];return {m:'ខែ'+p[0],cls:c.id,who:'',how:p[1],place:p[2],note:''}})};
+
+
+/* ================= 2.9.2 dhamma talk reports ================= */
+const DH_CONTENT=[["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃព្រះធម៌ មាន៖\nអដ្ឋង្គិកមគ្គទាំង៨ប្រការ៖\nសម្មាទិដ្ឋិ ៖ ការយល់ឃើញត្រូវ ដឹងច្បាស់នូវទុក្ខ សមុទ្ចយសច្ចៈនិរោធសច្ចៈ មគ្គសច្ចៈ ពេញចិត្តនឹងយកនិញ្វនជាគោលដៅ ហើយយល់ព្រម ប្រព្រឹត្តតាមផ្លូវត្រូវទាំង៨យ៉ាងនេះដើម្បីកម្ចាត់ឱ្យអស់នូវអវិជ្ជា និងតណ្ហា ។\nសម្មាសង្កប្បៈ ៖ ការត្រិះរិះត្រូវ បានដល់ការត្រិះរិះគិតបំពេញ សីលទានចម្រើនូវមេត្តាភាវនា រិះគិតកម្ចាត់ការចងពៀរព្យាបាទកម្ចាត់គំនិតឈ្នានីស បៀតបៀនអ្នកដទៃ កម្ចាត់លោភៈ ទោសៈ មោហៈ និងមនោ (ចិត្ត) អាក្រក់ផ្សេងទៀតគ្រប់យ៉ាងទាំងអស់ ហើយរិះគិតសន្សំតែអំពើល្អ កុសលល្អជានិច្ចតទៅ ។\nសម្មាវាចា ៖ ពាក្យសម្តីត្រូវ ដែលយើងហៅថាវចីសុចរិតពោលគឺមាន៤យ៉ាង ដូចជាមុសាវាទ បិសុណាវាទ ផរុសវាទ សម្ជប្បលាវាទ ។\nសម្មាកម្មន្តោ ៖ ការងារត្រូវប្រព្រឹត្តត្រូវមានការប្រព្រឹត្តល្អតាមផ្លូវកាយ៣យ៉ាងដែលហៅថាកាយសុចរិតគឺ បាណាតិបាត​ អទិន្នាទានា និងកាមេសុមិច្ឆា ។\nសម្មាអាជីវោ ៖ ការចិញ្ចឹមជិវិតត្រូវ បានដល់ការចិញ្ចឹមជីវិតតាមគន្លងធម៌ ដូចជាមិនរកស៊ី លួចបន្លំ ទ្រព្យសម្បត្តិឯកជន ឬទ្រព្យសម្បត្តិរដ្ឋ មិនប្រកបរបរពុករលួយ ផ្ទុយនឹងច្បាប់រដ្ឋមានរត់ពន្ធ​ចិញ្ចឹមស្រីពេស្យា ធ្វើជំនួញទុច្ចរិត លក់មនុស្ស លក់គ្រឿងញៀន លក់អាវុធយុទ្ធភណ្ឌ លក់ថ្នាំពុល ជួញដូរសត្វមានជីវិតជាដើម ។\nសម្មាវាយា​មោ ៖ ការព្យាយាមត្រូវ ដូចជាព្យាយាមប្រព្រឹត្តអំពើល្អ ជាប្រយោជន៍សាធារណៈ ព្យាយាមលះបង់ចិត្តលោភៈនិងតែប្រយោជន៍ផ្ទាល់ខ្លួន ចិត្តជាប់ជំពាក់ និងកាមតណ្ហាព្យាយាម ទប់ទល់ប្រឆាំង នឹងអំពើអកុសលគ្រប់យ៉ាងព្យាយាមកសាងសន្សំកុសលធម៌ដែលមិនទាន់មាន ព្យាយាមថែរក្សាបុណ្យកុសល ដែលមានហើយកុំឱ្យបាត់ទៅវិញ ។\nសម្មាសតិ ៖ ការភ្ញាក់រឮកត្រូវ នឹកឃើញត្រូវ បានដល់សតិនឹករឮកយករូបក្ខន្ធ វិញ្ញាណក្ខន្ធ សញ្ញាក្ខន្ធ សង្ខារក្ខន្ធ វេទនាក្ខន្ធជាអារម្មណ៍ ហើយពិចារណានូវរូប វេទនា សញ្ញាសង្ខារនិងវិញ្ញាណ ឱ្យឃើញថាជា “អនិច្ចំ ទុក្ខំ អនត្តា” ។\nសម្មាសមាធិ ៖ ការប្រព្រឹត្តធ្វើសម្មាធិត្រូវ គឺជញុំាងចិត្តឱ្យស្ងប់ស្ងាត់ប្រាសចាកិលេស កាម តណ្ហា និងវត្ថុកាម ហើយធ្វើចិត្តឱ្យឋិតនៅក្នុងជ្ឈានទាំង៤ ពោលគឺ បឋមជ្ឈាន ទុតិយជ្ឈាន តតិយជ្ឈាន ចតុត្តជ្ឈាន ។", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងអំពីដំណើរប្រព្រឹត្តទៅយ៉ាងច្បាស់ នៃភាពដ៏ត្រឹមត្រូវរបស់អដ្ឋង្គិកមគ្គទាំង៨ប្រការ និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃព្រះធម៌ មាន៖\n១. គុណមាតាបិតា​ ៥ យ៉ាង\nហាមកូនមិនឲ្យធ្វើអំពើបាប (អាក្រក់)\nបង្រៀនកូនឲ្យធើ្វបុណ្យ (អំពើល្អ)\nបញ្ជូនកូនឲ្យបានសិក្សារៀនសូត្រ\nរៀបចំគូរស្រករដល់កូនប្រុសស្រី\nចែកទ្រព្យសម្បត្តិទៅតាមលទ្ធភាពដែលខ្លួនមាន\n២. តួនាទី ភារកិច្ចរបស់កូន ៥ យ៉ាង\nចិញ្ចឹមថែរក្សា ឪពុកម្តាយ\nជួយការងារឪពុកម្តាយ\nតម្តល់វង្សត្រកូលឲ្យបានគង់វង្ស\nប្រតិបត្តិខ្លួនសមគួរជាអ្នកទទួលមរតក\nធ្វើបុណ្យ ឧទ្ទិសជូនឪពុកម្តាយ ពេលដែលគាត់ស្លាប់ទៅ", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងអំពីគុណូបការៈរបស់ឪពុកមា្តយយ៉ាងច្បាស់ និង សប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["១. ខ្លឹសារគ្រូបង្រៀន\nគ្រូបង្រៀនគឺជាអ្នកមានតួនាទីសំខាន់ក្នុងការបង្រៀនវិជ្ជាដល់សិស្សានុសិស្ស ដើម្បីអោយពួកគេក្លាយជាបុគ្គលដែលមានចំណេះដឹង និងសមត្ថភាពក្នុងសង្គម។ គ្រូម្នាក់មិនត្រឹមតែបង្រៀនវិជ្ជាទេ ប៉ុន្តែគឺជាអ្នកណែនាំ ផ្តល់ដំបូន្មាន និងជាអ្នកណែនាំទិសដៅជីវិតផងដែរ។\n២. គុណគ្រូបែងចែកជា៣យ៉ាង ដូចជា៖\n១. គុណក្នុងការបង្រៀន គ្រូមួយចំណេញពេលវេលា ដើម្បីរៀបចំមេរៀន និងបង្រៀនសិស្សយ៉ាង\t      \tមតិញ្ញៈ មានការអនុវត្តវិធីសាស្ត្របង្រៀនបែបថ្មី និងទាក់ទាញ។\n២. គុណក្នុងការថែទាំ និងអប់រំសិស្ស គ្រូមានមេត្តាករុណា ដឹងថាសិស្សម្នាក់ៗមានសក្ដានុពលខុស   \tគ្នា ហើយព្យាយាមជួយអោយសិស្សទាំងអស់អភិវឌ្ឍខ្លួនបាន។\n៣. គុណក្នុងការរក្សាចរិយា និងសីលធម៌ គ្រូជាមនុស្សឧទ្ទិសខ្លួន ដើរតាមសីលធម៌ និងជាគំរូដល់\tសិស្សក្នុងការរស់នៅប្រចាំថ្ងៃ។", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹង ពីគុណរបស់លោកគ្រូ អ្នកគ្រូ និង សប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារ ការសេពគប់មិត្តសម្លាញ់ មាន ២ យ៉ាងគឺ\n១. ការសេពគប់បុគ្គលជាបណ្ឌិត\nអាចឲ្យយើងមាន​ចំណេះវិជ្ជា​ជ្រាលជ្រៅ\n​មាន​គុណធម៌​ខ្ពង់ខ្ពស់ និង​សីលធម៌​ថ្លៃថ្នូរ\nមិន​បំផ្លាញ​ប្រយោជន៍និងក្តី​សុខ​របស់ខ្លួន​ និងមិន​ធ្វើឱ្យ​អ្នក ដទៃ​ខូចប្រយោជន៍ ឬខូច​ក្តី​សុខ មិន​ធ្វើឱ្យ​គេ​ឈឺចាប់​ទាំង​ផ្លូវកាយនិងផ្លូវចិត្ត\nម្យ៉ាងទៀត​ បុគ្គល​ដែលជា​បណ្ឌិត​តែង​ប្រកប​ដោយ​គុណធម៌​ពីរ​យ៉ាង​គឺ​៖\nជា​បុគ្គល​ខ្មាសអៀន​មិន​ហ៊ាន​ធ្វើ​អំពើ​អាក្រក់ ​(ហិរិ)។\nជាបុគ្គល​ខ្លា​ចក្តីអាក្រក់ មិន​ហ៊ាន​ធ្វើ​អំពើ​អាក្រក់​ទាំងឡាយទាំង​ក្នុង​ទី​កំបាំង​និង​ទី​ចំហរ (ឱត្តប្បៈ) ​។\nដូច្នេះ ​កិរិយា​សេពគប់​នូវ​បុគ្គល​ដែល​មាន​គតិបណ្ឌិត ជា​មង្គល​ដ៏​ឧត្តម ។​\n២. ការសេពគប់បុគ្គលពាល (បុគ្គល​ពាល​មាន​៣​ជំពូក​គឺ)  ៖\n​បុគ្គល​ល្ងង់​ខ្លៅ គ្មាន​គំនិត ប្រាជ្ញា ហើយ​មិន​គិត​កសាង​សមត្ថភាពនិង​គំនិត​ប្រាជ្ញា ជា​បុគ្គល​រីករាយ​ក្នុង​ភាព​លង់​ខ្លៅ មិន​ស្តាប់​ដំបូន្មាន​លោក​អ្នកប្រាជ្ញ ឬចាស់ព្រឹទ្ធាចារ្យ ចាត់ទុក​ជា​បុគ្គល​ពាល​ជំពូ​កមូយ ដោយហេតុ ធ្វើខ្លួន​ឱ្យ​ជា​បុគ្គល​មិន​មាន​ប្រយោជន៍ ឬធ្វើខ្លួន​ឱ្យ​បាត់បង់​ឱកាស​ក្នុងការ​សាង​គុណ​តម្លៃ​ក្នុង​ពេល​ដែល ខ្លួន​មាន​ឱកាស​កើត​ជា​មនុស្ស​ ។​\nបុគ្គល​ស្វែងរក​ក្តី​សុខ ឬប្រយោជន៍​ខ្លួនឯងដោយការធ្វើឱ្យខូច​ប្រយោជន៍អ្នក​ដទៃ ខូច​ក្តី​សុខ​អ្នកដទៃ ឬ​ស្វែងរក ក្តី​សុខ​ឱ្យ​ខ្លួន​ឯង​ដោយ​ការ​បៀត​បៀត​ក្តី​សុខ​អ្នកដទៃ​ ។​\n​ បុគ្គល​ធ្វើឱ្យ​ខូច​ប្រយោជន៍​អ្នក​ដទៃ​ផង ខ្លួនឯង​ផង ។\nដូច្នេះ ​កិរិយាមិន​សេពគប់​នូវ​បុគ្គល​ពាល ជា​មង្គល​ដ៏​ឧត្តម ។​", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹង អំពីការសេពគប់មិត្តដែលគួរសេពគប់ និងមិនគួរសេពគប់ ព្រមទាំងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារ ឬអត្ថប្រយោជន៍នៃការរក្សា និច្ចសីល ឬសីល៥ គឺ\n១ វៀរចាក​ការ​សម្លាប់ (បាណាតិបាតា) គេជឿជាក់​ថា​ ពេល​កើត​មក​នឹង​មាន​សុខភាព​ល្អ អាយុ​វែង មិន​មាន​គ្រោះថ្នាក់​ណា​ដែល​នាំឲ្យ​មាន​របួស ឬ​ស្លាប់​មុន​អាយុ​ឡើយ។\n២ វៀរចាក​ការ​​លួច (អទិន្នាទានា) មាន​ជំនឿ​ថា ​ពេល​កើត​មក​នឹង​ពោរពេញ​ដោយ​ទ្រព្យសម្បត្តិ លុយកាក់ និង​ការ​ជួញ​ដូរ មាន​ទ្រព្យ​សម្បត្តិ​ហូរហៀរ។ ទៅ​អនាគតកាល ​អ្នក​មិន​ជួប​គ្រោះ​មហន្តរាយ​ផ្សេងៗ ទាំងភ្លើងឆេះ ខ្យល់ព្យុះបកគួច ចោរឆក់ឬលួចឡើយ។\n៣ វៀរចាក​ការ​ប្រព្រឹត្ត​ខុស​ផ្លូវ​ភេទ (កាមេសុមិច្ឆាចារា) យោង​តាម​ជំនឿ​គេ​ជឿ​ថា ​ពេល​កើត​មក​នឹង​បាន​ជួប​ស្នេហា​ល្អ មាន​កូន​ល្អ​ចេះដឹង​គុណ​ឪពុកម្ដាយ ​នាំ​កិត្តិនាម ​លើក​មុខមាត់​ដល់​គ្រួសារ​ ជាពិសេស​នឹង​ធ្វើ​ចិត្ត​​​ចិត្ត​ស្ងប់។\n៤ វៀរចាក​ការ​និយាយ​កុហក(មុសាវាទា) ជឿ​ជាក់​ថា​ ពេល​កើត​មក​នឹង​ក្លាយ​ជា​មនុស្ស​ដែល​មាន​សំឡេង​ពិរោះ​ ជាមនុស្សមានចំណេះដឹង មានការគិតល្អ ចេះយល់ថាសម​ហេតុ​ផល មាន​ប្រាជ្ញា​ក្នុង​ការ​ចរចា អ្វី​ដែល​អ្នក​និយាយ នរណា​ក៏​ជឿជាក់​។\n៥ វៀរចាក​ការ​ផឹក​គ្រឿង​ស្រវឹង (សុរាមេរយមជ្ជប្បមាទដ្ឋានា ) គេមានជំនឿជឿ​ថា​ ពេល​កើត​មក នោះ​នឹង​ក្លាយ​ជា​មនុស្ស​ឆ្លាត មាន​គំនិត​ដ៏​អស្ចារ្យ មិន​ងាយ​ភ្លេច​អ្វីងាយៗឡើយ៕", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងពីអត្ថប្រយោជន៍នៃការរក្សាសីល និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃពិធីបុណ្យចូលឆ្នាំខ្មែរ ៣ យ៉ាងគឺ\n១. ប្រវត្តិពិធីបុណ្យចូលឆ្នាំខ្មែរ\nទាក់ទងនិងរឿងធម្មបាលកុមារ ពេលនោះ កបិលមហាព្រហ្ម បានជ្រាបព័ត៌‌មានក៏ចុះមកសួរបញ្ហា នឹងធម្មបាលកុមារ ចំនួន៣ប្រស្នា ដោយសន្យាថា ប្រសិនបើ ធម្មបាលកុមារ អាចដោះប្រស្នាបាន កបិលមហាព្រហ្ម នឹងកាត់ព្រះសិរសាទ្រង់ដើម្បី បូជាចំពោះធម្មបាលកុមារ ប៉ុន្តែប្រសិនបើធម្មបាលកុមារ មិនអាចដោះស្រាយប្រស្នានោះរួច កបិលមហាព្រហ្មនឹងកាត់ក្បាលធម្មបាលកុមារវិញ ។ \tដែលនៅពេលនោះកបិលមហាព្រហ្មក៏បានភ្នាល់ចាញ់ធម្មបាលកុមារ ក៏សុខចិត្តកាត់ក្បាលតាមការភ្នាល់។ កបិលមហាព្រហ្ម ហៅទេពធីតាទាំង៧អង្គដែលជាបាទបរិចាវិកា ព្រះឥន្ទ្រ មកប្រាប់ថា ឥឡូវបិតាត្រូវកាត់ព្រះសិរសាដើម្បីបូជាចំពោះធម្មបាលកុមារ តែបើដាក់ក្បាលនោះលើផែនដី នោះនឹងកើតជាភ្លើងឆេះទាំងលោកធាតុ បើបោះទៅលើអាកាសនឹងនាំឲ្យរាំងភ្លៀង បើចោលក្នុងមហាសមុទ្រនោះទឹកនឹងរីងស្ងួតហួតអស់។ ដូច្នេះសូមឲ្យកូនទាំង៧អង្គ យកពានមកទទួលព្រះសិរសាបិតា។\n២. ទំនៀមទំលាប់បុណ្យចូលឆ្នាំខ្មែរ\nទំនៀមពិធីចូលឆ្នាំប្រព្រឹត្តទៅចំនួន៣ថ្ងៃ។ ថ្ងៃដំបូងជាថ្ងៃមហាសង្ក្រាន្ត, ថ្ងៃទី២ ជាថ្ងៃ វនបត, ថ្ងៃទី៣ ជាថ្ងៃឡើងស័ក ។ រីឯការកំណត់ខែ ថ្ងៃ ម៉ោង នាទីដែលឆ្នាំចាស់ត្រូវផុតកំណត់ ហើយទេព្តាឆ្នាំថ្មីត្រូវចុះមកទទួលតំណែងពីទេព្តាឆ្នាំចាស់នោះ គេអាចដឹងបានដោយប្រើក្បួនហោរាសាស្ត្របុរាណ គឺក្បួនមហាសសង្ក្រាន្ត ។\n៣. ការធ្វើពិធីបុណ្យចូលឆ្នាំខ្មែរ\nបុណ្យចូលឆ្នាំខ្មែរ ជាបុណ្យប្រពៃណីជាតិ ដែលប្រជាជននៅក្នុងប្រទេសកម្ពុជា តែងតែប្រារព្ធធ្វើជារៀងរាល់ឆ្នាំ។ នៅក្នុងពិធីបុណ្យចូលឆ្នាំខ្មែរ មានការរៀបចំដូចតទៅ៖ ពិធីបុណ្យចូលឆ្នាំ ប្រព្រឹត្ដទៅ៣ថ្ងៃ គឺនៅថ្ងៃទី១៣, ១៤, ឬ ១៥ ខែ មេសា ព្រោះជារដូវកាលដែលប្រជាជនខ្មែរ មានពេលទំនេរពីការប្រមូលផលស្រូវ និង ដំណាំកសិកម្មផ្សេងៗ។ មុនពេលប្រារព្ធ ពិធីបុណ្យចូលឆ្នាំ១ ឬ២ថ្ងៃ ប្រជាជនខ្មែរតែងតែនាំគ្នា សំអាត តុបតែងផ្ទះសម្បែង និង រៀបចំគ្រឿងសម្ភារៈផ្សេងៗ ដើម្បីត្រៀមទទួលទេវតាឆ្នាំថ្មី។", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹង និង សប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃព្រះធម៌ ៣ យ៉ាងគឺ\n១. សីលធម៌ ដែលផ្តោតលើការអប់រំខ្លួនឲ្យប្រព្រឹត្ត កាយ វាចា ចិត្ត វៀរចាកអំពើអាក្រក់ បាប)។\n២. សុជីវធម៌ ដែលសំដៅទៅលើច្បាប់អប់រំខ្លួន ដើម្បីរក្សាដំណើរជីវិត ឲ្យប្រពៃសមសួន ដូចជាការប្រើកាយ វាចា តាមវ័យ ឋានៈ និងទីកន្លែងជាដើម។\n៣. ចរិយាធម៌ សំដៅការអប់រំឥរិយាមារយាទ ឱ្យត្រូវតាមគន្លងច្បាប់ មានការគោរពស្រឡាញ់ពីអ្នកដទៃ មានសីលធម៌ សម្រាប់ខ្លួនឯង គ្រួសារ និងសង្គម...។", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹង និង សប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃព្រះធម៌ ៣ ចំណុចគឺ\n១ កូនល្អ\nជាកូនដែលមានអត្តចរិកស្លួតបូត សុភាពរាបសា ទន់ភ្លន់\nស្តាប់ដំបូន្មានឪពុកម្តាយ ចាស់ទុំ ចាស់ព្រឹទ្ធាចរ្យ ព្រះសង្ឃ\nស្រលាញ់ពលកម្ម អនាម័យ ការពារបរិស្ថាន\nចូលចិត្តអប់រំកាយ កីឡា ដើម្បីសុខភាព\nចេះសន្សំសំចៃថវិកា និង ថែរក្សាសម្ភារ\nចេះជួយរក្សាកិត្តិយលគ្រួសារ\n២ សិស្សល្អ\nមានសេចក្តីព្យាយាមរៀនសូត្រ\nគោរពបទបញ្ជាផ្ទៃក្នុងសាលា\nមានស្មារតីស្រាវជ្រាវ\nចូលរួមសកម្មភាពសង្គម\nមិនបង្កការលំបាកដល់សាលា\nជួយថែរក្សាបរិស្ថានសាលា\n៣ មិត្តល្អ\nអប់ខ្លួនឱ្យបានល្អធ្វើជាគំរូដល់មិត្តភក្តិ\nមានទំនាក់ទំនងល្អជាមួយមិត្តភក្តិទាំងក្នុងនិងក្រៅថ្នាក់\nចេះដាស់តឿន មិត្តភក្តិដែលគេចឬបោះបង់ការសិក្សា\nមានចិត្តអំណត់រាល់ភាពមិនល្អ ឬ បាតុភាពមិនល្អ\nមិនរើសអើងចំពោះមិត្តភក្តិ", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងពីអត្ថប្រយោជន៍នៃការធ្វើជាកួនល្អ សិស្សល្អ មិត្តល្អ និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃផលបុណ្យ ផលបាប មាន៖\n១. ផលបុណ្យ (អំពើល្អ)\n........\n២. ផលបាប (អំពើអាក្រក់)\n........", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងអំពីផលបុណ្យ ផលបាប និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"], ["ព្រះធម្មកថិកបានសម្ដែងសង្ខេបឡើងវិញ នូវខ្លឹមសារនៃព្រះធម៌ ដូចខាងក្រោម៖\nគុណមាតាបិតា\nគុណគ្រូ\nការសេពគប់មិត្ត\nការរក្សាសីល៥\nបុណ្យចូលឆ្នាំខ្មែរ\nសីលធម៌ សុជីវធម៌ និងចរិយាធម៌\nកូនល្អ សិស្សល្អ និងមិត្តល្អ\nផលបុណ្យ និងផលបាប\nព្រះធម្មកថិក ព្រះអង្គក៏បានសង្កត់ធ្ងន់លើការសិក្សារបស់សិស្សានុសិស្យ ឲ្យខិតខំប្រឹងប្រែងសិក្សារៀនសូត្រ ព្រោះមានការសិក្សាឲ្យមានចំណេះដឹងក្នុងខ្លួនទេ ដែលអាចជួយខ្លួនឯង ក្រុមគ្រួសារ និងសង្គមជាតិបាន។ និងពន្យល់អំពីការប្រតិបត្តិខ្លួន ដើម្បីឲ្យក្លាយជាសិស្សល្អ និងជាសិស្សពូកែ ត្រូវអនុវត្តមាគ៌ាដូចជា ៖\nត្រូវប្រកាន់ភ្ជាប់នូវវិន័យ\nយកចិត្តទុកដាក់លើការសិក្សា\nមានធម៌របស់អ្នកប្រាជ្ញ ( សុ ចិ បុ លិ )", "ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹងខ្លឹមសារនៃព្រះធម៌ខាងលើ និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។"]];
+const DH_GRADES=[3,4,5,6];
+function dhDefault(r){const i=DHAMMA.indexOf(r.t);const c=i>=0?DH_CONTENT[i]:['ព្រះធម្មកថិកបានសម្ដែងអំពី ខ្លឹមសារនៃព្រះធម៌ មាន៖\n១. ........\n២. ........','ក្រោយពីព្រះអង្គធម្មកថិក សម្តែងធម្មទេសនាចប់ លោកយាយ លោកតា លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស ទាំងអស់មានការយល់ដឹង និងសប្បាយរីករាយជ្រះថ្លាក្នុងធម៌ គ្រប់ៗគ្នា។'];return {content:c[0],concl:c[1]}}
+function dhRep(i){const r=S.dham[i];if(!r)return null;if(!r.rep)r.rep={lunar:'',solar:'',speaker:'',monks:'',el:{t:'',f:''},te:{t:'',f:''},stu:{},grades:[...DH_GRADES],inclMonks:true,...dhDefault(r)};return r.rep}
+function dhTotals(R){const rows=[{l:'ព្រះសង្ឃចំនួន',t:num(R.monks),f:0,u:'អង្គ',monk:true},{l:'លោកតា លោកយាយ',t:num(R.el.t),f:num(R.el.f)},{l:'លោកគ្រូ អ្នកគ្រូ',t:num(R.te.t),f:num(R.te.f)}];
+  R.grades.forEach(g=>{const d=R.stu[g]||{};rows.push({l:`សិស្សថ្នាក់ទី${kdAlways(g)} ចំនួន`,t:num(d.t),f:num(d.f),g})});
+  const ppl=rows.filter(x=>!x.monk),T={t:ppl.reduce((a,x)=>a+x.t,0)+(R.inclMonks?num(R.monks):0),f:ppl.reduce((a,x)=>a+x.f,0),s:rows.filter(x=>x.g).reduce((a,x)=>a+x.t,0),sf:rows.filter(x=>x.g).reduce((a,x)=>a+x.f,0)};return {rows,T}}
+function repDh(i){const r=S.dham[i];if(!r)return '';const R=dhRep(i),{rows,T}=dhTotals(R),st=S.settings;
+  let h=rHead('២.៩.២',['របាយការណ៍ស្ដីពី ការនិមន្តព្រះសង្ឃប្រទានធម្មទេសនា អប់រំទូន្មានដល់សិស្សានុសិស្ស']);
+  const solar=R.solar||(r.d?`ថ្ងៃទី ${r.d}`:'ថ្ងៃទី.......');
+  h+=`<div class="lt"><p>${esc(R.lunar||'ថ្ងៃ........ ខែ........ ឆ្នាំ........ ព.ស ........')} ត្រូវនឹង${esc(kd(solar))} លោកនាយក នាយករង និងលោកគ្រូអ្នកគ្រូនៃ${esc(st.school)} បាននិមន្ត ${esc(R.speaker||S.dhSpeaker||'..................')} មកសម្តែងព្រះធម៌ទេសនា ដើម្បីអប់រំអំពី ${esc(r.t)} ដល់សិស្សានុសិស្ស ដោយមានសមាសភាពចូលរួមខាងក្រោម ៖</p>
+  <div style="margin-inline-start:1.2cm">${rows.map((x,k)=>`<div>${kdAlways(k+1)}. ${esc(x.l)} ${kd(x.t)} ${x.u||'នាក់'}${x.monk?'':` ស្រី ${kd(x.f)} នាក់`}</div>`).join('')}
+  <div style="margin-top:4px"><b>សរុប ${kd(T.t)} ${R.inclMonks?'អង្គ/នាក់':'នាក់'} ស្រី ${kd(T.f)} នាក់</b> (ក្នុងនោះសិស្ស ${kd(T.s)} នាក់ ស្រី ${kd(T.sf)} នាក់)។</div></div>
+  ${String(R.content||'').split('\n').filter(x=>x.trim()).map(x=>/^[១-៩0-9]+[\.\s]/.test(x.trim())?`<p style="text-indent:0;margin-inline-start:.6cm"><b>${fill(x)}</b></p>`:`<p>${fill(x)}</p>`).join('')}
+  ${paras(R.concl)}</div>`;
+  return h+repFoot()}
+function repDhSum(){const L=S.dham.map((r,i)=>({r,R:dhRep(i)})).map(o=>({...o,...dhTotals(o.R)}));
+  const tot=k=>L.reduce((a,o)=>a+o.T[k],0),sum=f=>L.reduce((a,o)=>a+f(o),0);
+  let h=rHead('២.៩.២',['របាយការណ៍សរុបស្ដីពី ការនិមន្តព្រះសង្ឃប្រទានធម្មទេសនា អប់រំសិស្សានុសិស្ស',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">កាលបរិច្ឆេទ</th><th rowspan="2">ប្រធានបទ</th><th rowspan="2">ព្រះសង្ឃ<br>(អង្គ)</th><th colspan="2">លោកតា លោកយាយ</th><th colspan="2">លោកគ្រូ អ្នកគ្រូ</th><th colspan="2">សិស្ស</th><th colspan="2">សរុប</th></tr><tr>${'<th>សរុប</th><th>ស្រី</th>'.repeat(4)}</tr></thead><tbody>
+  ${L.map((o,i)=>`<tr><td>${kd(i+1)}</td><td>${esc(kd(o.r.d))}</td><td class="l">${esc(o.r.t)}</td><td>${kd(num(o.R.monks))}</td><td>${kd(num(o.R.el.t))}</td><td>${kd(num(o.R.el.f))}</td><td>${kd(num(o.R.te.t))}</td><td>${kd(num(o.R.te.f))}</td><td>${kd(o.T.s)}</td><td>${kd(o.T.sf)}</td><td>${kd(o.T.t)}</td><td>${kd(o.T.f)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">សរុប ${kd(L.length)} លើក</td><td>${kd(sum(o=>num(o.R.monks)))}</td><td>${kd(sum(o=>num(o.R.el.t)))}</td><td>${kd(sum(o=>num(o.R.el.f)))}</td><td>${kd(sum(o=>num(o.R.te.t)))}</td><td>${kd(sum(o=>num(o.R.te.f)))}</td><td>${kd(tot('s'))}</td><td>${kd(tot('sf'))}</td><td>${kd(tot('t'))}</td><td>${kd(tot('f'))}</td></tr>
+  <tr><td colspan="3">មធ្យមភាគក្នុងមួយលើក</td><td colspan="5"></td><td>${kd(L.length?Math.round(tot('s')/L.length):0)}</td><td></td><td>${kd(L.length?Math.round(tot('t')/L.length):0)}</td><td></td></tr></tbody></table>`;
+  return h+repFoot()}
+EX.dr={h:()=>{if(!S.dham.length)return `<div class="note warn">មិនទាន់មានផែនការធម៌ទេសនា — សូមបង្កើតនៅផ្ទាំង «២.៩.២ ផែនការធម៌ទេសនា» ជាមុន។</div>`;
+  const i=Math.min(+(S.ui.dri||0),S.dham.length-1);S.ui.dri=i;const R=dhRep(i),{T}=dhTotals(R),p=`dham.${i}.rep`;
+  return `<div class="row"><label class="f">លើកទី<select data-ui="dri">${S.dham.map((r,k)=>`<option value="${k}" ${k===i?'selected':''}>${kdAlways(k+1)}. ${esc(r.d)} — ${esc(r.t)}</option>`).join('')}</select></label>${fld('ធម្មកថិក (លំនាំដើមគ្រប់លើក)','dhSpeaker')}</div>
+  <div class="grid" style="margin-top:8px">${fld('ថ្ងៃខែចន្ទគតិ (ឧ. ថ្ងៃសុក្រ ៨កើត ខែកត្តិក ...)',p+'.lunar')}<label class="f">ថ្ងៃខែសុរិយគតិ${inp(p+'.solar','','text',`placeholder="ថ្ងៃទី ${esc(S.dham[i].d)}"`)}</label><label class="f">ធម្មកថិក (លើកនេះ)${inp(p+'.speaker','','text',`placeholder="${esc(S.dhSpeaker||'')}"`)}</label></div>
+  <h3>សមាសភាពចូលរួម</h3><div class="row"><button class="btn s o" data-act="dhenrol">យកចំនួនសិស្សពីបញ្ជីថ្នាក់</button><button class="btn s o" data-act="dhprev">ចម្លងចំនួនពីលើកមុន</button>${chk(p+'.inclMonks','រាប់ព្រះសង្ឃចូលក្នុងសរុប (អង្គ/នាក់)')}</div>
+  <div class="row" style="margin-top:8px">${fld('ព្រះសង្ឃ (អង្គ)',p+'.monks','number')}${fld('លោកតា លោកយាយ',p+'.el.t','number')}${fld('— ស្រី',p+'.el.f','number')}${fld('លោកគ្រូ អ្នកគ្រូ',p+'.te.t','number')}${fld('— ស្រី',p+'.te.f','number')}</div>
+  <div style="margin-top:6px"><b>ថ្នាក់ចូលរួម</b>${gradeChecks(p+'.grades')}</div><div class="row" style="margin-top:6px">${R.grades.map(g=>`<div class="card" style="padding:8px;margin:0"><b>ថ្នាក់ទី${kdAlways(g)}</b><div class="row">${fld('សរុប',`${p}.stu.${g}.t`,'number')}${fld('ស្រី',`${p}.stu.${g}.f`,'number')}</div></div>`).join('')}</div>
+  <div id="dhT" class="note"></div>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><h3 style="margin:0">ខ្លឹមសារធម៌</h3><button class="btn s o" data-act="dhtpl">យកខ្លឹមសារគំរូតាមប្រធានបទ</button></div>
+  ${ta(p+'.content','មួយបន្ទាត់ = មួយកថាខណ្ឌ · បន្ទាត់ចាប់ផ្ដើមដោយលេខ (១. ២. ...) = ចំណងជើងរង',220)}${ta(p+'.concl','សេចក្តីបញ្ចប់',80)}`},
+ c:()=>{if(!S.dham.length)return;const i=+(S.ui.dri||0),{T}=dhTotals(dhRep(i));const e=document.getElementById('dhT');if(e)e.innerHTML=`សរុប <b>${T.t}</b> ${dhRep(i).inclMonks?'អង្គ/នាក់':'នាក់'} · ស្រី <b>${T.f}</b> នាក់ · សិស្ស ${T.s} ស្រី ${T.sf}`;currentReports=()=>[repDh(i)]}};
+EX.ds={h:()=>`<p class="lead" style="margin:0">តារាងសរុបគ្រប់លើកនៃការនិមន្តព្រះសង្ឃសម្តែងធម៌ទេសនា (យកពីរបាយការណ៍នីមួយៗ)។ ចុច «បោះពុម្ព» លើផ្ទាំង «របាយការណ៍ធម៌ទេសនា» ដើម្បីបោះពុម្ពគ្រប់លើកក្នុងពេលតែមួយ ៖</p><div class="row" style="margin-top:8px"><button class="btn s" data-act="dhall">បោះពុម្ពរបាយការណ៍ទាំង ${kdAlways(S.dham.length)} លើក</button></div>`,c:()=>{currentReports=()=>[repDhSum()]}};
+
+
+/* ================= 2.4.2 parent meeting reports (linked to the slow-learner tracker 2.8.2) ================= */
+const MEET_SOLS='ក្នុងម៉ោងសិក្សានីមួយៗ លោកគ្រូ អ្នកគ្រូត្រូវយកចិត្តទុកដាក់ចំពោះសិស្សរៀនយឺត ដោយដាក់កិច្ចការឲ្យពួកគាត់ធ្វើឲ្យស្របទៅនឹងសមត្ថភាព ដើម្បីឲ្យពួកគាត់មានភាពក្លាហានក្នុងការចូលរួមសកម្មភាពរៀនសូត្រ។\nដាក់ពួកគាត់នៅក្បែរសិស្សរៀនពូកែ ដើម្បីឲ្យសិស្សរៀនពូកែអាចជួយពួកគាត់បានមួយផ្នែកធំ។\nមាតាបិតា អ្នកអាណាព្យាបាលត្រូវជំរុញការរៀនសូត្ររបស់កុមាររៀនយឺត ដោយមិនប្រើអំពើហិង្សា ត្រូវណែនាំលើកទឹកចិត្តពួកគាត់ឲ្យយល់ពីតម្លៃនៃការសិក្សា ហើយយកចិត្តទុកដាក់រៀនសូត្រដូចកុមារដទៃទៀតផងដែរ។';
+const MEET_CLOSE='ជាចុងក្រោយ អង្គប្រជុំទាំងមូលមានការប្តេជ្ញាខ្ពស់ចំពោះដំណោះស្រាយខាងលើ និងបានបញ្ចប់ទៅដោយបរិយាកាសសោមនស្សរីករាយ។';
+const meetGroups=()=>[[1,S.meet.g1,S.meet.gr1||[1,2,3]],[2,S.meet.g2,S.meet.gr2||[4,5,6]]];
+function meetYear(m){const y0=num((String(S.settings.year).match(/[\d០-៩]{4}/)||[''])[0])||today().y;return m>=10?y0:y0+1}
+function meetRep(m,g){S.meetRep=S.meetRep||{};const k=m+'_'+g;if(!S.meetRep[k])S.meetRep[k]={lunar:'',chair:'',pt:'',pf:'',sols:MEET_SOLS,close:MEET_CLOSE};return S.meetRep[k]}
+function meetNums(m,grades){const mi=SYM.indexOf(+m);return grades.map(g=>({g,...slowCell(mi,g)}))}
+function repMeet(m,gi){const G=meetGroups().find(x=>x[0]===gi),grades=G[2],R=meetRep(m,gi),st=S.settings,day=(S.meet.data[m]||{})['d'+gi],y=meetYear(m);
+  const N=meetNums(m,grades),helped=N.some(x=>x.it||x.iF),T=sumRows(N,['it','iF','nt','nf']),chair=R.chair||st.director||'..................';
+  const lv=`ថ្នាក់ទី${grades.map(kdAlways).join(' ')}`;
+  let h=rHead('២.៤.២',['របាយការណ៍ស្ដីពី ៖',`ការជួបប្រជុំជាមួយមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស${lv} ប្រចាំខែ${mName(m)} ឆ្នាំ${kdAlways(y)}`]);
+  h+=`<div class="lt"><p>${esc(R.lunar||'ថ្ងៃ........ ខែ........ ឆ្នាំ........ ព.ស ........')} ត្រូវនឹងថ្ងៃទី ${day?kdAlways(String(day).padStart(2,'0')):'.......'} ខែ${mName(m)} ឆ្នាំ ${kdAlways(y)} នៅ${esc(st.school)} បានបើកការប្រជុំតាមផែនការសកម្មភាពប្រចាំឆ្នាំសិក្សា ${esc(yr())} ដើម្បីពិនិត្យតាមដានការរៀនសូត្ររបស់សិស្សានុសិស្ស ជាពិសេសសិស្សរៀនយឺត។ ការប្រជុំនេះស្ថិតក្រោមការដឹកនាំរបស់ ${esc(chair)} នាយកសាលា និងជាប្រធានអង្គប្រជុំ${R.pt?` ដោយមានមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស${lv} ចូលរួមចំនួន ${kd(R.pt)} នាក់ ស្រី ${kd(num(R.pf))} នាក់`:''}។</p>
+  <p>ជាកិច្ចចាប់ផ្តើម ${esc(chair)} ប្រធានអង្គប្រជុំ មានមតិស្វាគមន៍ និងបានបង្ហាញវត្ថុបំណងនៃការប្រជុំថ្ងៃនេះ គឺដើម្បីរួមគ្នាពិនិត្យតាមដានការរៀនសូត្ររបស់សិស្សានុសិស្ស និងរួមគ្នាជំរុញសិស្សរៀនយឺតឲ្យរៀនទាន់គេ ដែលក្នុងនោះរួមមាន ៖</p>
+  <div style="margin-inline-start:1.2cm">${helped?N.map(x=>`<div>ថ្នាក់ទី${kdAlways(x.g)} ជួយបាន ${kd(x.it)} នាក់ ស្រី ${kd(x.iF)} នាក់</div>`).join('')+`<div><b>(សរុបរួមទាំង${kdAlways(grades.length)}កម្រិត ជួយបាន ${kd(T.it)} នាក់ ស្រី ${kd(T.iF)} នាក់)</b></div><div style="height:6px"></div>`:''}
+  ${N.map(x=>`<div>ថ្នាក់ទី${kdAlways(x.g)} ធ្លាក់មធ្យមភាគ សរុប ${kd(x.nt)} នាក់ ស្រី ${kd(x.nf)} នាក់</div>`).join('')}<div><b>(សរុបរួមទាំង${kdAlways(grades.length)}កម្រិត ធ្លាក់មធ្យមភាគ ${kd(T.nt)} នាក់ ស្រី ${kd(T.nf)} នាក់)</b></div></div>
+  <p>បន្ទាប់មក សមាជិក សមាជិកាអង្គប្រជុំ បានពិភាក្សាគ្នារកដំណោះស្រាយក្នុងការជួយសិស្សរៀនយឺតទាំងអស់នេះឲ្យរៀនទាន់គេ តាមមធ្យោបាយផ្សេងៗដែលអាចធ្វើទៅបាន។ ក្រោយពីការពិភាក្សាគ្នាយ៉ាងយកចិត្តទុកដាក់រួចមក អង្គប្រជុំបានរកឃើញចំណុចល្អៗមួយចំនួន រួមមាន ៖</p>
+  ${String(R.sols||'').split('\n').filter(x=>x.trim()).map((x,i)=>`<p>${kdAlways(i+1)}. ${fill(x.replace(/^[០-៩0-9]+\.\s*/,''))}</p>`).join('')}${paras(R.close)}</div>`;
+  return h+repFoot()}
+function repMeetSum(){const rows=[];S.meet.months.forEach(m=>meetGroups().forEach(([gi,label,grades])=>{const N=meetNums(m,grades),T=sumRows(N,['st','sf','it','iF','nt','nf']);rows.push({m,gi,label,day:(S.meet.data[m]||{})['d'+gi],...T,pt:num(meetRep(m,gi).pt),pf:num(meetRep(m,gi).pf)})}));
+  let h=rHead('២.៤.២',['របាយការណ៍សរុបស្ដីពី ការជួបប្រជុំជាមួយមាតាបិតា អ្នកអាណាព្យាបាលសិស្ស',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ខែ</th><th rowspan="2">ថ្ងៃទី</th><th rowspan="2">កម្រិតថ្នាក់</th><th colspan="2">មាតាបិតាចូលរួម</th><th colspan="2">សិស្សរៀនយឺតដើមខែ</th><th colspan="3">ជួយបាន</th><th colspan="2">នៅសល់ (ធ្លាក់មធ្យមភាគ)</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>ភាគរយ</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${kd(i+1)}</td><td>${mName(r.m)}</td><td>${r.day?kd(r.day):''}</td><td>${esc(r.label)}</td><td>${r.pt?kd(r.pt):''}</td><td>${r.pt?kd(r.pf):''}</td><td>${kd(r.st)}</td><td>${kd(r.sf)}</td><td>${kd(r.it)}</td><td>${kd(r.iF)}</td><td>${fp(pct(r.it,r.st))}</td><td>${kd(r.nt)}</td><td>${kd(r.nf)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="4">សរុប ${kd(rows.length)} លើក</td><td>${kd(rows.reduce((a,r)=>a+r.pt,0))}</td><td>${kd(rows.reduce((a,r)=>a+r.pf,0))}</td><td colspan="2"></td><td>${kd(rows.reduce((a,r)=>a+r.it,0))}</td><td>${kd(rows.reduce((a,r)=>a+r.iF,0))}</td><td colspan="3"></td></tr></tbody></table>`;
+  return h+repFoot()}
+EX.mr={h:()=>{const M=S.meet.months;if(!M.includes(+S.ui.mm))S.ui.mm=M[0];const m=+S.ui.mm,gi=+(S.ui.mg||1),G=meetGroups().find(x=>x[0]===gi),grades=G[2];
+  const miss=grades.filter(g=>!S.club.slowGrades.map(Number).includes(g));if(miss.length){S.club.slowGrades=[...new Set([...S.club.slowGrades.map(Number),...grades])].sort();save()}
+  const R=meetRep(m,gi),p=`meetRep.${m}_${gi}`,day=(S.meet.data[m]||{})['d'+gi];
+  return `<div class="row">${monSel('mm',M)}<div class="tabs2" style="margin:0">${meetGroups().map(([k,l])=>`<button data-mg="${k}" class="${k===gi?'on':''}">ថ្នាក់ទី${esc(l)}</button>`).join('')}</div></div>
+  <div class="note">ថ្ងៃប្រជុំ ៖ <b>${day?`ថ្ងៃទី ${day} ខែ${mName(m)} ${meetYear(m)}`:'មិនទាន់កំណត់ក្នុងផែនការ'}</b> (យកពីផ្ទាំង «២.៤.២ ផែនការជួបមាតាបិតា»)។ ចំនួនសិស្សរៀនយឺតចែករំលែកជាមួយ <a href="#s282">២.៨.២</a> — កែទីនេះ ឬទីនោះក៏បាន។</div>
+  <div class="grid">${fld('ថ្ងៃខែចន្ទគតិ (ឧ. ថ្ងៃសៅរ៍ ៦រោច ខែមិគសិរ ...)',p+'.lunar')}<label class="f">ប្រធានអង្គប្រជុំ${inp(p+'.chair','','text',`placeholder="${esc(S.settings.director)}"`)}</label>${fld('មាតាបិតាចូលរួម សរុប (ជាជម្រើស)',p+'.pt','number')}${fld('— ស្រី',p+'.pf','number')}</div>
+  <div class="scroll" style="margin-top:10px"><table class="ed"><thead><tr><th rowspan="2">កម្រិត</th><th colspan="2">សិស្សរៀនយឺតដើមខែ</th><th colspan="2">ជួយបានក្នុងខែនេះ</th><th colspan="2">នៅសល់ (ធ្លាក់មធ្យមភាគ)</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ស្រី</th></tr></thead><tbody>
+  ${meetNums(m,grades).map(x=>`<tr><td>ទី${kdAlways(x.g)}</td>${['st','sf'].map(k=>`<td>${inp(`club.slow.${m}.${x.g}.${k}`,'n','number',`placeholder="${x[k]}"`)}</td>`).join('')}${['it','iF'].map(k=>`<td>${inp(`club.slow.${m}.${x.g}.${k}`,'n','number')}</td>`).join('')}<td class="c" data-c="mn${x.g}"></td><td class="c" data-c="mf${x.g}"></td></tr>`).join('')}</tbody></table></div>
+  <div class="note">«ដើមខែ» ទុកទទេ = យកចំនួន «នៅសល់» ពីខែមុនដោយស្វ័យប្រវត្តិ។ នៅសល់ = ដើមខែ − ជួយបាន។</div><div id="chk"></div>
+  ${ta(p+'.sols','ដំណោះស្រាយ (មួយបន្ទាត់ = មួយចំណុច · លេខរៀងដាក់ស្វ័យប្រវត្តិ)',130)}${ta(p+'.close','សេចក្តីបញ្ចប់',60)}
+  <div class="row"><button class="btn s o" data-act="meetsols">ប្រើដំណោះស្រាយ & សេចក្តីបញ្ចប់នេះ សម្រាប់គ្រប់លើក</button><button class="btn s" data-act="meetall">បោះពុម្ពរបាយការណ៍ប្រជុំទាំងអស់ (${S.meet.months.length*2} លើក)</button></div>`},
+ c:()=>{const m=+S.ui.mm,gi=+(S.ui.mg||1),grades=meetGroups().find(x=>x[0]===gi)[2],N=meetNums(m,grades);N.forEach(x=>{setC('mn'+x.g,x.nt);setC('mf'+x.g,x.nf)});
+  const bad=N.filter(x=>x.nt<0||x.nf<0||x.sf>x.st||x.iF>x.it).map(x=>x.g);const e=document.getElementById('chk');if(e)e.innerHTML=bad.length?`<div class="note warn">ថ្នាក់ទី${bad.join(', ')} ៖ ចំនួនជួយបានលើសចំនួនសិស្សរៀនយឺត ឬស្រីលើសសរុប។</div>`:'';
+  currentReports=()=>[repMeet(m,gi)]}};
+EX.ms={h:()=>`<p class="lead" style="margin:0">តារាងសរុបគ្រប់លើកនៃការជួបប្រជុំមាតាបិតា ទាំងពីរក្រុមថ្នាក់ ពេញមួយឆ្នាំ (យកពីផែនការ និងតារាងសិស្សរៀនយឺត)។</p>`,c:()=>{currentReports=()=>[repMeetSum()]}};
+
+
+/* ================= 2.8.1 monthly competition narrative report ================= */
+const WD=['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+function compRep(m){S.comp.rep=S.comp.rep||{};if(!S.comp.rep[m])S.comp.rep[m]={lunar:'',day:'',start:'',end:''};return S.comp.rep[m]}
+const compCfg=()=>{S.comp.cfg=S.comp.cfg||{start:'២ ម៉ោង ១៥ នាទី រសៀល',end:'៤ ម៉ោង ៥០ នាទី រសៀល',rd:'១ នាទី',md:'៤៥ នាទី'};return S.comp.cfg};
+function compWeekday(m){const R=compRep(m),d=num(R.day);if(!d)return '';const t=new Date(meetYear(m),m,d);return t.getMonth()===m?WD[t.getDay()]:'?'}
+function compCount(m){const R=S.comp.res[m]||{};let r=0,mm=0;clsIn(S.comp.grades).forEach(c=>{const d=R[c.id]||{};if(d.r)r++;if(d.m)mm++});return {r,m:mm}}
+function repCompMonth(m){const R=compRep(m),C=compCfg(),st=S.settings,gs=S.comp.grades.map(Number).sort(),y=meetYear(m),wd=compWeekday(m),n=compCount(m);
+  const lv=gs.length?`ពីថ្នាក់ទី${kdAlways(gs[0])} ដល់ថ្នាក់ទី${kdAlways(gs.at(-1))}`:'';
+  let h=rHead('២.៨.១',['របាយការណ៍ស្ដីពី ៖',`ការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យា ប្រចាំខែ${mName(m)} ឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<div class="lt"><p>យោងផែនការសកម្មភាពប្រចាំឆ្នាំសិក្សា ${esc(yr())} ស្តីពីការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យាប្រចាំឆ្នាំ។ នៅ${esc(st.school)} ${esc(R.lunar||(wd?'ថ្ងៃ'+wd+' ........ ខែ........ ឆ្នាំ........ ព.ស ........':'ថ្ងៃ........ ខែ........ ឆ្នាំ........ ព.ស ........'))} ត្រូវនឹងថ្ងៃទី ${R.day?kdAlways(String(R.day).padStart(2,'0')):'.......'} ខែ${mName(m)} ឆ្នាំ ${kdAlways(y)} វេលាម៉ោង ${esc(R.start||C.start)} បានធ្វើការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យា ${lv} ប្រចាំខែ${mName(m)} តាមកម្មវិធី ៖</p>
+  <p>១. ប្រកួតប្រជែងអំណាន បេក្ខជនម្នាក់ៗមានរយៈពេលអាន (${esc(C.rd)})${n.r?` · បេក្ខជនចំនួន ${kd(n.r)} នាក់`:''}</p><p>២. ប្រកួតប្រជែងធ្វើលំហាត់គណិតវិទ្យា មានរយៈពេល (${esc(C.md)})${n.m?` · បេក្ខជនចំនួន ${kd(n.m)} នាក់`:''}</p>
+  <p>ការធ្វើតេស្តប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យា បានបញ្ចប់នៅម៉ោង ${esc(R.end||C.end)} ប្រកបដោយតម្លាភាព និងស្មារតីទទួលខុសត្រូវខ្ពស់ ព្រមទាំងលទ្ធផលមានតារាងជូនភ្ជាប់។</p></div>`;
+  return h+repFoot()}
+function repCompYear(){const M=S.comp.months.filter(m=>SYM.includes(m));
+  let h=rHead('២.៨.១',['របាយការណ៍សរុបស្ដីពី ការប្រកួតប្រជែងអំណាន និងធ្វើលំហាត់គណិតវិទ្យា',`ឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">ខែ</th><th rowspan="2">កាលបរិច្ឆេទ</th><th colspan="2">ចំនួនបេក្ខជន</th>${S.comp.grades.map(g=>`<th colspan="2">ជ័យលាភីថ្នាក់ទី${kdAlways(g)}</th>`).join('')}</tr><tr><th>អំណាន</th><th>គណិត</th>${S.comp.grades.map(()=>'<th>អំណាន</th><th>គណិត</th>').join('')}</tr></thead><tbody>
+  ${M.map((m,i)=>{const R=compRep(m),n=compCount(m),W=S.comp.res[m]||{};return `<tr><td>${kd(i+1)}</td><td>${mName(m)}</td><td>${R.day?`${compWeekday(m)} ${kd(R.day)}/${kd(m+1)}/${kd(meetYear(m))}`:''}</td><td>${kd(n.r)}</td><td>${kd(n.m)}</td>${S.comp.grades.map(g=>`<td class="l">${esc((W['g'+g]||{}).r)}</td><td class="l">${esc((W['g'+g]||{}).m)}</td>`).join('')}</tr>`}).join('')}
+  <tr class="tot"><td colspan="3">សរុប ${kd(M.length)} លើក</td><td>${kd(M.reduce((a,m)=>a+compCount(m).r,0))}</td><td>${kd(M.reduce((a,m)=>a+compCount(m).m,0))}</td><td colspan="${S.comp.grades.length*2}"></td></tr></tbody></table>`;
+  return h+repFoot()}
+EX.crp={h:()=>{const M=S.comp.months;if(!M.includes(+S.ui.cm))S.ui.cm=M[0];const m=+S.ui.cm,p=`comp.rep.${m}`,C=compCfg();compRep(m);
+  return `<div class="row">${monSel('cm',M)}${fld('ថ្ងៃទី (សុរិយគតិ)',p+'.day','number')}<span class="note" id="wd" style="margin:0"></span></div>
+  <div class="grid" style="margin-top:8px">${fld('ថ្ងៃខែចន្ទគតិ (ឧ. ថ្ងៃសុក្រ ៧រោច ខែកត្តិក ...)',p+'.lunar')}<label class="f">ម៉ោងចាប់ផ្ដើម (លើកនេះ)${inp(p+'.start','','text',`placeholder="${esc(C.start)}"`)}</label><label class="f">ម៉ោងបញ្ចប់ (លើកនេះ)${inp(p+'.end','','text',`placeholder="${esc(C.end)}"`)}</label></div>
+  <h3>លំនាំដើមគ្រប់លើក</h3><div class="grid">${fld('ម៉ោងចាប់ផ្ដើម','comp.cfg.start')}${fld('ម៉ោងបញ្ចប់','comp.cfg.end')}${fld('រយៈពេលអានម្នាក់','comp.cfg.rd')}${fld('រយៈពេលធ្វើលំហាត់គណិត','comp.cfg.md')}</div>
+  <div class="row" style="margin-top:10px"><button class="btn s o" data-act="compwith">មើលរបាយការណ៍ + តារាងលទ្ធផលភ្ជាប់</button><button class="btn s" data-act="compall">បោះពុម្ពរបាយការណ៍ទាំង ${kdAlways(M.length)} ខែ (មានលទ្ធផលភ្ជាប់)</button></div>`},
+ c:()=>{const m=+S.ui.cm,w=compWeekday(m),e=document.getElementById('wd');if(e)e.innerHTML=w?`ថ្ងៃនោះជាថ្ងៃ <b>${w}</b> — សូមពិនិត្យថាត្រូវនឹងថ្ងៃខែចន្ទគតិ`:'បញ្ចូលថ្ងៃទី ដើម្បីពិនិត្យថ្ងៃក្នុងសប្តាហ៍';currentReports=()=>S.ui.cwith?[repCompMonth(m),rep281res(m)]:[repCompMonth(m)]}};
+EX.cyr={h:()=>`<p class="lead" style="margin:0">តារាងសរុបការប្រកួតគ្រប់ខែ — ចំនួនបេក្ខជនរាប់ពី «លទ្ធផលប្រចាំខែ» ហើយជ័យលាភីតាមកម្រិតថ្នាក់។</p>`,c:()=>{currentReports=()=>[repCompYear()]}};
+
+
+/* ================= training workshops (letters · attendance · reports) + yearly CPD report ================= */
+const CPD_DEF=['ចូលរៀនវគ្គ អនុវត្តសាលាបឋមសិក្សាស្តង់ដាគំរូ','ចូលរៀនវគ្គ អនុវត្តសាលាផ្តល់សេវាសាធារណៈគំរូ','ចូលរៀនវគ្គ អនុវត្តស្តង់ដាយុទ្ធសាស្ត្រសហគមន៍សាលារៀន និងស្តង់ដាគំរូ','ចូលរៀនវគ្គ ទីប្រឹក្សាគរុកោសល្យ','ចូលរៀនវគ្គ តេស្តហ្មត់ចត់ (ដើមឆ្នាំ ខែ ត្រីមាស ឆមាស និងឆ្នាំ)','ចូលរៀនវគ្គ សាលារៀនគោលដៅ (GEIP-AF)','ចូលរៀនវគ្គ ការប្រើប្រាស់កញ្ចប់សម្ភារៈអំណានថ្នាក់ដំបូង','ចូលរៀនវគ្គ ការប្រើប្រាស់កញ្ចប់សម្ភារៈគណិតវិទ្យាថ្នាក់ដំបូង','ចូលរៀនវគ្គ ការប្រើប្រាស់ថ្នាលបឋម (PLP)'];
+const TR=()=>{S.trn=S.trn||{list:[],cpd:{courses:[...CPD_DEF],done:{},extra:''}};return S.trn};
+const KIND={r:'កញ្ចប់សម្ភារៈអំណានថ្នាក់ដំបូង',m:'កញ្ចប់សម្ភារៈគណិតវិទ្យាថ្នាក់ដំបូង',o:''};
+const isoD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?{y:+m[1],m:+m[2]-1,d:+m[3]}:null};
+const dKh=v=>{const t=isoD(v);return t?`ថ្ងៃទី${kdAlways(String(t.d).padStart(2,'0'))} ខែ${MONTHS[t.m]} ឆ្នាំ${kdAlways(t.y)}`:'ថ្ងៃទី....... ខែ....... ឆ្នាំ.......'};
+function wsDays(w){const a=isoD(w.from),b=isoD(w.to)||a;if(!a)return [];const out=[];let t=new Date(a.y,a.m,a.d);const e=new Date(b.y,b.m,b.d);for(let i=0;i<14&&t<=e;i++){out.push(`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`);t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)}return out}
+function wsRange(w){const a=isoD(w.from),b=isoD(w.to);if(!a)return 'ថ្ងៃទី....... ខែ....... ឆ្នាំ.......';if(!b||w.to===w.from)return dKh(w.from);
+  if(a.y===b.y&&a.m===b.m)return `ថ្ងៃទី${kdAlways(String(a.d).padStart(2,'0'))} ដល់${kdAlways(String(b.d).padStart(2,'0'))} ខែ${MONTHS[a.m]} ឆ្នាំ${kdAlways(a.y)}`;return `${dKh(w.from)} ដល់${dKh(w.to)}`}
+const wsTopic=w=>w.topic||KIND[w.kind]||'..........';
+const wsPart=w=>S.staff.filter(x=>(w.part||[]).includes(x.id));
+function newWs(kind){return {id:uid(),kind,topic:'',code:kind==='r'?'២.១.១':kind==='m'?'២.១.២':'',no:'លេខ៖ .......... ',from:'',to:'',place:'',transport:'ផ្ទាល់ខ្លួន',fac:[],part:S.staff.map(x=>x.id),sched:[],lunarL:'',lunarR:'',pm:true,outcome:''}}
+function repWsLetter(w){const st=S.settings,P=wsPart(w);
+  let h=rHead('',['លិខិតឧទ្ទេសនាម']);h=h.replace('<div class="rp-t">',`<div style="margin:-2px 0 2px">${esc(w.no)}</div><div class="rp-t">`);
+  h+=`<div class="lt"><p>យោង ៖ ផែនការប្រចាំឆ្នាំសិក្សា ${esc(yr())} របស់${esc(st.school)}។</p><p>បុគ្គលិកអប់រំ នៃ${esc(st.school)} ដូចមានរាយនាមខាងក្រោម ត្រូវបានចាត់តាំងឱ្យចូលរួមសិក្ខាសាលាបំប៉នសមត្ថភាព ស្ដីពី «${esc(wsTopic(w))}» ដែលនឹងប្រព្រឹត្តទៅ${esc(wsRange(w).startsWith('ថ្ងៃទី')&&w.to&&w.to!==w.from?'ចាប់ពី':'នៅ')}${esc(wsRange(w))} នៅ${esc(w.place||st.school)} ៖</p>
+  <ol>${P.map((x,i)=>`<li><span>${kdAlways(i+1)}.</span><span>${esc(x.p)}</span><span>${esc(x.n)}</span><span>${esc(x.pos)}</span><span></span></li>`).join('')}</ol>
+  <div style="margin-inline-start:1.2cm"><div>- កាលបរិច្ឆេទចេញដំណើរ ៖ ${esc(dKh(w.from))}</div><div>- កាលបរិច្ឆេទត្រឡប់វិញ ៖ ${esc(dKh(w.to||w.from))}</div><div>- មធ្យោបាយធ្វើដំណើរ ៖ ${esc(w.transport)} ។</div></div></div>`;
+  return h.replace(/<\/div>$/,'')+rFoot('នាយកសាលា',st.director,{a:'',r:'',n:''}).replace(esc(st.lunar),esc(w.lunarL||st.lunar))}
+function repWsAtt(w,day){const P=[...(w.fac||[]).map(f=>({n:f.n,sex:f.sex,pos:f.role,ph:f.ph})),...wsPart(w).map(x=>({n:x.n,sex:x.sex,pos:x.pos,ph:x.ph}))];
+  let h=rHead('',['បញ្ជីវត្តមាន',`អ្នកចូលរួមសិក្ខាសាលាបំប៉នសមត្ថភាពស្ដីពី «${wsTopic(w)}»`]);
+  h+=`<div>ទីកន្លែងសកម្មភាព ៖ នៅ${esc(w.place||S.settings.school)} · កាលបរិច្ឆេទ ៖ ${esc(day?dKh(day):wsRange(w))}</div>
+  <table class="rt"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">នាមត្រកូល និងនាមខ្លួន</th><th rowspan="2">ភេទ</th><th rowspan="2">តួនាទី និងអង្គភាព</th><th rowspan="2">លេខទំនាក់ទំនង</th><th colspan="${w.pm?2:1}">ហត្ថលេខា ${esc(day?kd(day.split('-').reverse().join('/')):'')}</th></tr><tr><th>ពេលព្រឹក</th>${w.pm?'<th>ពេលរសៀល</th>':''}</tr></thead><tbody>
+  ${P.map((x,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(x.n)}</td><td>${sx(x.sex)}</td><td class="l">${esc(x.pos)}</td><td>${esc(x.ph||'')}</td><td style="height:26px;min-width:70px"></td>${w.pm?'<td style="min-width:70px"></td>':''}</tr>`).join('')}
+  <tr class="tot"><td colspan="${w.pm?7:6}">សរុប ${kd(P.length)} នាក់ ស្រី ${kd(P.filter(x=>sexF(x.sex)).length)} នាក់ (គ្រូឧទ្ទេស ${kd((w.fac||[]).length)} · អ្នកចូលរួម ${kd(wsPart(w).length)})</td></tr></tbody></table>`;
+  return h+rFoot('អ្នកធ្វើតារាង',S.settings.reporter)}
+function repWsReport(w){const st=S.settings,F=w.fac||[],P=wsPart(w),days=wsDays(w),a=isoD(w.from);
+  const dtxt=days.length>1&&a?`ថ្ងៃទី${days.map(d=>kdAlways(d.slice(8))).join(' និង')} ខែ${MONTHS[a.m]} ឆ្នាំ${kdAlways(a.y)}`:dKh(w.from);
+  let h=rHead(w.code,['របាយការណ៍ស្តីពី',`សិក្ខាសាលាបំប៉នសមត្ថភាព ការប្រើប្រាស់${wsTopic(w)}`]);
+  h+=`<div class="lt"><p>${esc(w.lunarR||'ថ្ងៃ........ ខែ........ ឆ្នាំ........ ព.ស ........')} ត្រូវនឹង${esc(dtxt)} ${esc(st.school)} បានបើកវគ្គបំប៉នសមត្ថភាពការប្រើប្រាស់${esc(wsTopic(w))} ជូនលោកគ្រូ អ្នកគ្រូចំនួន ${kd(P.length)} នាក់ ស្រី ${kd(P.filter(x=>sexF(x.sex)).length)} នាក់។${F.length?` វគ្គបំប៉ននេះទទួលបានការគាំទ្រពីគ្រូឧទ្ទេសចំនួន ${kdAlways(F.length)} រូប គឺ ៖`:''}</p>
+  ${F.map((f,i)=>`<p>${kdAlways(i+1)}. ${esc(sexF(f.sex)?'លោកស្រី':'លោក')} ${esc(f.n)} ${esc(f.role)}។</p>`).join('')}
+  ${(w.sched||[]).map(r=>`<p>${esc(r.d?dKh(r.d):'')} ${esc(r.c)}${r.f?` ដោយ ${esc(r.f)} ជាគ្រូឧទ្ទេស`:''}។</p>`).join('')}${paras(w.outcome)}</div>`;
+  return h+rFoot('នាយកសាលា',st.director,{a:'',r:'',n:''}).replace(esc(st.lunar),esc(w.lunarR||st.lunar))}
+function repCpd(){const T=TR(),C=T.cpd,staff=S.staff,done=staff.filter(x=>C.done[x.id]!==false);
+  let h=rHead('',['របាយការណ៍ស្តីពី',`គ្រូបង្រៀនបានចូលរួមវគ្គអភិវឌ្ឍសមត្ថភាព ប្រចាំឆ្នាំសិក្សា ${yr()}`]);
+  h+=`<div class="lt"><p>លោកគ្រូ អ្នកគ្រូ នៃ${esc(S.settings.school)} បានចូលរៀនវគ្គបំប៉ន អភិវឌ្ឍសមត្ថភាពផ្សេងៗ ដូចខាងក្រោម ៖</p>${C.courses.filter(x=>x.trim()).map((x,i)=>`<p>${kdAlways(i+1)}. ${esc(x)}</p>`).join('')}
+  ${T.list.length?`<p>ក្នុងនោះ សាលាបានរៀបចំសិក្ខាសាលាបំប៉នសមត្ថភាពនៅសាលាចំនួន ${kdAlways(T.list.length)} លើក ៖</p><table class="rt" style="width:92%;margin-inline:auto"><thead><tr><th>ល.រ</th><th>ប្រធានបទ</th><th>កាលបរិច្ឆេទ</th><th>អ្នកចូលរួម</th><th>ស្រី</th></tr></thead><tbody>${T.list.map((w,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(wsTopic(w))}</td><td>${esc(wsRange(w))}</td><td>${kd(wsPart(w).length)}</td><td>${kd(wsPart(w).filter(x=>sexF(x.sex)).length)}</td></tr>`).join('')}</tbody></table>`:''}
+  <p>ជាលទ្ធផល លោកគ្រូ អ្នកគ្រូចំនួន ${kd(done.length)} នាក់ ស្រី ${kd(done.filter(x=>sexF(x.sex)).length)} នាក់ ក្នុងចំណោម ${kd(staff.length)} នាក់ បានឆ្លងវគ្គបណ្តុះបណ្តាលខាងលើ ស្មើនឹង ${fp(pct(done.length,staff.length))}%។</p>${paras(C.extra)}</div>`;
+  return h+dirFoot()}
+V.trn={html(){const T=TR(),t=sub('trn',[['ws','សិក្ខាសាលា'],['cpd','របាយការណ៍អភិវឌ្ឍសមត្ថភាពប្រចាំឆ្នាំ']]);
+  let h=`<h2>វគ្គ & សិក្ខាសាលាបំប៉នសមត្ថភាព</h2><p class="lead">បញ្ចូលសិក្ខាសាលាម្ដង — លិខិតឧទ្ទេសនាម បញ្ជីវត្តមានប្រចាំថ្ងៃ និងរបាយការណ៍ រៀបចំដោយស្វ័យប្រវត្តិ។ អ្នកចូលរួមជ្រើសពីបញ្ជីបុគ្គលិក។</p>${S.staff.length?'':`<div class="note warn">មិនទាន់មានបញ្ជីបុគ្គលិក — សូមបង្កើតនៅ <a href="#setup">ព័ត៌មានសាលា</a>។</div>`}${t.html}<div class="card">`;
+  if(t.cur==='cpd'){const C=T.cpd;h+=`<h3 style="margin-top:0">វគ្គដែលបានចូលរៀន</h3>${C.courses.map((c,i)=>`<div class="row" style="margin-bottom:6px"><span>${i+1}.</span><div style="flex:1">${inp(`trn.cpd.courses.${i}`,'nm','text','style="width:100%"')}</div><button class="x" data-act="delrow" data-p="trn.cpd.courses" data-i="${i}">✕</button></div>`).join('')}
+    <button class="btn s" data-act="cpdadd">+ បន្ថែមវគ្គ</button><h3>បុគ្គលិកឆ្លងវគ្គ</h3><div class="row">${S.staff.map(x=>`<label><input type="checkbox" data-b="trn.cpd.done.${x.id}" ${C.done[x.id]!==false?'checked':''}> ${esc(x.n)}</label>`).join('')}</div>${ta('trn.cpd.extra','កថាខណ្ឌបន្ថែម (ជាជម្រើស)',60)}`;
+    return h+'</div>'+previewBox()}
+  const L=T.list;h+=`<div class="row">${L.length?`<label class="f">សិក្ខាសាលា<select data-ui="wsi">${L.map((w,i)=>`<option value="${i}" ${i===+S.ui.wsi?'selected':''}>${esc(wsTopic(w))} — ${esc(wsRange(w))}</option>`).join('')}</select></label>`:''}<button class="btn s" data-act="wsadd" data-k="r">+ វគ្គកញ្ចប់អំណាន</button><button class="btn s" data-act="wsadd" data-k="m">+ វគ្គកញ្ចប់គណិត</button><button class="btn s o" data-act="wsadd" data-k="o">+ វគ្គផ្សេងៗ</button>${L.length?'<button class="btn s c" data-act="wsdel">លុបសិក្ខាសាលានេះ</button>':''}</div>`;
+  if(!L.length)return h+'<p class="lead" style="margin:10px 0 0">មិនទាន់មានសិក្ខាសាលា។</p></div>';
+  const i=Math.min(+(S.ui.wsi||0),L.length-1);S.ui.wsi=i;const w=L[i],p=`trn.list.${i}`;
+  h+=`<div class="grid" style="margin-top:10px">${fld('ប្រធានបទ (ទុកទទេ = '+(KIND[w.kind]||'...')+')',p+'.topic')}${fld('លេខសូចនាករ',p+'.code')}${fld('ចាប់ពីថ្ងៃ',p+'.from','date')}${fld('ដល់ថ្ងៃ',p+'.to','date')}${fld('ទីកន្លែង (ទុកទទេ = សាលា)',p+'.place')}${fld('មធ្យោបាយធ្វើដំណើរ',p+'.transport')}${fld('លេខលិខិត',p+'.no')}${fld('ថ្ងៃខែចន្ទគតិ (លិខិត)',p+'.lunarL')}${fld('ថ្ងៃខែចន្ទគតិ (របាយការណ៍)',p+'.lunarR')}</div>
+  <div class="row" style="margin-top:6px">${chk(p+'.pm','វត្តមានពេលព្រឹក និងរសៀល')}<span class="note" style="margin:0">${kdAlways(wsDays(w).length)} ថ្ងៃ · អ្នកចូលរួម <b>${wsPart(w).length}</b> នាក់</span></div>
+  <h3>គ្រូឧទ្ទេស</h3>${listEd(p+'.fac',[['n','ឈ្មោះ','wide'],['sex','ភេទ','sex'],['role','តួនាទី និងអង្គភាព','wide'],['ph','លេខទូរស័ព្ទ']],{n:'',sex:'ប្រុស',role:'គ្រូឧទ្ទេស',ph:''})}
+  <h3>អ្នកចូលរួម (ពីបញ្ជីបុគ្គលិក)</h3><div class="row"><button class="btn s o" data-act="wsallp">ជ្រើស/ដោះ ទាំងអស់</button></div><div class="row" style="margin-top:6px">${S.staff.map(x=>`<label><input type="checkbox" data-sarr="${p}.part" value="${x.id}" ${(w.part||[]).includes(x.id)?'checked':''}> ${esc(x.n)}</label>`).join('')}</div>
+  <h3>កម្មវិធីតាមថ្ងៃ (សម្រាប់របាយការណ៍)</h3>${listEd(p+'.sched',[['d','ថ្ងៃ','date'],['c','ខ្លឹមសារ','wide'],['f','គ្រូឧទ្ទេស']],{d:w.from||'',c:'បំប៉នសមត្ថភាពការប្រើប្រាស់'+(KIND[w.kind]||''),f:''})}
+  ${ta(p+'.outcome','លទ្ធផល / សេចក្តីបញ្ចប់ (ជាជម្រើស)',70)}
+  <div class="tabs2" style="margin-top:12px">${[['let','លិខិតឧទ្ទេសនាម'],['att','បញ្ជីវត្តមាន (គ្រប់ថ្ងៃ)'],['rep','របាយការណ៍']].map(([k,l])=>`<button data-wsv="${k}" class="${(S.ui.wsv||'let')===k?'on':''}">${l}</button>`).join('')}</div>`;
+  return h+'</div>'+previewBox()},
+ calc(){const T=TR();if((S.ui.sub.trn||'ws')==='cpd'){currentReports=()=>[repCpd()];return}const w=T.list[+(S.ui.wsi||0)];if(!w)return;const v=S.ui.wsv||'let';
+  currentReports=()=>v==='att'?(wsDays(w).length?wsDays(w).map(d=>repWsAtt(w,d)):[repWsAtt(w,'')]):v==='rep'?[repWsReport(w)]:[repWsLetter(w)]}};
+
+
+/* ================= 2.4.1 parent learning agreements ================= */
+function paRows(){S.pa=S.pa||{};return sortedClasses().map(c=>{const d=S.pa[c.id]||{},t=num(c.total),sg=blank(d.s)?0:num(d.s);return {c,t,f:num(c.female),s:sg,n:t-sg,why:d.why||'',has:!blank(d.s)}})}
+function repPa(){const R=paRows(),T=sumRows(R,['t','f','s','n']);
+  let h=rHead('២.៤.១',['របាយការណ៍ស្តីពី','ចំនួនមាតាបិតា ឬអ្នកអាណាព្យាបាលសិស្សបានចុះកិច្ចព្រមព្រៀងលើការរៀនសូត្ររបស់កូនៗ',`ប្រចាំឆ្នាំសិក្សា ${yr()}`],true);
+  h+=`<table class="rt"><thead><tr><th rowspan="3">ល.រ</th><th rowspan="3">គោត្តនាម + នាម</th><th rowspan="3">ថ្នាក់ទី</th><th colspan="2" rowspan="2">ចំនួនសិស្ស</th><th colspan="4">ការចុះកិច្ចព្រមព្រៀង</th><th rowspan="3">មូលហេតុ</th></tr><tr><th colspan="2">បានចុះ</th><th colspan="2">ពុំទាន់បានចុះ</th></tr><tr><th>សរុប</th><th>ស្រី</th><th>សរុប</th><th>ភាគរយ</th><th>សរុប</th><th>ភាគរយ</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td>${kd(i+1)}</td><td class="l">${esc(r.c.teacher)}</td><td>${esc(clsName(r.c))}</td><td>${kd(r.t)}</td><td>${kd(r.f)}</td><td>${kd(r.s)}</td><td>${fp(pct(r.s,r.t))}</td><td>${kd(r.n)}</td><td>${fp(pct(r.n,r.t))}</td><td class="l">${esc(r.why)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="3">សរុប</td><td>${kd(T.t)}</td><td>${kd(T.f)}</td><td>${kd(T.s)}</td><td>${fp(pct(T.s,T.t))}</td><td>${kd(T.n)}</td><td>${fp(pct(T.n,T.t))}</td><td></td></tr></tbody></table>`;
+  return h+rFoot(S.settings.reporterRole||'អ្នកធ្វើរបាយការណ៍',S.settings.reporter,{a:'បានពិនិត្យ និងឯកភាព',r:'នាយកសាលា',n:S.settings.director})}
+EX.pa={h:()=>`<div class="row"><button class="btn s o" data-act="paall">បំពេញ «បានចុះ» = ចំនួនសិស្ស (គ្រប់ថ្នាក់)</button></div><div class="scroll" style="margin-top:8px"><table class="ed"><thead><tr><th>ថ្នាក់</th><th>គ្រូ</th><th>សិស្ស</th><th>ស្រី</th><th>បានចុះកិច្ចព្រមព្រៀង</th><th>ពុំទាន់ចុះ</th><th>%</th><th>មូលហេតុ</th></tr></thead><tbody>
+  ${sortedClasses().map(c=>`<tr><td>${esc(clsName(c))}</td><td style="text-align:start">${esc(c.teacher)}</td><td>${num(c.total)}</td><td>${num(c.female)}</td><td>${inp(`pa.${c.id}.s`,'n','number')}</td><td class="c" data-c="pn${c.id}"></td><td class="c" data-c="pp${c.id}"></td><td>${inp(`pa.${c.id}.why`,'nm')}</td></tr>`).join('')}</tbody></table></div><div id="chk"></div>`,
+  c:()=>{const R=paRows();R.forEach(r=>{setC('pn'+r.c.id,r.n);setC('pp'+r.c.id,pct(r.s,r.t).toFixed(2))});const bad=R.filter(r=>r.s>r.t);const e=document.getElementById('chk');if(e)e.innerHTML=bad.length?`<div class="note warn">ថ្នាក់ ${bad.map(r=>clsName(r.c)).join(', ')} ៖ ចំនួនចុះកិច្ចព្រមព្រៀងលើសចំនួនសិស្ស។</div>`:'';currentReports=()=>[repPa()]}};
+
+/* ================= sample ================= */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function loadSample(){
+  const keep={...S.settings};const cl=S.classes;S=fresh();Object.assign(S.settings,keep);const R=rng(77);
+  if(cl.length)S.classes=cl;else{const T=[[34,18],[33,12],[47,22],[45,17],[50,17],[49,22],[44,29],[44,22],[33,22],[33,18],[34,14],[31,14]];
+    T.forEach((t,i)=>{const g=Math.floor(i/2)+1,sec=i%2?'ខ':'ក';S.classes.push({id:'s'+i,grade:g,sec,teacher:`គ្រូថ្នាក់ទី${kdAlways(g)}${sec}`,tsex:i%3?'ប្រុស':'ស្រី',total:t[0],female:t[1]})})}
+  S.staff=genStaff();if(!S.staff.length)S.staff=sortedClasses().map(c=>({id:uid(),p:'លោក',n:c.teacher,sex:c.tsex,pos:'គ្រូបន្ទុកថ្នាក់ទី'+kdAlways(c.grade)+' '+c.sec}));
+  const cls=sortedClasses();
+  clsIn([4,5,6]).forEach(c=>{S.proj.data[c.id]={};S.proj.months.forEach(m=>S.proj.data[c.id][m]=2)});
+  [4,5,6].forEach(m=>{S.hw.data[m]={};cls.forEach(c=>{const n=24+Math.floor(R()*2);S.hw.data[m][c.id]={ka:n,kc:n,ma:n,mc:n-(R()<.2?1:0)}})});S.hw.month=4;
+  cls.forEach(c=>{S.lp[c.id]={ok:true};S.abs.man[c.id]={o:1+Math.floor(R()*2),oF:R()<.4?1:0};S.tb.data[c.id]=Object.fromEntries(SUBJ.map((s,k)=>['b'+k,k<3||c.grade>=4?num(c.total):'']))});
+  S.ls=[[4,'ដំណាំផ្លែ (ត្រប់)'],[4,'ដំណាំដើម និងស្លឹក (ត្រកួន)'],[5,'ដំណាំផ្លែ (ឪឡឹក)'],[5,'ដំណាំដើម និងស្លឹក (ស្ពៃក្តោប)'],[6,'ដំណាំផ្លែ (ត្រឡាច)'],[6,'ដំណាំដើម និងស្លឹក (បណ្តុះផ្សិត)']].map(([g,t])=>({g,topic:t,th:2,pr:10}));
+  const c1=clsOf(1);c1.forEach(c=>{S.book1[c.id]={b:num(c.total)};S.kit[c.id]={r:Math.round(num(c.total)*.8),m:Math.round(num(c.total)*.75)}});
+  if(cls[0])S.abs.list[cls[0].id]=[{name:'សិស្សសម្មតិ ក',sex:'ប្រុស',n:6,note:''},{name:'សិស្សសម្មតិ ខ',sex:'ស្រី',n:3,note:''}];
+  ['2ខ','3ខ','4ខ','5ខ','6ក','6ខ'].forEach(k=>{const c=cls.find(x=>x.grade+x.sec===k);if(c)S.tech[c.id]={pj:1}});
+  S.staff.forEach((s,i)=>S.dev[s.id]={lap:i%2,ph:1});
+  const days=[[21,23],[18,20],[22,24],[22,24],[24,26],[21,23],[19,21],[23,25]];S.meet.months.forEach((m,i)=>S.meet.data[m]={d1:days[i][0],d2:days[i][1]});
+  cls.forEach(c=>S.club.n[c.id]=c.grade<=3?1:3);
+  S.club.slowGrades=[1,2,3,4,5,6];S.club.slow={11:{1:{st:21,sf:5},2:{st:20,sf:3},3:{st:21,sf:4},4:{st:35,sf:13},5:{st:18,sf:8},6:{st:11,sf:5}}};
+  const H={0:[[5,2],[2,0],[3,0],[4,1],[3,1],[1,1]],1:[[4,0],[2,0],[4,1],[6,1],[1,1],[2,0]],2:[[0,0],[2,2],[2,0],[5,3],[4,1],[0,0]],4:[[1,1],[0,0],[0,0],[4,2],[3,2],[0,0]],5:[[1,0],[2,0],[1,0],[3,1],[2,2],[2,1]],6:[[1,0],[1,0],[1,0],[7,2],[4,1],[4,1]],7:[[3,1],[7,0],[9,2],[6,3],[1,0],[2,1]]};
+  Object.entries(H).forEach(([m,v])=>{S.club.slow[m]={};v.forEach((x,i)=>S.club.slow[m][i+1]={it:x[0],iF:x[1]})});
+  const c4=clsOf(4)[0];if(c4){const names=['សិស្សពូកែ ក','សិស្សពូកែ ខ','សិស្សពូកែ គ','សិស្សរៀនយឺត ក','សិស្សរៀនយឺត ខ','សិស្សរៀនយឺត គ'];S.club.rosters=[{cls:c4.id,no:1,members:names.map((n,i)=>({name:n,sex:i%2?'ស្រី':'ប្រុស',dob:'',role:['ប្រធាន','អនុប្រធានទី១','អនុប្រធានទី២'][i]||'សមាជិក',type:i<3?'សិស្សពូកែ':'សិស្សរៀនយឺត'}))}]}
+  clsIn([2,3,4,5,6]).forEach(c=>{const M=S.btest.max[c.grade];S.btest.data[c.id]=Array.from({length:num(c.total)},(_,k)=>{const a=.3+R()*.7;return {name:`សិស្សទី ${kdAlways(k+1)}`,sex:k<num(c.female)?'ស្រី':'ប្រុស',r:Math.round(M[0]*Math.min(1,a*(.9+R()*.2))),w:Math.round(M[1]*Math.min(1,a*(.85+R()*.3))),m:Math.round(M[2]*Math.min(1,a*(.8+R()*.35)))}})});
+  S.comp.letter.members=[{h:'អនុគណៈកម្មការគ្រប់គ្រងមណ្ឌល'},{p:'លោក',n:S.settings.director,pos:'នាយកសាលា',role:'ប្រធានមណ្ឌល'},{p:'លោក',n:S.settings.deputy,pos:'នាយករងសាលា',role:'អនុប្រធានមណ្ឌល ទទួលបន្ទុកបច្ចេកទេស'},{p:'លោក',n:S.settings.reporter,pos:'លេខាធិការ',role:'ទទួលបន្ទុកស្រង់លទ្ធផលតេស្ត'},{h:'អនុគណៈកម្មការអំណាន'},
+    ...clsOf(6).map((c,i)=>({p:'លោក',n:c.teacher,pos:'គ្រូបង្រៀនថ្នាក់ទី'+kdAlways(6)+' '+c.sec,role:i?'អនុប្រធាន':'ប្រធាន'})),{h:'អនុគណៈកម្មការគណិតវិទ្យា'},...clsIn([3,4,5]).map(c=>({p:'លោក',n:c.teacher,pos:'គ្រូបង្រៀនថ្នាក់ទី'+kdAlways(c.grade)+' '+c.sec,role:'អនុរក្ស និងកំណែថ្នាក់ទី'+kdAlways(Math.min(6,c.grade+1))}))];
+  S.club.letter.members=genLetter('club');
+  const m0=SYM[0];S.comp.res[m0]={};clsIn([3,4,5,6]).forEach((c,i)=>S.comp.res[m0][c.id]={r:'សិស្សអំណាន '+kdAlways(i+1),m:'សិស្សគណិត '+kdAlways(i+1)});[3,4,5,6].forEach(g=>S.comp.res[m0]['g'+g]={r:'សិស្សអំណាន ទី'+kdAlways(g),m:'សិស្សគណិត ទី'+kdAlways(g)});
+  S.med={...S.med,date:'ថ្ងៃចន្ទ ១០កើត ខែស្រាពណ៍ ត្រូវនឹងថ្ងៃទី០៤ ខែសីហា',monks:5,elders:{t:10,f:9},teachers:{t:10,f:4},stu:{3:{t:90,f:31},4:{t:85,f:49},5:{t:64,f:38},6:{t:63,f:27}}};
+  S.dham=genDhamma();loadSample2();trnSample();dhSample();S.ui.sm=11;S.ui.cm=SYM[0];S.ui.mm=11;S.meetRep={};compCfg();[[10,22],[11,13],[0,13],[1,10],[2,12],[3,22],[4,12],[5,13],[6,12],[7,13]].forEach(([m,d])=>compRep(m).day=d);S.meet.months.forEach(m=>[1,2].forEach(g=>{const R=meetRep(m,g);R.pt=g===1?40+((m*7)%9):35+((m*5)%8);R.pf=Math.round(R.pt*0.7)}));
+}
+function dhSample(){const M=[[12,10,9,13,6],[10,13,10,11,4],[12,15,14,11,4],[10,15,14,11,4],[15,15,14,11,4],[14,13,12,11,4],[12,15,14,11,4],[10,12,10,11,4],[12,15,14,11,4],[9,15,12,12,4]];
+  S.dham.forEach((r,i)=>{const R=dhRep(i),m=M[i];Object.assign(R,{monks:m[0],el:{t:m[1],f:m[2]},te:{t:m[3],f:m[4]}});R.grades.forEach(g=>{const G=clsOf(g);R.stu[g]={t:G.reduce((a,c)=>a+num(c.total),0),f:G.reduce((a,c)=>a+num(c.female),0)}})})}
+function trnSample(){S.trn=null;const T=TR(),y=num((String(S.settings.year).match(/[\d០-៩]{4}/)||[''])[0])+1||2027;
+  const mk=(k,f,t,fac,topic)=>{const w=newWs(k);Object.assign(w,{from:f,to:t,topic:topic||'',fac:fac.map(([n,r])=>({n,sex:'ប្រុស',role:r,ph:''}))});w.sched=wsDays(w).map((d,i)=>({d,c:`បំប៉នសមត្ថភាពការប្រើប្រាស់${KIND[k]||topic} ថ្នាក់ទី${kdAlways(i+1)}`,f:w.fac[i%w.fac.length]?.n||''}));return w};
+  T.list=[mk('r',`${y}-04-11`,`${y}-04-12`,[['គ្រូឧទ្ទេស ក','គ្រូឧទ្ទេសមន្ទីរ'],['គ្រូឧទ្ទេស ខ','គ្រូ ICT ប្រចាំតំបន់']]),mk('m',`${y}-05-16`,`${y}-05-17`,[['គ្រូឧទ្ទេស ក','គ្រូឧទ្ទេសមន្ទីរ'],['គ្រូឧទ្ទេស ខ','គ្រូ ICT ប្រចាំតំបន់']]),mk('o',`${y}-06-07`,`${y}-06-09`,[['គ្រូឧទ្ទេស គ','គ្រូឧទ្ទេស/មន្ទីរ'],['អ្នកសម្របសម្រួល','ការិយាល័យអប់រំស្រុក']],'កញ្ចប់សម្ភារៈអំណានថ្នាក់ដំបូង វគ្គ៣ និងថ្នាលបឋម PLP')];S.ui.wsi=0}
+function genDhamma(){const ds=['០៨ វិច្ឆិកា','០៦ ធ្នូ','១៧ មករា','២១ កុម្ភៈ','១០ មីនា','០៤ មេសា','១៩ ឧសភា','២៣ មិថុនា','២៨ កក្កដា','១៥ សីហា'];return DHAMMA.map((t,i)=>({d:ds[i],a:'លោកគ្រូ-អ្នកគ្រូ សិស្សានុសិស្សថ្នាក់ទី៣ ដល់ថ្នាក់ទី៦',t,s:'ព្រះសង្ឃ',o:''}))}
+function genLetter(k){const st=S.settings,M=[{p:'លោក',n:st.director,pos:'នាយកសាលា',role:k==='club'?'ប្រធានទទួលបន្ទុករួម':'ប្រធាន'},{p:'លោក',n:st.deputy,pos:'នាយករងសាលា',role:k==='club'?'អនុប្រធានទទួលបន្ទុកផ្នែកបច្ចេកទេស':'អនុប្រធាន'},{p:'លោក',n:st.reporter,pos:'លេខាធិការ',role:'សមាជិក'}];
+  (k==='club'?clsIn([1,2,3]):sortedClasses()).forEach(c=>M.push({p:sexF(c.tsex)?'លោកស្រី':'លោក',n:c.teacher||'',pos:`គ្រូបង្រៀនថ្នាក់ទី${kdAlways(c.grade)} ${c.sec||''}`,role:'សមាជិក'}));return M}
+
+/* ================= paste ================= */
+function rowsFrom(txt){return txt.split(/\r?\n/).map(l=>l.split('\t').map(x=>x.trim())).filter(r=>r.some(x=>x))}
+function parseBT(txt){return rowsFrom(txt).map(r=>{if(/^[\d០-៩]+$/.test(r[0])&&r[1])r=r.slice(1);const name=r[0],sex=r[1],n=r.slice(2).map(num);
+  if(n.length>=21){return {name,sex:sx(sex),r:n.slice(0,13).reduce((a,v)=>a+v,0),w:n.slice(13,17).reduce((a,v)=>a+v,0),m:n.slice(17,22).reduce((a,v)=>a+v,0)}}
+  return {name,sex:sx(sex),r:r[2]??'',w:r[3]??'',m:r[4]??''}})}
+
+/* ================= events ================= */
+const app=document.getElementById('app');
+app.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.sarr){const p=el.dataset.sarr,L=getP(p)||[],set=new Set(L);el.checked?set.add(el.value):set.delete(el.value);setP(p,S.staff.map(x=>x.id).filter(id=>set.has(id)));save();render();return}
+  if(el.dataset.arr){const p=el.dataset.arr,set=new Set(getP(p).map(Number));el.checked?set.add(+el.value):set.delete(+el.value);setP(p,[...set].sort((a,b)=>(p.includes('months')?SYM.indexOf(a)-SYM.indexOf(b):a-b)));save();render();return}
+  const p=el.dataset.b;if(!p||el.type==='file')return;
+  let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number')v=el.value===''?'':num(el.value);if(el.dataset.n)v=+v;
+  setP(p,v);save();if(el.dataset.full)render();else{refresh();if(p.startsWith('settings.'))nav()}});
+app.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.ui){S.ui[el.dataset.ui]=el.value;save();render();return}
+  if(el.id==='restoreFile'&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{S=deepMerge(fresh(),JSON.parse(fr.result));save();toast('បានស្ដារទិន្នន័យ');location.hash='#home';render()}catch(x){toast('ឯកសារមិនត្រឹមត្រូវ')}};fr.readAsText(el.files[0])}});
+function ask(msg,fn){let box=document.getElementById('confirm');if(!box){box=document.createElement('div');box.id='confirm';app.append(box)}
+  box.innerHTML=`<div class="note warn" style="position:sticky;bottom:10px">${esc(msg)} <button class="btn s c" id="yes">បាទ/ចាស បន្ត</button> <button class="btn s o" id="no">បោះបង់</button></div>`;
+  box.querySelector('#yes').onclick=()=>{box.innerHTML='';fn()};box.querySelector('#no').onclick=()=>box.innerHTML='';box.scrollIntoView({block:'nearest'})}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.act;
+  if(d.sub){const[pg,k]=d.sub.split(':');S.ui.sub[pg]=k;save();render();return}
+  if(d.hk){S.ui.hk=d.hk;save();render();return}
+  if(d.mg){S.ui.mg=d.mg;save();render();return}
+  if(d.wsv){S.ui.wsv=d.wsv;save();render();return}
+  for(const k of ['abv','btv'])if(d[k]){S.ui[k]=d[k];save();render();return}
+  if(!a)return;
+  const A={print:doPrint,xls:()=>officeDoc('excel'),doc:()=>officeDoc('word'),copy:copyTables,
+    addrow:()=>{const L=getP(d.p)||(setP(d.p,[]),getP(d.p));const t=JSON.parse(d.tpl||'{}');if(t.id==='@uid')t.id=uid();L.push(t);render()},
+    delrow:()=>{getP(d.p).splice(+d.i,1);render()},
+    addhead:()=>{getP(d.p).push({h:'ចំណងជើងក្រុម'});render()},
+    addcls:()=>{S.classes.push({id:uid(),grade:S.classes.length?+sortedClasses().at(-1).grade:1,sec:'',teacher:'',tsex:'ប្រុស',total:'',female:''});render()},
+    mk12:()=>{const go=()=>{S.classes=[];for(let g=1;g<=6;g++)['ក','ខ'].forEach(s=>S.classes.push({id:uid(),grade:g,sec:s,teacher:'',tsex:'ប្រុស',total:'',female:''}));save();render()};S.classes.length?ask('ជំនួសបញ្ជីថ្នាក់បច្ចុប្បន្ន?',go):go()},
+    delcls:()=>{const c=S.classes[+d.i];ask(`លុបថ្នាក់ ${clsName(c)}?`,()=>{S.classes.splice(+d.i,1);save();render()})},
+    genstaff:()=>{const go=()=>{S.staff=genStaff();save();render()};S.staff.length?ask('ជំនួសបញ្ជីបុគ្គលិក?',go):go()},
+    hwcopy:()=>{const m=+S.hw.month,p=(m+11)%12;S.hw.data[m]=JSON.parse(JSON.stringify(S.hw.data[p]||{}));toast('បានចម្លងពីខែ'+mName(p));render()},
+    hwsame:()=>{const m=+S.hw.month,D=S.hw.data[m]||(S.hw.data[m]={});S.classes.forEach(c=>{const x=D[c.id]||(D[c.id]={});x.kc=x.ka;x.mc=x.ma});render()},
+    projfill:()=>{const v=num(document.getElementById('pfill').value);clsIn(S.proj.grades).forEach(c=>{const x=S.proj.data[c.id]||(S.proj.data[c.id]={});S.proj.months.forEach(m=>x[m]=v)});render()},
+    tbfill:()=>{S.classes.forEach(c=>{S.tb.data[c.id]=Object.fromEntries(SUBJ.map((s,k)=>['b'+k,k<3||c.grade>=4?num(c.total):'']))});render()},
+    pastebox:()=>{const p=document.getElementById('pbox');p.hidden=!p.hidden},
+    dopastebt:()=>{const L=parseBT(document.getElementById('pasteTxt').value);S.btest.data[S.ui.cls].push(...L);toast(`បានបញ្ចូល ${L.length} នាក់`);render()},
+    slowto:()=>{const m=SYM[0];S.club.slow[m]=S.club.slow[m]||{};S.club.slowGrades.forEach(g=>{let t=0,f=0;clsOf(g).forEach(c=>{const b=btClass(c.id);t+=b.slow;f+=b.slowF});const x=S.club.slow[m][g]||(S.club.slow[m][g]={});x.st=t;x.sf=f});toast('បានផ្ញើទៅខែ'+mName(m));save()},
+    addclub:()=>{const c=sortedClasses()[0];S.club.rosters.push({cls:c?.id||'',no:S.club.rosters.length+1,members:[]});S.ui.ri=S.club.rosters.length-1;render()},
+    delclub:()=>ask('លុបក្លឹបនេះ?',()=>{S.club.rosters.splice(+S.ui.ri,1);S.ui.ri=0;save();render()}),
+    clubslow:()=>{const R=S.club.rosters[+S.ui.ri],c=byId(R.cls);const have=new Set(R.members.map(m=>m.name));(S.btest.data[R.cls]||[]).filter(s=>btEval(s,c.grade).slow&&!have.has(s.name)).forEach(s=>R.members.push({name:s.name,sex:s.sex,dob:'',role:'សមាជិក',type:'សិស្សរៀនយឺត'}));render()},
+    genmem:()=>{const L=getP(d.p),go=()=>{L.members=d.p.startsWith('club')?genLetter('club'):genLetter('comp');save();render()};L.members.length?ask('ជំនួសបញ្ជីសមាជិក?',go):go()},
+    dhgen:()=>{const go=()=>{S.dham=genDhamma();save();render()};S.dham.length?ask('ជំនួសផែនការ?',go):go()},
+    dhenrol:()=>{const R=dhRep(+S.ui.dri);R.grades.forEach(g=>{const G=clsOf(g);R.stu[g]={t:G.reduce((a,c)=>a+num(c.total),0),f:G.reduce((a,c)=>a+num(c.female),0)}});render()},
+    dhprev:()=>{const i=+S.ui.dri;if(!i)return toast('នេះជាលើកទីមួយ');const P=dhRep(i-1),R=dhRep(i);Object.assign(R,{monks:P.monks,el:{...P.el},te:{...P.te},stu:JSON.parse(JSON.stringify(P.stu)),grades:[...P.grades],speaker:R.speaker||P.speaker});render()},
+    dhtpl:()=>{const i=+S.ui.dri,R=dhRep(i);ask('ជំនួសខ្លឹមសារបច្ចុប្បន្ន ដោយខ្លឹមសារគំរូ?',()=>{Object.assign(R,dhDefault(S.dham[i]));save();render()})},
+    dhall:()=>{currentReports=()=>S.dham.map((r,i)=>repDh(i));doPrint();refresh()},
+    meetsols:()=>{const R=meetRep(+S.ui.mm,+(S.ui.mg||1));Object.keys(S.meetRep).forEach(k=>{S.meetRep[k].sols=R.sols;S.meetRep[k].close=R.close});toast('បានអនុវត្តគ្រប់លើក');save()},
+    meetall:()=>{currentReports=()=>S.meet.months.flatMap(m=>[1,2].map(g=>repMeet(m,g)));doPrint();refresh()},
+    compwith:()=>{S.ui.cwith=!S.ui.cwith;save();refresh();toast(S.ui.cwith?'បានភ្ជាប់តារាងលទ្ធផល':'បានដកតារាងលទ្ធផល')},
+    compall:()=>{currentReports=()=>S.comp.months.flatMap(m=>[repCompMonth(m),rep281res(m)]);doPrint();refresh()},
+    wsadd:()=>{const T=TR();T.list.push(newWs(d.k));S.ui.wsi=T.list.length-1;render()},
+    wsdel:()=>ask('លុបសិក្ខាសាលានេះ?',()=>{TR().list.splice(+S.ui.wsi,1);S.ui.wsi=0;save();render()}),
+    wsallp:()=>{const w=TR().list[+S.ui.wsi];w.part=(w.part||[]).length===S.staff.length?[]:S.staff.map(x=>x.id);render()},
+    cpdadd:()=>{TR().cpd.courses.push('');render()},
+    paall:()=>{S.pa=S.pa||{};S.classes.forEach(c=>{S.pa[c.id]={...(S.pa[c.id]||{}),s:num(c.total)}});render()},
+    wkall:()=>{const r=getP(d.p),all=wkCount(r)<SYM.length*4;r.wk=all?allWeeks():{};render()},
+    thugen:()=>{const go=()=>{S.thu=thursdays();save();render()};S.thu.length?ask('ជំនួសកាលវិភាគបច្ចុប្បន្ន?',go):go()},
+    hrsfill:()=>{const k=S.ui.hk||'ls';clsIn(S.hrs.grades).forEach(c=>S.hrs.data[k][c.id]=3);render()},
+    klall:()=>{(S.kitList[S.ui.klc]||[]).forEach(s=>{s.r=true;s.m=true});render()},
+    klfrom:()=>{const src=S.btest.data[S.ui.klc]||[];if(!src.length)return toast('គ្មានបញ្ជីតេស្តដើមឆ្នាំសម្រាប់ថ្នាក់នេះ');const L=S.kitList[S.ui.klc],have=new Set(L.map(s=>s.name));src.filter(s=>!have.has(s.name)).forEach(s=>L.push({name:s.name,sex:s.sex,r:false,m:false}));render()},
+    dopastekl:()=>{const L=rowsFrom(document.getElementById('pasteTxt').value).map(r=>{if(/^[\d០-៩]+$/.test(r[0])&&r[1])r=r.slice(1);return {name:r[0],sex:sx(r[1]),r:!!num(r[2]),m:!!num(r[3])}});S.kitList[S.ui.klc].push(...L);toast(`បានបញ្ចូល ${L.length} នាក់`);render()},
+    compfrom:()=>{const g=+S.ui.crg,box=d.k==='r'?S.compR:S.compM,L=box[g].list,have=new Set(L.map(s=>s.name));Object.values(S.comp.res).forEach(M=>clsOf(g).forEach(c=>{const n=(M[c.id]||{})[d.k];if(n&&!have.has(n)){have.add(n);L.push(d.k==='r'?{name:n,sex:'ប្រុស',cls:c.id,wrong:0,skip:0,rep:0,time:'',words:''}:{name:n,sex:'ប្រុស',cls:c.id,score:'',note:''})}}));render()},
+    ccgen:()=>{const go=()=>{S.cc.plan=ccDefault();save();render()};S.cc.plan.length?ask('ជំនួសផែនការ?',go):go()},
+    mpgen:()=>{const go=()=>{S.medPlan=medDefault();save();render()};S.medPlan.length?ask('ជំនួសផែនការ?',go):go()},
+    mogen:()=>{const go=()=>{S.moral.rows=MORAL.map(t=>({t,wk:allWeeks()}));save();render()};S.moral.rows.length?ask('ជំនួសសកម្មភាព?',go):go()},
+    visitgen:()=>{const go=()=>{S.visit=visitDefault();save();render()};S.visit.length?ask('ជំនួសផែនការទស្សនកិច្ច?',go):go()},
+    backup:()=>download(`backup-standard2-${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(S,null,1)),
+    copyjson:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('បានចម្លង JSON')}catch(x){toast('មិនអាចចម្លងបាន')}},
+    from1:()=>{try{const j=JSON.parse(localStorage.getItem(KEY1)||'null');if(!j)return toast('រកមិនឃើញទិន្នន័យស្តង់ដារទី១ ក្នុងកម្មវិធីរុករកនេះ');Object.assign(S.settings,j.settings||{});
+      const old=new Map(S.classes.map(c=>[c.id,c]));S.classes=(j.classes||[]).map(c=>({tsex:'ប្រុស',...old.get(c.id),...c}));save();toast('បាននាំចូល '+S.classes.length+' ថ្នាក់');render()}catch(x){toast('មិនអាចនាំចូលបាន')}},
+    sample:()=>ask('ជំនួសទិន្នន័យស្តង់ដារទី២ ដោយទិន្នន័យគំរូ?',()=>{loadSample();save();location.hash='#home';render();toast('បានផ្ទុកទិន្នន័យគំរូ')}),
+    reset:()=>ask('លុបទិន្នន័យស្តង់ដារទី២ ទាំងអស់?',()=>{S=fresh();save();location.hash='#home';render()})};
+  if(A[a]){A[a]();save()}});
+window.addEventListener('hashchange',route);
+load();route();
+}
+</script>
+<style id="ux-theme">
+/* ===== UX theme: same design as the teacher-helper launcher (SchoolFree) ===== */
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#0b1220;--mute:#5b6578;--line:#e5e8f0;--pine:#3454d1;--pine2:#2a45b8;--gold:#e0b04a;--clay:#c94a5c;--soft:#eef2ff;--hv:#f3f5fa;
+ --ui:'Kantumruy Pro','Noto Sans Khmer','Khmer OS Battambang',system-ui,sans-serif;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--sh2:0 10px 28px -12px rgba(16,24,40,.22);--c1:#5b8cff;--c2:#2f55d4}
+html[data-std="2"]{--c1:#34d399;--c2:#0f9d74}html[data-std="3"]{--c1:#fbbf24;--c2:#d97706}html[data-std="4"]{--c1:#a78bfa;--c2:#6d28d9}html[data-std="5"]{--c1:#fb7185;--c2:#be123c}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--card:#151c30;--ink:#e8ecf6;--mute:#9aa6bd;--line:#262f47;--soft:#1e2a52;--hv:#1c2540;--pine2:#8fa6ff;--sh:0 1px 2px rgba(0,0,0,.45);--sh2:0 12px 30px -12px rgba(0,0,0,.7)}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+input,select,textarea,button{font-family:var(--ui)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:12px clamp(14px,3vw,32px) 0;box-shadow:var(--sh);position:sticky;top:0;z-index:8}
+.seal{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;font:700 20px var(--ui);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 14px -8px var(--c2)}
+.top h1{font:700 clamp(17px,2.2vw,22px)/1.5 var(--ui);color:var(--ink)}
+.top p{color:var(--mute);opacity:1;font-size:13.5px}
+.top .sch{color:var(--mute);font-size:13px}
+.ux-home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-height:40px}
+.ux-home:hover{background:var(--hv)}
+html.embed .top{display:none}html.embed header{padding-top:6px}
+nav{gap:4px;margin-top:10px;padding-bottom:8px;scrollbar-width:thin}
+nav a{color:var(--mute);border-radius:10px;padding:8px 12px;font-weight:500;font-size:14px}
+nav a:hover{background:var(--hv);color:var(--ink)}
+nav a.on{background:var(--soft);color:var(--pine2);font-weight:700}
+nav a b{color:var(--c2);font-weight:700}
+nav a.on b{color:var(--pine2)}
+html[data-theme=dark] nav a.on{color:#a9bbff}
+main{max-width:1320px}
+h2{font:700 21px/1.55 var(--ui);color:var(--ink)}
+h3{color:var(--ink)}
+.lead{color:var(--mute)}
+.card{border-radius:16px;border-color:var(--line);box-shadow:var(--sh)}
+input,select,textarea{border-radius:10px;border-color:var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pine);box-shadow:0 0 0 4px rgba(52,84,209,.14)}
+.btn{background:var(--pine);border-radius:10px;font-weight:600;box-shadow:0 6px 14px -10px rgba(52,84,209,.9)}
+.btn:hover{filter:none;background:var(--pine2)}
+html[data-theme=dark] .btn:hover{background:#4561e0}
+.btn.g{background:linear-gradient(135deg,#f6d77e,#e0b04a);color:#1b2440;box-shadow:none}
+.btn.o{background:var(--card);color:var(--pine2);border:1px solid var(--line);box-shadow:none}
+.btn.o:hover{background:var(--hv)}
+.btn.c{background:var(--clay);box-shadow:none}
+.btn.s{border-radius:9px}
+.x{border-radius:9px}
+.tabs2 button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:500}
+.tabs2 button:hover{background:var(--hv);color:var(--ink)}
+.tabs2 button.on{background:var(--soft);border-color:transparent;color:var(--pine2);font-weight:700}
+html[data-theme=dark] .tabs2 button.on{color:#a9bbff}
+.note{background:var(--soft);border-inline-start-color:var(--c1);border-radius:10px}
+.warn{border-inline-start-color:var(--clay)}
+table.ed th{background:var(--hv);color:var(--ink)}
+table.ed th,table.ed td{border-color:var(--line)}
+table.ed td.c{color:var(--pine2)}
+.pv-wrap{background:var(--hv);border:1px solid var(--line);border-radius:16px}
+html[data-theme=dark] .pv-wrap{background:#0f1626}
+.hero{position:relative;overflow:hidden;color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);
+ background:radial-gradient(60% 120% at 100% 0,color-mix(in srgb,var(--c2) 15%,transparent),transparent 60%),radial-gradient(50% 100% at 0 100%,rgba(15,157,116,.08),transparent 60%),var(--card)}
+.hero h2{color:var(--ink);font-size:23px}
+.hero p{color:var(--mute);opacity:1}
+.hero .btn.o{color:var(--pine2)!important;border-color:var(--line)!important}
+.hero .btn.g{color:#1b2440!important}
+.dist .st{background:var(--hv)}
+.dist .r{color:var(--ink)}
+.lg{color:var(--mute)}
+.dash{gap:14px}
+.ind{border-radius:16px;border-color:var(--line);box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ind:hover{border-color:color-mix(in srgb,var(--c2) 45%,var(--line));box-shadow:var(--sh2);transform:translateY(-2px)}
+.ind .cd{color:var(--c2);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c1) 14%,var(--card));border-radius:999px;padding:0 10px;align-self:flex-start}
+.ind .v{font-family:var(--ui);color:var(--ink)}
+.ind .bar{background:var(--hv)}
+.ind .bar i{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.toast{background:#0b1220;border-radius:12px}
+html[data-theme=dark] .toast{background:#e8ecf6;color:#0b1220}
+#confirm>div{border-radius:12px}
+@media(max-width:700px){.ux-home span{display:none}header{position:relative}}
+@media print{header,html.embed header{display:none}}
+</style>
+</body>
+</html>
