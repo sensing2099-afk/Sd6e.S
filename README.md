@@ -16,6 +16,20 @@
 - **លើកុំព្យូទ័រ៖** ទាញយកឯកសារទាំងអស់ទៅក្នុងថតតែមួយ ហើយបើក `index.html` ក្នុង Chrome។
 - **លើ Vercel / GitHub Pages៖** ភ្ជាប់ repo នេះ (មិនចាំបាច់ build)។ ទំព័រដើមគឺ `index.html`។
 
+## ដំណើរការក្នុង Docker (localhost)
+
+ត្រូវការ [Docker Desktop](https://www.docker.com/products/docker-desktop/) ។
+
+- **Windows៖** បើក Docker Desktop រួចចុចពីរដងលើ `start-docker.bat` ។ វានឹងបើក http://localhost:8080 ដោយស្វ័យប្រវត្តិ។ បិទវិញដោយ `stop-docker.bat` ។
+- **ពាក្យបញ្ជា៖**
+
+```bash
+docker compose up -d --build   # ចាប់ផ្ដើម → http://localhost:8080
+docker compose down            # បិទ
+```
+
+ទិន្នន័យរក្សាក្នុង browser តាមអាសយដ្ឋាន `localhost:8080` ដូច្នេះប្តូរ port នឹងមើលមិនឃើញទិន្នន័យចាស់ (សូមប្រើ Backup / ស្ដារ)។
+
 ## កំណត់សម្គាល់
 
 - កម្មវិធីទាំង ៥ ចែករំលែកព័ត៌មានសាលា និងបញ្ជីថ្នាក់ (ស្តង់ដារក្រោយនាំចូលពីស្តង់ដារមុនដោយស្វ័យប្រវត្តិ)។

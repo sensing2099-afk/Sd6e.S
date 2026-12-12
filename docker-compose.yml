@@ -1,0 +1,8 @@
+services:
+  sd6e:
+    build: .
+    image: sd6e-s:latest
+    container_name: sd6e-s
+    ports:
+      - "8080:80"
+    restart: unless-stopped
